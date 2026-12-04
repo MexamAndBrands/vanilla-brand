@@ -2,8 +2,9 @@
    PRODUCT CATEGORY TOGGLE
    ========================================================================== */
 .category-toggle {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-md);
   padding-block: var(--space-md);
 }
@@ -18,7 +19,7 @@
   padding: var(--space-sm);
   border-radius: var(--radius-subtle);
   cursor: pointer;
-  justify-self: center;
+  flex: 0 1 180px;
   transition: border-color var(--transition), background var(--transition);
 }
 
@@ -123,10 +124,10 @@
 }
 
 @media (max-width: 900px) {
-  .category-toggle { grid-template-columns: repeat(3, 1fr); }
+  .category-toggle__item { flex-basis: 150px; }
 }
 
 @media (max-width: 640px) {
-  .category-toggle { grid-template-columns: repeat(2, 1fr); }
+  .category-toggle__item { flex-basis: 40%; }
   .category-toggle__icon { width: 64px; height: 64px; }
 }
