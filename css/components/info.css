@@ -1,0 +1,179 @@
+/* ==========================================================================
+   INFORMATION SECTION
+   Plain HTML rows (not data-driven) so each one can have its own layout.
+   They share the .info-row / .info-row--reverse / .info-row__media /
+   .info-row__content classes below, plus whatever content classes
+   (.info-list, .info-quote, etc.) a given row needs.
+   ========================================================================== */
+.info {
+  background: var(--info-bg);
+  color: var(--info-text);
+
+  /* Re-skin the shared carousel controls for the deep background */
+  --carousel-arrow-bg: var(--info-arrow-bg);
+  --carousel-arrow-hover-bg: var(--info-arrow-hover-bg);
+  --carousel-arrow-text: var(--info-text);
+  --carousel-dot: var(--info-text);
+}
+
+.info .section-heading h2,
+.info .eyebrow {
+  color: var(--info-heading);
+}
+
+/* ---- Shared alternating media row (one full "page" per slide) ----
+   Two-column grid on wide screens. Horizontal padding keeps content clear
+   of the prev/next arrows, which sit on the sides of the carousel until
+   the layout stacks (see media queries below). ---- */
+.info-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-areas: "media content";
+  align-items: center;
+  align-self: flex-start;
+  gap: clamp(var(--space-md), 4vw, var(--space-lg));
+  padding: var(--space-lg) clamp(56px, 6vw, 80px);
+}
+
+.info-row--reverse {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-areas: "content media";
+}
+
+.info-row__media {
+  grid-area: media;
+  width: 100%;
+  max-width: 420px;
+  justify-self: center;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-subtle);
+  background: var(--info-media-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.info-row__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info-row__placeholder {
+  font-size: var(--fs-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--info-text);
+  opacity: 0.5;
+}
+
+.info-row__content {
+  grid-area: content;
+  min-width: 0;
+  max-width: 62ch;
+  text-align: left;
+}
+
+.info-row__content h3 {
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+  line-height: 1.15;
+  color: var(--info-slide-title);
+  margin-bottom: var(--space-sm);
+}
+
+.info-row__content p {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.65;
+  margin: 0 0 var(--space-sm);
+}
+
+.info-row__content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- Reusable content pieces a row can opt into ---- */
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: var(--space-sm);
+}
+
+.info-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+}
+
+.info-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--info-highlight);
+  font-weight: 700;
+}
+
+.info-quote {
+  margin: var(--space-sm) 0 0;
+}
+
+.info-quote p {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-style: italic;
+  margin-bottom: var(--space-sm);
+}
+
+.info-quote cite {
+  display: block;
+  font-size: var(--fs-sm);
+  font-style: normal;
+  opacity: 0.75;
+}
+
+/* ---- Stacked layout: image on top, text below. The arrows move down
+   beside the dots so the text can use the full width of the slide. ---- */
+@media (max-width: 900px) {
+  .info-row,
+  .info-row--reverse {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "media"
+      "content";
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-sm) calc(44px + var(--space-md) * 1.5);
+  }
+
+  .info-row__media {
+    max-width: 480px;
+  }
+
+  .info-row__content {
+    justify-self: center;
+  }
+
+  .info .carousel__arrow {
+    top: auto;
+    bottom: var(--space-xs);
+    translate: none;
+  }
+
+  .info .carousel__arrow--prev { left: var(--space-xs); }
+  .info .carousel__arrow--next { right: var(--space-xs); }
+
+  .info .carousel__dots {
+    bottom: calc(var(--space-xs) + 22px - 5px);
+  }
+}
+
+@media (max-width: 560px) {
+  .info-row,
+  .info-row--reverse {
+    padding-inline: 0;
+  }
+
+  .info-row__content h3 {
+    text-align: center;
+  }
+}

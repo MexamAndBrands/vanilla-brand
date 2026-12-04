@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="green-highlight">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Origin Vanilla</title>
+  <meta name="description" content="Pure vanilla pods, extract, paste and powder.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tokens: shared sizes + the color slots every component reads -->
+  <link rel="stylesheet" href="css/tokens/base.css">
+  <link rel="stylesheet" href="css/tokens/colors.css">
+  <!-- Themes: each fills in the palette (see css/themes/_template.css) -->
+  <link rel="stylesheet" href="css/themes/green-highlight.css">
+  <link rel="stylesheet" href="css/themes/yellow-highlight.css">
+  <link rel="stylesheet" href="css/themes/vanilla-bean.css">
+  <link rel="stylesheet" href="css/themes/cured-bean.css">
+  <link rel="stylesheet" href="css/themes/pastel-citrus.css">
+  <link rel="stylesheet" href="css/themes/forest-floor.css">
+  <link rel="stylesheet" href="css/themes/voladores.css">
+  <!-- Layout + components -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components/header.css">
+  <link rel="stylesheet" href="css/components/hero.css">
+  <link rel="stylesheet" href="css/components/categories.css">
+  <link rel="stylesheet" href="css/components/info.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/theme-switcher.css">
+  <link rel="stylesheet" href="css/components/theme-builder.css">
+  <script src="js/data/themes.data.js"></script>
+  <script src="js/theme-switcher.js"></script>
+  <script src="js/theme-builder.js"></script>
+</head>
+<body>
+
+  <div id="header-root" data-include="components/header.html"></div>
+
+  <main>
+
+    <div id="hero-root" data-include="components/hero.html"></div>
+
+    <div id="categories-root" data-include="components/categories.html"></div>
+
+    <div id="info-root" data-include="components/info.html"></div>
+
+  </main>
+
+  <div id="footer-root" data-include="components/footer.html"></div>
+
+  <script src="js/data/categories.data.js" defer></script>
+  <script src="js/data/products.data.js" defer></script>
+  <script src="js/data/hero.data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
