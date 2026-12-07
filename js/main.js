@@ -3,35 +3,6 @@
 
 (function () {
   /* ---------------------------------------------------------------------
-     Loads each [data-include] mount point's HTML component from the
-     components/ folder before the rest of the page initializes. Repeats
-     until none are left, so components can include other components
-  --------------------------------------------------------------------- */
-  async function includeComponents() {
-    let mounts;
-    while ((mounts = Array.from(document.querySelectorAll("[data-include]"))).length) {
-      await includeMounts(mounts);
-    }
-  }
-
-  async function includeMounts(mounts) {
-    await Promise.all(
-      mounts.map(async (mount) => {
-        const url = mount.getAttribute("data-include");
-        try {
-          const res = await fetch(url);
-          if (!res.ok) throw new Error(`Failed to load ${url}`);
-          mount.outerHTML = await res.text();
-        } catch (err) {
-          console.error(err);
-          mount.removeAttribute("data-include");
-          mount.innerHTML = `<p style="color:#c66">Could not load component: ${url}</p>`;
-        }
-      })
-    );
-  }
-
-  /* ---------------------------------------------------------------------
      Product category toggle + rendering
   --------------------------------------------------------------------- */
   function initProducts() {
@@ -133,9 +104,7 @@
     update();
   }
 
-  document.addEventListener("DOMContentLoaded", async () => {
-    await includeComponents();
-
+  document.addEventListener("DOMContentLoaded", () => {
     initProducts();
     initNavSpy();
   });

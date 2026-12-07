@@ -1,0 +1,24 @@
+/* ==========================================================================
+   HERO — the full product range on a white panel at the top of the page
+   ========================================================================== */
+.hero {
+  padding-block: var(--space-md) 0;
+}
+
+.hero picture {
+  display: block;
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The origin section follows straight on, so it needs less space above */
+.hero + .values {
+  padding-top: var(--space-lg);
+}
