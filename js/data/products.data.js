@@ -1,5 +1,7 @@
 // Product catalogue for the vanilla brand site.
 // Edit this list to add/remove/update products — the UI renders from here.
+// rating (out of 5) and sold are PLACEHOLDERS for design testing:
+// replace them with real review and order numbers before launch.
 window.VANILLA_PRODUCTS = [
   {
     id: "pod-01",
@@ -7,6 +9,8 @@ window.VANILLA_PRODUCTS = [
     name: "Vanilla Beans — Glass Tube (3 beans)",
     description: "Three plump whole vanilla beans in a luxury glass tube.",
     price: "$17.99",
+    rating: 5,
+    sold: "1,240",
     image: "images/product-images/pods.jpg"
   },
   {
@@ -15,6 +19,8 @@ window.VANILLA_PRODUCTS = [
     name: "Vanilla Beans — Aluminum Sleeve (3 beans)",
     description: "Three whole vanilla beans in a sealed aluminum sleeve.",
     price: "$15.99",
+    rating: 5,
+    sold: "860",
     image: "images/product-images/pods.jpg"
   },
   {
@@ -23,6 +29,8 @@ window.VANILLA_PRODUCTS = [
     name: "Pure Vanilla Extract — Amber Glass (100 ml)",
     description: "Pure extract in an amber glass bottle with aluminum cap.",
     price: "$11.99",
+    rating: 5,
+    sold: "2,130",
     image: "images/product-images/extract.jpg"
   },
   {
@@ -31,6 +39,8 @@ window.VANILLA_PRODUCTS = [
     name: "Pure Vanilla Extract — Amber Bottle (100 ml)",
     description: "Pure extract in a lightweight amber bottle.",
     price: "$9.99",
+    rating: 5,
+    sold: "1,580",
     image: "images/product-images/extract.jpg"
   },
   {
@@ -39,6 +49,8 @@ window.VANILLA_PRODUCTS = [
     name: "Vanilla Bean Paste — Amber Glass Jar (100 ml)",
     description: "Thick paste packed with real vanilla seeds, in amber glass.",
     price: "$12.99",
+    rating: 5,
+    sold: "970",
     image: "images/product-images/paste.jpg"
   },
   {
@@ -47,6 +59,8 @@ window.VANILLA_PRODUCTS = [
     name: "Vanilla Bean Paste — Squeeze Tub (100 ml)",
     description: "Our seed-rich paste in an easy squeeze tub.",
     price: "$10.99",
+    rating: 5,
+    sold: "640",
     image: "images/product-images/paste.jpg"
   }
 ];

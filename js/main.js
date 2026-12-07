@@ -146,6 +146,11 @@
           <div class="product-card__body">
             <h3 class="product-card__name">${p.name}</h3>
             <p class="product-card__desc">${p.description}</p>
+            ${p.rating ? `
+            <div class="product-card__meta">
+              <span class="product-card__stars" role="img" aria-label="Rated ${p.rating} out of 5">${"★".repeat(Math.round(p.rating))}${"☆".repeat(5 - Math.round(p.rating))}</span>
+              ${p.sold ? `<span class="product-card__sold">${p.sold} bought</span>` : ""}
+            </div>` : ""}
             <span class="product-card__price">${p.price}</span>
           </div>
         </article>`

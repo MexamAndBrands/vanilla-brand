@@ -60,6 +60,7 @@
   --card-image-to: var(--palette-base);
   --card-text-muted: var(--palette-ink-soft);
   --card-price: var(--palette-accent);
+  --card-stars: #e0a526;               /* review stars */
 
   /* ---- Info section ---- */
   --info-bg: var(--palette-deep);
