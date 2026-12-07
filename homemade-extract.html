@@ -33,44 +33,181 @@
   </header>
 
   <main class="article">
-    <div class="article__inner">
-      <a class="article__back" href="index.html">&larr; Back to home</a>
-      <span class="eyebrow">In the Kitchen</span>
-      <h1>Make Vanilla Extract at Home</h1>
-      <p class="article__lead">All you need is whole vanilla beans, a bottle of spirit and patience. Time does the rest.</p>
 
-      <h2>You will need</h2>
-      <ul>
-        <li><strong>Vanilla beans:</strong> about 25 g for every 250 ml of alcohol. That is roughly 6&ndash;8 beans, depending on size. A tube of 3 beans makes about 100 ml.</li>
-        <li><strong>Alcohol:</strong> any spirit of at least 35&ndash;40% ABV. Vodka gives the cleanest vanilla flavor; rum or bourbon add their own warmth.</li>
-        <li><strong>A clean glass jar or bottle</strong> with a tight lid, preferably dark (amber) glass.</li>
-      </ul>
+    <section class="page-hero">
+      <div class="page-hero__media">
+        <img src="images/hero-images/pods-package.webp" alt="A bundle of cured vanilla beans tied with string" style="object-position:30% center">
+      </div>
+      <div class="page-hero__panel">
+        <a class="page-hero__back" href="index.html">&larr; Back to home</a>
+        <span class="eyebrow">In the Kitchen</span>
+        <h1>Make Vanilla Extract at Home</h1>
+        <p>All you need is whole vanilla beans, a bottle of spirit and patience. Time does the rest.</p>
+      </div>
+    </section>
 
-      <h2>Method</h2>
-      <ol class="article__steps">
-        <li><strong>Split the beans.</strong> Slice each bean lengthwise with a sharp knife, leaving the tip joined, so the alcohol can reach the seeds. Cut long beans in half to fit your jar.</li>
-        <li><strong>Fill the jar.</strong> Put the beans in the jar and pour in the alcohol. Make sure the beans are fully covered.</li>
-        <li><strong>Seal and store.</strong> Close tightly and keep in a cool, dark cupboard.</li>
-        <li><strong>Shake weekly.</strong> Give the jar a shake once a week. The liquid will slowly turn amber, then deep brown.</li>
-        <li><strong>Wait.</strong> It is usable after about 8 weeks, but the flavor keeps improving for 6&ndash;12 months.</li>
-      </ol>
+    <div class="pattern-band" aria-hidden="true"></div>
 
-      <h2>Tips</h2>
-      <ul>
-        <li>Keep it going: as you use the extract, top it up with alcohol and add a fresh bean now and then.</li>
-        <li>Leave the beans in the bottle. Specks of seed in your extract are a good sign.</li>
-        <li>Once finished, dry the spent pods and bury them in sugar to make vanilla sugar.</li>
-      </ul>
+    <section class="page-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Three Ingredients</span>
+          <h2>You Will Need</h2>
+        </div>
+        <ul class="need-grid">
+          <li class="need-card">
+            <svg class="hexicon" viewBox="0 0 48 48" aria-hidden="true"><path class="hexicon__hex" d="M24 4 41.3 14v20L24 44 6.7 34V14Z"/><path d="M16 14h16M19 14c-1 7 0 14 2 20M24 14v20M29 14c1 7 0 14-2 20"/></svg>
+            <h3>Vanilla beans</h3>
+            <span class="need-card__stat">25 g</span>
+            <p>for every 250 ml of alcohol, roughly 6&ndash;8 beans</p>
+          </li>
+          <li class="need-card">
+            <svg class="hexicon" viewBox="0 0 48 48" aria-hidden="true"><path class="hexicon__hex" d="M24 4 41.3 14v20L24 44 6.7 34V14Z"/><path d="M22 12h4v6l3 4v12a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V22l3-4ZM19 27h10"/></svg>
+            <h3>A spirit</h3>
+            <span class="need-card__stat">35&ndash;40%</span>
+            <p>alcohol or more. Vodka is cleanest; rum or bourbon add warmth</p>
+          </li>
+          <li class="need-card">
+            <svg class="hexicon" viewBox="0 0 48 48" aria-hidden="true"><path class="hexicon__hex" d="M24 4 41.3 14v20L24 44 6.7 34V14Z"/><path d="M18 15h12v4H18ZM17 19h14v13a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2ZM17 25h14"/></svg>
+            <h3>A glass jar</h3>
+            <span class="need-card__stat">Amber</span>
+            <p>glass with a tight lid, kept somewhere cool and dark</p>
+          </li>
+        </ul>
 
-      <nav class="article__more" aria-label="More from Origin Vanilla">
+        <div class="calc" data-extract-calc>
+          <div class="calc__ask">
+            <h3>How much do you want to make?</h3>
+            <div class="calc__options" role="group" aria-label="Amount of alcohol">
+              <button type="button" class="calc__option" data-ml="100">100 ml</button>
+              <button type="button" class="calc__option is-active" data-ml="250" aria-pressed="true">250 ml</button>
+              <button type="button" class="calc__option" data-ml="500">500 ml</button>
+              <button type="button" class="calc__option" data-ml="1000">1 litre</button>
+            </div>
+          </div>
+          <div class="calc__result" aria-live="polite">
+            <span class="calc__grams" data-calc-grams>25 g</span>
+            <span class="calc__beans" data-calc-beans>of beans, about 6&ndash;8 beans</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section page-section--surface">
+      <div class="container method">
+        <div class="section-heading">
+          <span class="eyebrow">Step by Step</span>
+          <h2>Method</h2>
+        </div>
+        <ol class="method__list">
+          <li class="method__step">
+            <svg class="hexicon hexicon--num" viewBox="0 0 48 48" aria-hidden="true"><path class="hexicon__hex" d="M24 4 41.3 14v20L24 44 6.7 34V14Z"/><text x="24" y="25" text-anchor="middle" dominant-baseline="middle">1</text></svg>
+            <div>
+              <h3>Split the beans</h3>
+              <p>Slice each bean lengthwise with a sharp knife, leaving the tip joined, so the alcohol can reach the seeds. Cut long beans in half to fit your jar.</p>
+            </div>
+          </li>
+          <li class="method__step">
+            <svg class="hexicon hexicon--num" viewBox="0 0 48 48" aria-hidden="true"><path class="hexicon__hex" d="M24 4 41.3 14v20L24 44 6.7 34V14Z"/><text x="24" y="25" text-anchor="middle" dominant-baseline="middle">2</text></svg>
+            <div>
+              <h3>Fill the jar</h3>
+              <p>Put the beans in the jar and pour in the alcohol. Make sure every bean is fully covered.</p>
+            </div>
+          </li>
+          <li class="method__step">
+            <svg class="hexicon hexicon--num" viewBox="0 0 48 48" aria-hidden="true"><path class="hexicon__hex" d="M24 4 41.3 14v20L24 44 6.7 34V14Z"/><text x="24" y="25" text-anchor="middle" dominant-baseline="middle">3</text></svg>
+            <div>
+              <h3>Seal and store</h3>
+              <p>Close the lid tightly and keep the jar in a cool, dark cupboard.</p>
+            </div>
+          </li>
+          <li class="method__step">
+            <svg class="hexicon hexicon--num" viewBox="0 0 48 48" aria-hidden="true"><path class="hexicon__hex" d="M24 4 41.3 14v20L24 44 6.7 34V14Z"/><text x="24" y="25" text-anchor="middle" dominant-baseline="middle">4</text></svg>
+            <div>
+              <h3>Shake weekly</h3>
+              <p>Give it a shake once a week. The liquid slowly turns amber, then deep brown.</p>
+            </div>
+          </li>
+          <li class="method__step">
+            <svg class="hexicon hexicon--num" viewBox="0 0 48 48" aria-hidden="true"><path class="hexicon__hex" d="M24 4 41.3 14v20L24 44 6.7 34V14Z"/><text x="24" y="25" text-anchor="middle" dominant-baseline="middle">5</text></svg>
+            <div>
+              <h3>Be patient</h3>
+              <p>It is usable after about 8 weeks, and keeps getting better for 6&ndash;12 months.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="page-section page-section--deep">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Watch It Change</span>
+          <h2>From Gold to Deep Brown</h2>
+        </div>
+        <div class="steep">
+          <div class="steep__bar" aria-hidden="true"></div>
+          <ol class="steep__marks">
+            <li><strong>Week 1</strong><span>Pale gold</span></li>
+            <li><strong>Week 4</strong><span>Amber</span></li>
+            <li><strong>Week 8</strong><span>Brown: ready to use</span></li>
+            <li><strong>6&ndash;12 months</strong><span>Deep and at its best</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Good to Know</span>
+          <h2>Tips</h2>
+        </div>
+        <ul class="tip-grid">
+          <li class="tip-card">
+            <svg class="hexicon" viewBox="0 0 48 48" aria-hidden="true"><path class="hexicon__hex" d="M24 4 41.3 14v20L24 44 6.7 34V14Z"/><path d="M32 22a8 8 0 0 0-15-3M16 26a8 8 0 0 0 15 3M17 14v5h5M31 34v-5h-5"/></svg>
+            <h3>Keep it going</h3>
+            <p>As you use the extract, top it up with alcohol and add a fresh bean now and then.</p>
+          </li>
+          <li class="tip-card">
+            <svg class="hexicon" viewBox="0 0 48 48" aria-hidden="true"><path class="hexicon__hex" d="M24 4 41.3 14v20L24 44 6.7 34V14Z"/><path d="M15 33c2-9 9-16 18-18-2 9-9 16-18 18ZM18 30l12-12"/></svg>
+            <h3>Leave the beans in</h3>
+            <p>Specks of seed in your extract are a good sign: they keep adding flavor.</p>
+          </li>
+          <li class="tip-card">
+            <svg class="hexicon" viewBox="0 0 48 48" aria-hidden="true"><path class="hexicon__hex" d="M24 4 41.3 14v20L24 44 6.7 34V14Z"/><path d="M14 20l10-5 10 5v10l-10 5-10-5ZM14 20l10 5 10-5M24 25v10"/></svg>
+            <h3>Nothing wasted</h3>
+            <p>Once finished, dry the spent pods and bury them in sugar to make vanilla sugar.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="page-section page-section--surface">
+      <div class="container cta">
+        <div class="cta__image">
+          <img src="images/product-images/bean-glass-tube.png" alt="Mexican vanilla beans in a glass tube" loading="lazy">
+        </div>
+        <div class="cta__text">
+          <span class="eyebrow">Start Here</span>
+          <h2>Begin With Whole Beans</h2>
+          <p>Our Mexican vanilla beans come three to a tube, enough for about 100 ml of extract.</p>
+          <a class="btn" href="index.html#categories">Shop Vanilla Beans</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section page-explore">
+      <div class="container">
         <span class="eyebrow">Keep Exploring</span>
-        <div class="article__links">
+        <div class="page-explore__links">
           <a class="btn" href="index.html#categories">Shop Vanilla</a>
           <a class="btn btn--outline" href="origins.html">The Origins of Vanilla</a>
           <a class="btn btn--outline" href="recipes.html">Vanilla Recipes</a>
         </div>
-      </nav>
-    </div>
+      </div>
+    </section>
+
   </main>
 
   <div class="pattern-band" aria-hidden="true"></div>
@@ -114,5 +251,6 @@
   </footer>
 
   <script src="js/main.js" defer></script>
+  <script src="js/extract-calculator.js" defer></script>
 </body>
 </html>
