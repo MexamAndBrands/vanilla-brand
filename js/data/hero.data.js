@@ -2,23 +2,23 @@
 // clicked (e.g. to the products or info section, or an external URL).
 window.VANILLA_HERO_SLIDES = [
   {
-    eyebrow: "Harvested with Care",
-    title: "Pure Vanilla, Naturally.",
-    subtitle: "Grown, pollinated and cured by hand.",
+    eyebrow: "Mexican Vanilla",
+    title: "From the Birthplace of Vanilla.",
+    subtitle: "Grown, pollinated and cured by hand in Mexico, where vanilla began.",
     image: "images/hero-images/vanilla-farm.jpg",
     link: "#categories"
   },
   {
-    eyebrow: "Single Origin",
+    eyebrow: "Grown & Made in Mexico",
     title: "From Pod to Pantry.",
-    subtitle: "Whole beans, extract and paste from a single origin.",
+    subtitle: "Whole beans, extract and paste, all made in vanilla's homeland.",
     image: "images/hero-images/pods-package.webp",
     link: "#categories"
   },
   {
     eyebrow: "Baker's Choice",
-    title: "Flavor You Can Trust.",
-    subtitle: "Nothing added. Just vanilla.",
+    title: "The Original Vanilla.",
+    subtitle: "Nothing added. Just Mexican vanilla, as it has always been.",
     image: "images/hero-images/baking.jpg",
     link: "#info"
   }
