@@ -114,16 +114,17 @@
     const toggleWrap = document.querySelector("[data-category-toggle]");
     if (!grid || !window.VANILLA_PRODUCTS) return;
 
-    // Build the category filter buttons from data, using logo images
-    // instead of emoji icons.
+    // Build the category filter buttons from data: a hexagon frame with a
+    // simple line icon inside.
     if (toggleWrap && window.VANILLA_CATEGORIES) {
       toggleWrap.innerHTML = window.VANILLA_CATEGORIES
         .map(
           (c) => `
         <button class="category-toggle__item" data-category="${c.id}">
-          <span class="category-toggle__icon">
-            <img src="${c.logo}" alt="${c.label}" loading="lazy">
-          </span>
+          <svg class="category-toggle__icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path class="category-toggle__hex" d="M24 4 41.3 14v20L24 44 6.7 34V14Z"/>
+            <path class="category-toggle__glyph" d="${c.icon}"/>
+          </svg>
           <span class="category-toggle__label">${c.label}</span>
         </button>`
         )
