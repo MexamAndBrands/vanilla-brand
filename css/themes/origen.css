@@ -29,9 +29,6 @@
   --header-nav-active-bg: #8f5419;   /* Canela oscura: cream text passes AA */
   --btn-hover-bg: #8f5419;
   --header-nav-active-text: var(--palette-on-deep);
-  --hero-eyebrow: var(--palette-on-deep);
-  --hero-overlay: rgba(43, 18, 16, 0.72);
-  --carousel-dot: var(--palette-on-deep);
   --category-icon-bg: var(--palette-surface);
   --category-active-bg: transparent;
   --category-active-border: transparent;
@@ -39,9 +36,8 @@
   --card-image-from: #ffffff;
   --card-image-to: #ffffff;
   --card-stars: #ebb137;
-  --info-heading: var(--palette-accent-soft);
   --footer-heading: var(--palette-accent-soft);
   --footer-brand-highlight: var(--palette-on-deep);
-  --footer-bg: var(--palette-line-deep);   /* a shade darker than the info section above it */
+  --footer-bg: var(--palette-line-deep);   /* a shade darker than the cacao panels */
   --footer-border: var(--palette-deep-alt);
 }

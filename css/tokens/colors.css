@@ -24,12 +24,6 @@
   --page-text: var(--palette-ink);
   --page-eyebrow: var(--palette-accent);
 
-  /* ---- Carousel controls (hero, info) ---- */
-  --carousel-arrow-bg: color-mix(in srgb, var(--palette-base) 85%, transparent);
-  --carousel-arrow-hover-bg: var(--palette-surface);
-  --carousel-arrow-text: var(--palette-ink);
-  --carousel-dot: var(--palette-surface);
-
   /* ---- Header ---- */
   --header-bg: var(--palette-base);
   --header-text: var(--palette-ink);
@@ -39,11 +33,6 @@
   --header-nav-active-text: var(--palette-on-deep);
 
   /* ---- Hero ---- */
-  --hero-slide-bg: var(--palette-surface);     /* shows before the image loads */
-  --hero-caption-text: var(--palette-on-deep);
-  --hero-caption-hover: var(--palette-accent-soft);
-  --hero-eyebrow: var(--palette-accent);
-  --hero-overlay: rgba(0, 0, 0, 0.55);         /* gradient behind the caption */
 
   /* ---- Category toggle ---- */
   --category-label: var(--palette-ink);
@@ -65,14 +54,6 @@
   --card-stars: #e0a526;               /* review stars */
 
   /* ---- Info section ---- */
-  --info-bg: var(--palette-deep);
-  --info-text: var(--palette-on-deep);
-  --info-heading: var(--palette-accent-soft);
-  --info-highlight: var(--palette-accent-soft); /* list check marks */
-  --info-slide-title: var(--palette-accent-soft); /* title of each carousel slide */
-  --info-media-bg: var(--palette-deep-alt);
-  --info-arrow-bg: rgba(255, 255, 255, 0.12);
-  --info-arrow-hover-bg: rgba(255, 255, 255, 0.25);
 
   /* ---- Footer ---- */
   --footer-bg: var(--palette-deep);

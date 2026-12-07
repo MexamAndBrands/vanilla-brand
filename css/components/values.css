@@ -12,9 +12,10 @@
   text-align: center;
 }
 
+/* Hexagon frame + line icon, same style as the shop filters */
 .values__icon {
-  width: 56px;
-  height: 56px;
+  width: 84px;
+  height: 84px;
   margin: 0 auto var(--space-sm);
   fill: none;
   stroke: var(--palette-accent);
@@ -23,8 +24,14 @@
   stroke-linejoin: round;
 }
 
+.values__hex {
+  fill: var(--palette-surface);
+  stroke: var(--palette-line);
+  stroke-width: 1.4;
+}
+
 .values__item h3 {
-  font-size: 1rem;
+  font-size: 1.0625rem;
   text-transform: uppercase;
   letter-spacing: 0.2em;
   margin-bottom: 0.4rem;
@@ -32,8 +39,8 @@
 
 .values__item p {
   margin: 0 auto;
-  max-width: 24ch;
-  font-size: 0.9375rem;
+  max-width: 26ch;
+  font-size: 1rem;
   color: var(--palette-ink-soft);
 }
 
@@ -45,6 +52,14 @@
 .values__intro {
   max-width: 46rem;
   margin: 0 auto var(--space-lg);
+}
+
+.values__intro h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .values__intro p {
