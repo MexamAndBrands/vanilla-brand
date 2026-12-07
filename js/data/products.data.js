@@ -11,7 +11,7 @@ window.VANILLA_PRODUCTS = [
     price: "$17.99",
     rating: 5,
     sold: "1,240",
-    image: "images/product-images/pods.jpg"
+    image: "images/product-images/bean-glass-tube.png"
   },
   {
     id: "pod-02",
@@ -21,7 +21,7 @@ window.VANILLA_PRODUCTS = [
     price: "$15.99",
     rating: 5,
     sold: "860",
-    image: "images/product-images/pods.jpg"
+    image: "images/product-images/bean-plastic-tube.png"
   },
   {
     id: "extract-01",
@@ -31,7 +31,7 @@ window.VANILLA_PRODUCTS = [
     price: "$11.99",
     rating: 5,
     sold: "2,130",
-    image: "images/product-images/extract.jpg"
+    image: "images/product-images/extract-glass-bottle.png"
   },
   {
     id: "extract-02",
@@ -41,7 +41,7 @@ window.VANILLA_PRODUCTS = [
     price: "$9.99",
     rating: 5,
     sold: "1,580",
-    image: "images/product-images/extract.jpg"
+    image: "images/product-images/extract-plastic-bottle.png"
   },
   {
     id: "paste-01",
@@ -51,16 +51,16 @@ window.VANILLA_PRODUCTS = [
     price: "$12.99",
     rating: 5,
     sold: "970",
-    image: "images/product-images/paste.jpg"
+    image: "images/product-images/paste-jar.png"
   },
   {
     id: "paste-02",
     category: "paste",
-    name: "Vanilla Bean Paste — Squeeze Tub (100 ml)",
-    description: "Our seed-rich paste in an easy squeeze tub.",
+    name: "Vanilla Bean Paste — Squeeze Tube (100 ml)",
+    description: "Our seed-rich paste in an easy squeeze tube.",
     price: "$10.99",
     rating: 5,
     sold: "640",
-    image: "images/product-images/paste.jpg"
+    image: "images/product-images/paste-squeeze-tube.png"
   }
 ];
