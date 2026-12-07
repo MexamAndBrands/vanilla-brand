@@ -1,21 +1,26 @@
 /* ==========================================================================
-   HERO — the full product range on a white panel at the top of the page
+   HERO — the full product range on a white band that spans the whole page.
+   The photo's background has been lifted to pure white (#fff), so it
+   blends into the band with no visible edge at any width.
    ========================================================================== */
 .hero {
-  padding-block: var(--space-md) 0;
+  padding-block: var(--space-sm);
+  background: #fff;
+  border-bottom: 1px solid var(--palette-line);
 }
 
 .hero picture {
   display: block;
-  background: #fff;
-  border-radius: var(--radius);
-  overflow: hidden;
+  width: min(100%, 860px);
+  margin-inline: auto;
 }
 
 .hero__image {
   display: block;
   width: 100%;
   height: auto;
+  max-height: 52vh;
+  object-fit: contain;
 }
 
 /* The origin section follows straight on, so it needs less space above */
