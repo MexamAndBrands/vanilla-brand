@@ -6,7 +6,6 @@
 .hero {
   padding-block: var(--space-sm);
   background: #fff;
-  border-bottom: 1px solid var(--palette-line);
 }
 
 .hero picture {
@@ -24,6 +23,6 @@
 }
 
 /* The origin section follows straight on, so it needs less space above */
-.hero + .values {
+.pattern-band + .values {
   padding-top: var(--space-lg);
 }

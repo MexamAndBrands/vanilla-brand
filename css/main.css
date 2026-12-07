@@ -109,3 +109,15 @@ section {
   color: var(--btn-bg, var(--palette-ink));
 }
 
+
+/* ==========================================================================
+   PATTERN BAND — the brand banner, tiled across the full page width
+   ========================================================================== */
+.pattern-band {
+  height: 56px;
+  background: #a2a881 url("../images/patterns/banner-tile.png") repeat-x center / auto 100%;
+}
+
+@media (max-width: 640px) {
+  .pattern-band { height: 40px; }
+}
