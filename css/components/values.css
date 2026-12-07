@@ -1,0 +1,42 @@
+/* ==========================================================================
+   VALUES ROW — four short promises with hexagon line icons
+   ========================================================================== */
+.values {
+  padding-block: var(--space-lg);
+}
+
+.values__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.values__icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto var(--space-sm);
+  fill: none;
+  stroke: var(--palette-accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.values__item h3 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 0.4rem;
+}
+
+.values__item p {
+  margin: 0 auto;
+  max-width: 24ch;
+  font-size: 0.9375rem;
+  color: var(--palette-ink-soft);
+}
+
+@media (max-width: 900px) {
+  .values__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-lg); }
+}

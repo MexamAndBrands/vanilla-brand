@@ -4,14 +4,15 @@
    ========================================================================== */
 :root {
   /* ---- Typography ---- */
-  --font-display: "Playfair Display", "Georgia", serif;
-  --font-body: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Tenor Sans", "Optima", "Candara", sans-serif;           /* wordmark, hero titles */
+  --font-heading: "Roboto Condensed", "Arial Narrow", sans-serif;           /* headlines, nav, buttons, labels */
+  --font-body: "Lato", -apple-system, BlinkMacSystemFont, sans-serif;        /* body text */
 
   --fs-huge: clamp(3rem, 9vw, 7rem);
   --fs-xl: clamp(2.2rem, 5vw, 3.6rem);
   --fs-lg: clamp(1.6rem, 3vw, 2.4rem);
   --fs-md: clamp(1.1rem, 1.6vw, 1.4rem);
-  --fs-body: 1rem;
+  --fs-body: 1.0625rem;
   --fs-sm: 0.85rem;
 
   /* ---- Spacing ---- */
@@ -23,7 +24,7 @@
 
   /* ---- Layout ---- */
   --max-width: 1280px;
-  --radius: 10px;
+  --radius: 8px;
   --radius-sm: 6px;
   --radius-subtle: 3px;
   --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);

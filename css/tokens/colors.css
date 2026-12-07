@@ -35,6 +35,8 @@
   --header-text: var(--palette-ink);
   --header-highlight: var(--palette-accent);   /* accented part of the name */
   --header-border: var(--palette-line);
+  --header-nav-active-bg: var(--palette-accent);
+  --header-nav-active-text: var(--palette-on-deep);
 
   /* ---- Hero ---- */
   --hero-slide-bg: var(--palette-surface);     /* shows before the image loads */
@@ -76,7 +78,8 @@
   --footer-bg: var(--palette-deep);
   --footer-text: var(--palette-on-deep);
   --footer-subtext: color-mix(in srgb, var(--palette-on-deep) 72%, var(--palette-deep)); /* tagline, copyright */
-  --footer-heading: var(--palette-accent-soft); /* column titles + brand accent */
+  --footer-heading: var(--palette-accent-soft); /* column titles */
+  --footer-brand-highlight: var(--footer-heading); /* accented part of the name */
   --footer-link-hover: var(--palette-accent-soft);
   --footer-border: var(--palette-line-deep);
 

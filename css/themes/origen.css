@@ -1,0 +1,47 @@
+/* ==========================================================================
+   THEME — "Origen" (default)
+   The vanilla line palette from the brand design document: vanilla cream
+   pages, cacao text and frames, cinnamon accents, honey highlights.
+   Contrast (WCAG): cacao on cream 10.2:1, cream on cacao 10.2:1,
+   canela on cream 3.6:1 (large/bold text only), canela oscura 5.1:1.
+   ========================================================================== */
+[data-theme="origen"] {
+  /* ---- Light areas ---- */
+  --palette-base: #fce9d0;           /* Vainilla — page background */
+  --palette-surface: #fff6ea;        /* Vainilla, lightened — cards, panels */
+  --palette-ink: #582725;            /* Cacao — text */
+  --palette-ink-soft: #6f4542;       /* Cacao, softened — secondary text */
+  --palette-line: #deb88e;           /* Arena — borders, dividers */
+
+  /* ---- Accent ---- */
+  --palette-accent: #b16b21;         /* Canela — prices, active states */
+  --palette-accent-soft: #ebb137;    /* Miel — highlights on deep areas */
+
+  /* ---- Deep areas ---- */
+  --palette-deep: #582725;           /* Cacao */
+  --palette-deep-alt: #6b322f;       /* Cacao, lifted — inner panels */
+  --palette-on-deep: #fce9d0;        /* Vainilla on cacao */
+  --palette-line-deep: #3f1b19;      /* Cacao, darkened */
+
+  /* ---- Part overrides ---- */
+  --page-eyebrow: #8f5419;           /* Canela oscura: small text passes AA */
+  --header-highlight: var(--palette-ink);
+  --header-nav-active-bg: #8f5419;   /* Canela oscura: cream text passes AA */
+  --btn-hover-bg: #8f5419;
+  --header-nav-active-text: var(--palette-on-deep);
+  --hero-eyebrow: var(--palette-on-deep);
+  --hero-overlay: rgba(43, 18, 16, 0.72);
+  --carousel-dot: var(--palette-on-deep);
+  --category-icon-bg: var(--palette-surface);
+  --category-active-bg: transparent;
+  --category-active-border: transparent;
+  --category-active-icon-bg: var(--palette-line);
+  --card-image-from: #ffffff;
+  --card-image-to: #ffffff;
+  --card-stars: #ebb137;
+  --info-heading: var(--palette-accent-soft);
+  --footer-heading: var(--palette-accent-soft);
+  --footer-brand-highlight: var(--palette-on-deep);
+  --footer-bg: var(--palette-line-deep);   /* a shade darker than the info section above it */
+  --footer-border: var(--palette-deep-alt);
+}

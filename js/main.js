@@ -190,10 +190,45 @@
         <div class="hero__caption">
           ${s.eyebrow ? `<span class="eyebrow">${s.eyebrow}</span>` : ""}
           ${s.title ? `<h2>${s.title}</h2>` : ""}
+          ${s.subtitle ? `<p>${s.subtitle}</p>` : ""}
         </div>
       </${tag}>`;
       })
       .join("");
+  }
+
+  /* ---------------------------------------------------------------------
+     Scroll spy: puts .is-active on the header link whose section is in
+     view (the one crossing a line 40% down the screen).
+  --------------------------------------------------------------------- */
+  function initNavSpy() {
+    const links = Array.from(document.querySelectorAll(".site-nav__link"));
+    const pairs = links
+      .map((link) => [link, document.querySelector(link.getAttribute("href"))])
+      .filter(([, section]) => section);
+    if (!pairs.length) return;
+
+    function update() {
+      const line = window.innerHeight * 0.4;
+      let current = null;
+      pairs.forEach(([link, section]) => {
+        const r = section.getBoundingClientRect();
+        if (r.top <= line && r.bottom > line) current = link;
+      });
+      // At the very bottom the last sections can't reach the line, so pick
+      // the lowest one that has come into view.
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) {
+        pairs.forEach(([link, section]) => {
+          if (section.getBoundingClientRect().top < window.innerHeight * 0.75) current = link;
+        });
+      }
+      links.forEach((l) => l.classList.toggle("is-active", l === current));
+    }
+
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
@@ -201,6 +236,7 @@
 
     initHeroSlides();
     initProducts();
+    initNavSpy();
 
     const hero = document.querySelector("[data-carousel='hero']");
     if (hero) initCarousel(hero, { autoplay: true, interval: 5000 });

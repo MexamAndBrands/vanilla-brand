@@ -35,10 +35,10 @@ ul {
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-weight: 400;
   margin: 0;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .container {
@@ -49,9 +49,10 @@ h1, h2, h3, h4 {
 
 .eyebrow {
   display: inline-block;
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  letter-spacing: 0.25em;
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--page-eyebrow);
   margin-bottom: var(--space-xs);
@@ -59,6 +60,7 @@ h1, h2, h3, h4 {
 
 section {
   padding-block: var(--space-xl);
+  scroll-margin-top: 72px; /* clear the sticky header on anchor jumps */
 }
 
 /* ==========================================================================
@@ -70,7 +72,41 @@ section {
 }
 
 .section-heading h2 {
-  font-size: var(--fs-xl);
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* ==========================================================================
+   BUTTONS — pill shaped, Roboto Condensed caps
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.85em 2.2em;
+  border-radius: 999px;
+  border: 1px solid var(--btn-bg, var(--palette-ink));
+  background: var(--btn-bg, var(--palette-ink));
+  color: var(--btn-text, var(--palette-base));
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btn:hover {
+  background: var(--btn-hover-bg, var(--palette-accent));
+  border-color: var(--btn-hover-bg, var(--palette-accent));
+  color: var(--palette-on-deep);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--btn-bg, var(--palette-ink));
 }
 
 .carousel {

@@ -4,7 +4,8 @@
 // To remove it, delete this script, its CSS file and their tags in index.html.
 
 (function () {
-  const STORAGE_KEY = "vanilla-theme";
+  // Bumped when the default theme changes, so old saved picks don't hide it.
+  const STORAGE_KEY = "vanilla-theme-v2";
   const themes = window.VANILLA_THEMES || [];
   const root = document.documentElement;
   const known = (id) => themes.some((t) => t.id === id);

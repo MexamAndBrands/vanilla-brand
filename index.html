@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="green-highlight">
+<html lang="en" data-theme="origen">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,11 +7,12 @@
   <meta name="description" content="Pure vanilla beans, extract and paste.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Roboto+Condensed:wght@300;400;700&family=Tenor+Sans&display=swap" rel="stylesheet">
   <!-- Tokens: shared sizes + the color slots every component reads -->
   <link rel="stylesheet" href="css/tokens/base.css">
   <link rel="stylesheet" href="css/tokens/colors.css">
   <!-- Themes: each fills in the palette (see css/themes/_template.css) -->
+  <link rel="stylesheet" href="css/themes/origen.css">
   <link rel="stylesheet" href="css/themes/green-highlight.css">
   <link rel="stylesheet" href="css/themes/yellow-highlight.css">
   <link rel="stylesheet" href="css/themes/vanilla-bean.css">
@@ -23,6 +24,8 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components/header.css">
   <link rel="stylesheet" href="css/components/hero.css">
+  <link rel="stylesheet" href="css/components/values.css">
+  <link rel="stylesheet" href="css/components/story.css">
   <link rel="stylesheet" href="css/components/categories.css">
   <link rel="stylesheet" href="css/components/info.css">
   <link rel="stylesheet" href="css/components/footer.css">
@@ -39,6 +42,10 @@
   <main>
 
     <div id="hero-root" data-include="components/hero.html"></div>
+
+    <div id="values-root" data-include="components/values.html"></div>
+
+    <div id="story-root" data-include="components/story.html"></div>
 
     <div id="categories-root" data-include="components/categories.html"></div>
 

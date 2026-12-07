@@ -1,5 +1,6 @@
 /* ==========================================================================
-   HEADER
+   HEADER — wordmark left, nav right; the link for the section in view
+   sits on an accent pill (set by the scroll spy in js/main.js).
    ========================================================================== */
 .site-header {
   position: sticky;
@@ -7,20 +8,55 @@
   z-index: 50;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: var(--space-sm) var(--space-md);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  padding: var(--space-sm) clamp(1.5rem, 5vw, 3.5rem);
   background: var(--header-bg);
   border-bottom: 1px solid var(--header-border);
 }
 
 .site-header__name {
   font-family: var(--font-display);
-  font-size: var(--fs-lg);
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
   letter-spacing: 0.08em;
-  text-align: center;
+  line-height: 1;
   color: var(--header-text);
 }
 
 .site-header__name span {
   color: var(--header-highlight);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.site-nav__link {
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--header-text);
+  padding: 0.45em 1.1em;
+  border-radius: 999px;
+  transition: background var(--transition), color var(--transition);
+}
+
+.site-nav__link:hover {
+  color: var(--header-nav-active-bg);
+}
+
+.site-nav__link.is-active {
+  background: var(--header-nav-active-bg);
+  color: var(--header-nav-active-text);
+}
+
+@media (max-width: 720px) {
+  .site-header { justify-content: center; }
+  .site-nav { justify-content: center; }
+  .site-nav { gap: 0; }
+  .site-nav__link { font-size: 0.75rem; letter-spacing: 0.1em; padding: 0.4em 0.6em; }
 }
