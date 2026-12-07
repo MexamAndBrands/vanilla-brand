@@ -46,14 +46,49 @@
   font-size: 1.0625rem;
 }
 
-/* Button inverted for the deep panel: cream pill, deep text */
+/* Resource links: a small label, then a grid of pill buttons */
+.story__label {
+  margin-top: var(--space-xs);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--palette-accent-soft);
+}
+
+.story__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 34rem;
+}
+
+/* Buttons inverted for the deep panel: cream pill (solid) or cream outline */
 .story__panel .btn {
   --btn-bg: var(--palette-on-deep);
   --btn-text: var(--palette-deep);
+  padding-inline: 1.2em;
+  font-size: 0.875rem;
+  letter-spacing: 0.14em;
+  text-align: center;
+}
+
+.story__panel .btn--outline {
+  color: var(--palette-on-deep);
+}
+
+.story__panel .btn:hover {
+  --btn-hover-bg: var(--palette-accent-soft);
+  color: var(--palette-deep);
 }
 
 @media (max-width: 820px) {
   .story { grid-template-columns: 1fr; }
   .story__media { min-height: 280px; }
   .story__panel { padding-block: var(--space-lg); }
+}
+
+@media (max-width: 480px) {
+  .story__links { grid-template-columns: 1fr; }
 }

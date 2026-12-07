@@ -1,0 +1,110 @@
+/* ==========================================================================
+   ARTICLE PAGES — origins, recipes, homemade extract
+   A narrow reading column on the cream page.
+   ========================================================================== */
+.article {
+  padding-block: var(--space-lg) var(--space-xl);
+}
+
+.article__inner {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.article__back {
+  display: table;           /* own line, but only as wide as the text */
+  margin-bottom: var(--space-md);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--page-eyebrow);
+}
+
+.article__back:hover { text-decoration: underline; }
+
+.article h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-sm);
+}
+
+.article__lead {
+  font-size: 1.25rem;
+  font-weight: 300;
+  margin-bottom: var(--space-md);
+}
+
+.article__note {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--palette-accent);
+  background: var(--palette-surface);
+  font-size: 0.9375rem;
+}
+
+.article h2 {
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: var(--space-md) 0 var(--space-xs);
+}
+
+.article h3 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin: var(--space-sm) 0 0.4rem;
+  color: var(--page-eyebrow);
+}
+
+.article p { margin-bottom: var(--space-sm); }
+
+.article ul,
+.article ol {
+  margin: 0 0 var(--space-sm) 1.25rem;
+  padding: 0;
+}
+
+.article ul { list-style: disc; }
+.article ol { list-style: decimal; }
+.article li { margin-bottom: 0.5rem; padding-left: 0.25rem; }
+.article li::marker { color: var(--palette-accent); }
+
+/* Recipe card */
+.recipe {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  background: var(--palette-surface);
+  border: 1px solid var(--palette-line);
+  border-radius: var(--radius);
+}
+
+.recipe h2 { margin-top: 0; }
+.recipe ol:last-child { margin-bottom: 0; }
+
+.recipe__meta {
+  font-size: 0.9375rem;
+  color: var(--palette-ink-soft);
+}
+
+/* Links to the other resources at the end of each page */
+.article__more {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--palette-line);
+  text-align: center;
+}
+
+.article__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: var(--space-sm);
+}
+
+.article__links .btn { font-size: 0.875rem; letter-spacing: 0.14em; }

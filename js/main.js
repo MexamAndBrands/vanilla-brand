@@ -75,7 +75,8 @@
      view (the one crossing a line 40% down the screen).
   --------------------------------------------------------------------- */
   function initNavSpy() {
-    const links = Array.from(document.querySelectorAll(".site-nav__link"));
+    // Only same-page links (#section) can be tracked; other pages' links are skipped.
+    const links = Array.from(document.querySelectorAll('.site-nav__link[href^="#"]'));
     const pairs = links
       .map((link) => [link, document.querySelector(link.getAttribute("href"))])
       .filter(([, section]) => section);
