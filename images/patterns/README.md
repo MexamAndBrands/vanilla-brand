@@ -7,6 +7,7 @@ are in [`brand/logo.html#pattern`](../../brand/logo.html#pattern).
 | --- | --- |
 | Website, Illustrator, Figma, printer files | `svg/origin-vanilla-pattern-<colourway>.svg` (one seamless tile, the master) |
 | Canva, Word, PowerPoint | `png/origin-vanilla-pattern-<colourway>-960.png` (tile; set the fill to "tile"/"repeat") |
+| A presentation slide, logo beside pattern | `brand/boards/origin-vanilla-pattern-board-<colourway>.png` (3840 × 2160, SVG alongside) |
 | A quick preview or mood board | `png/origin-vanilla-pattern-<colourway>-swatch.png` |
 
 Colourways: `primary` (Cacao + Canela on Vainilla), `reversed` (Canela + Miel on Cacao),

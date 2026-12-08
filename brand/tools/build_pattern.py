@@ -8,6 +8,8 @@ Writes into images/patterns/:
   svg/origin-vanilla-pattern-<colourway>.svg    one tile, the master
   png/origin-vanilla-pattern-<colourway>-<px>.png    one tile, for Canva, Word, etc.
   png/origin-vanilla-pattern-<colourway>-swatch.png  a 2400 px wide field, for previews
+and into brand/boards/:
+  origin-vanilla-pattern-board-<colourway>.svg/.png  presentation board, logo beside pattern
 
 Needs: Python 3, Node with Playwright (for PNG export). No font needed.
 
@@ -22,6 +24,7 @@ from build_logo import (U, RX, RY, R_IN, R_OUT, A_IN, A_OUT, TILT, ARMS, OUTER_A
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'images', 'patterns')
+BOARDS = os.path.join(ROOT, 'brand', 'boards')
 
 # ---- Repeat (in logo units; 1 module = pill width = 20 units) --------------
 # Blooms sit on a centred rectangular grid: one in each corner of the tile and
@@ -92,6 +95,38 @@ WAYS = {
 }
 
 
+# ---- Presentation board ----------------------------------------------------
+BOARD_W, BOARD_H = 3840, 2160          # 16:9, 4K
+BOARD_SPLIT = 0.375                    # pattern starts at this fraction of the width
+BOARD_TILE = 640                       # tile width on the board, px
+BOARD_LOGO = 960                       # stacked lockup width (file includes its clear space)
+BOARD_LOGO_WAY = {'primary': 'primary', 'tonal': 'primary', 'reversed': 'reversed', 'canela': 'reversed'}
+
+
+def board_svg(tile, way):
+    """Stacked logo centred on the left, the pattern running off the right, top and bottom."""
+    import re
+    logo = open(os.path.join(ROOT, 'images', 'logo', 'svg', 'stacked',
+                             f'origin-vanilla-stacked-{BOARD_LOGO_WAY[way]}.svg')).read()
+    lw, lh = map(float, re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', logo).groups())
+    logo_inner = re.sub(r'<title>.*?</title>', '', logo.split('\n', 1)[1].rsplit('</svg>', 1)[0])
+    tile_inner = tile.split('\n', 1)[1].rsplit('</svg>', 1)[0]
+    k = BOARD_TILE / TILE_W
+    tw, th = BOARD_TILE, TILE_H * k
+    x0 = BOARD_W * BOARD_SPLIT
+    w, h = BOARD_LOGO, BOARD_LOGO * lh / lw
+    ground = WAYS[way][2]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {BOARD_W} {BOARD_H}" '
+            f'width="{BOARD_W}" height="{BOARD_H}">\n'
+            f'<defs><pattern id="bloom" patternUnits="userSpaceOnUse" x="{f(x0 - tw / 4)}" y="0" '
+            f'width="{f(tw)}" height="{f(th)}"><svg width="{f(tw)}" height="{f(th)}" '
+            f'viewBox="0 0 {f(TILE_W)} {f(TILE_H)}">{tile_inner}</svg></pattern></defs>\n'
+            f'<rect width="{BOARD_W}" height="{BOARD_H}" fill="{ground}"/>\n'
+            f'<rect x="{f(x0)}" width="{f(BOARD_W - x0)}" height="{BOARD_H}" fill="url(#bloom)"/>\n'
+            f'<svg x="{f(x0 / 2 - w / 2)}" y="{f(BOARD_H / 2 - h / 2)}" width="{f(w)}" height="{f(h)}" '
+            f'viewBox="0 0 {f(lw)} {f(lh)}">{logo_inner}</svg>\n</svg>\n')
+
+
 def write(rel, text):
     path = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -111,6 +146,11 @@ def main():
         sp = write(f'.swatch-{name}.svg', swatch_svg(tile))
         tmp.append(sp)
         renders.append((sp, os.path.join(OUT, f'png/origin-vanilla-pattern-{name}-swatch.png'), 2400))
+        bp = os.path.join(BOARDS, f'origin-vanilla-pattern-board-{name}.svg')
+        os.makedirs(BOARDS, exist_ok=True)
+        with open(bp, 'w') as fh:
+            fh.write(board_svg(tile, name))
+        renders.append((bp, bp[:-4] + '.png', BOARD_W))
     render_pngs(renders)
     for sp in tmp:
         os.remove(sp)
