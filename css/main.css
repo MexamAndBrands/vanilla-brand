@@ -17,7 +17,7 @@ body {
   background-image:
     linear-gradient(color-mix(in srgb, var(--page-bg) 72%, transparent), color-mix(in srgb, var(--page-bg) 72%, transparent)),
     url("../images/patterns/svg/origin-vanilla-pattern-tonal.svg");
-  background-size: auto, 420px auto;
+  background-size: auto, 210px auto;
   color: var(--page-text);
   font-family: var(--font-body);
   font-size: var(--fs-body);
