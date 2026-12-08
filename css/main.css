@@ -121,3 +121,11 @@ section {
 @media (max-width: 640px) {
   .pattern-band { height: 40px; }
 }
+
+/* Bloom pattern. Built by brand/tools/build_pattern.py; rules in brand/logo.html#pattern. */
+.pattern-bloom {
+  background: #fce9d0 url("../images/patterns/svg/origin-vanilla-pattern-primary.svg") 0 0 / 240px auto repeat;
+}
+.pattern-bloom--reversed { background-color: #582725; background-image: url("../images/patterns/svg/origin-vanilla-pattern-reversed.svg"); }
+.pattern-bloom--canela   { background-color: #b16b21; background-image: url("../images/patterns/svg/origin-vanilla-pattern-canela.svg"); }
+.pattern-bloom--tonal    { background-image: url("../images/patterns/svg/origin-vanilla-pattern-tonal.svg"); }

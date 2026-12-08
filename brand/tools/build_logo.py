@@ -11,10 +11,6 @@ Usage:
   python3 brand/tools/build_logo.py path/to/TenorSans-Regular.ttf
 """
 import json, math, os, subprocess, sys, tempfile
-from fontTools.ttLib import TTFont
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
-from fontTools.pens.boundsPen import BoundsPen
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'images', 'logo')
@@ -77,6 +73,7 @@ TRACK = 0.08  # +80 tracking, in em
 
 class Wordmark:
     def __init__(self, ttf):
+        from fontTools.ttLib import TTFont   # imported here so the geometry can be reused without it
         self.font = TTFont(ttf)
         self.gs = self.font.getGlyphSet()
         self.cmap = self.font.getBestCmap()
@@ -85,6 +82,8 @@ class Wordmark:
 
     def word(self, text, size, x, baseline):
         """Path data for text at font size `size` (px), starting at x. Returns (d, end_x)."""
+        from fontTools.pens.svgPathPen import SVGPathPen
+        from fontTools.pens.transformPen import TransformPen
         k = size / self.upm
         pen = SVGPathPen(self.gs)
         for i, ch in enumerate(text):
@@ -95,6 +94,7 @@ class Wordmark:
         return pen.getCommands(), x
 
     def ink_left(self, ch, size):
+        from fontTools.pens.boundsPen import BoundsPen
         bp = BoundsPen(self.gs)
         self.gs[self.cmap[ord(ch)]].draw(bp)
         return bp.bounds[0] * size / self.upm
