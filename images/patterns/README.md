@@ -1,7 +1,7 @@
 # Origin Vanilla bloom pattern
 
 The logo mark, unchanged, repeated on a half-drop grid. Full rules (scale, colourways, what not to do)
-are in [`brand/logo.html#pattern`](../../brand/logo.html#pattern).
+are in the pattern design document, [`brand/pattern.html`](../../brand/pattern.html).
 
 | You need | Use |
 | --- | --- |
