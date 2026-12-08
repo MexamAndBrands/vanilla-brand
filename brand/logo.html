@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Origin Vanilla Logo</title>
-<meta name="claude:search" content="Design document for the Origin Vanilla logo mark: a five-armed bloom of 22 identical pill shapes on two rings. It shows the construction geometry with exact measurements, approved colour pairings, the lockup with the wordmark, clear space, minimum sizes, misuse examples and the master SVG files. A brand guidelines or logo spec sheet.">
+<meta name="claude:search" content="Design document for the Origin Vanilla logo mark: a five-armed bloom of 22 identical pill shapes on two rings. It shows the construction geometry with exact measurements, approved colour pairings, the lockup with the wordmark, clear space, minimum sizes, misuse examples and the SVG and PNG files, including horizontal and stacked lockups and favicons. A brand guidelines or logo spec sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Roboto+Condensed:wght@400;700&family=Tenor+Sans&display=swap" rel="stylesheet">
@@ -62,10 +62,10 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lock .art{aspect-ratio:auto;min-height:220px;padding:28px}
 .word{font-family:"Tenor Sans",Optima,sans-serif;letter-spacing:.08em;line-height:1;white-space:nowrap}
 .word span{color:var(--canela)}
-.h-lock{display:flex;align-items:center;gap:.55em;font-size:clamp(22px,3.4vw,38px)}
-.h-lock svg{width:2.1em;height:1.9em;flex:none}
-.v-lock{display:grid;justify-items:center;gap:.5em;font-size:clamp(20px,2.6vw,28px)}
-.v-lock svg{width:3.8em;height:3.4em}
+.h-lock{display:flex;align-items:center;gap:.44em;font-size:clamp(22px,3.4vw,38px)}
+.h-lock svg{width:2.13em;height:1.89em;flex:none}
+.v-lock{display:grid;justify-items:center;gap:.77em;font-size:clamp(20px,2.6vw,28px)}
+.v-lock svg{width:3.74em;height:3.33em}
 .dont .art{position:relative}
 .dont .art::after{content:"";position:absolute;inset:14px;border:2px solid #c2412d;border-radius:4px;opacity:.5;pointer-events:none}
 .dont .cap b{color:#b8321f}
@@ -145,7 +145,7 @@ section+section{border-top:1px solid var(--line)}
 <section class="band" id="lockup">
   <div class="wrap">
     <h2>Lockup with the wordmark</h2>
-    <p>The wordmark is set in Tenor Sans, capitals, tracked +80, with VANILLA in Canela. In the horizontal lockup the mark is 1.9× the cap height and the gap is one pill length; in the stacked lockup the mark is centred above with the same gap.</p>
+    <p>The wordmark is set in Tenor Sans, capitals, tracked +80, with VANILLA in Canela. In the horizontal lockup the letters' cap height is 37% of the mark's height; in the stacked lockup it is 21%, with the mark centred above. In both, mark and name sit one pill length apart.</p>
     <div class="lock">
       <div class="sw"><div class="art" style="background:var(--vanilla);color:var(--cacao)"><div class="h-lock"><svg viewBox="-110.01 -121.44 220.02 195.98" data-mark></svg><div class="word">ORIGIN <span>VANILLA</span></div></div></div><div class="cap"><b>Horizontal</b>Website header, labels, packaging fronts</div></div>
       <div class="sw"><div class="art" style="background:var(--cacao);color:var(--vanilla)"><div class="v-lock"><svg viewBox="-110.01 -121.44 220.02 195.98" data-mark></svg><div class="word">ORIGIN <span style="color:var(--miel)">VANILLA</span></div></div></div><div class="cap"><b>Stacked</b>Square spaces, seals, social avatars. On Cacao, VANILLA moves to Miel.</div></div>
@@ -184,18 +184,20 @@ section+section{border-top:1px solid var(--line)}
   <div class="wrap two">
     <div>
       <h2>Master files</h2>
-      <p>Each file is the same 22 ellipses on a square artboard, centred on the hub horizontally and on the mark's height vertically.</p>
+      <p>All files live in <code>images/logo/</code>. SVGs scale to any size and carry the lettering as outlines, so they need no font installed. PNGs have transparent backgrounds. Every file already includes one pill length of clear space.</p>
       <table>
-        <thead><tr><th>File, in <code>images/logo/</code></th><th>Fill</th></tr></thead>
+        <thead><tr><th>Folder</th><th>What is in it</th></tr></thead>
         <tbody>
-          <tr><td><code>origin-vanilla-mark-cacao.svg</code></td><td>#582725</td></tr>
-          <tr><td><code>origin-vanilla-mark-vanilla.svg</code></td><td>#fce9d0</td></tr>
-          <tr><td><code>origin-vanilla-mark-canela.svg</code></td><td>#b16b21</td></tr>
-          <tr><td><code>origin-vanilla-mark-black.svg</code></td><td>#000000</td></tr>
-          <tr><td><code>origin-vanilla-mark-white.svg</code></td><td>#ffffff</td></tr>
-          <tr><td><code>origin-vanilla-mark-white-on-black.svg</code></td><td>as supplied</td></tr>
+          <tr><td><code>svg/mark/</code></td><td>Mark in Cacao, Vainilla, Canela, Miel, black, white, and white on black</td></tr>
+          <tr><td><code>svg/horizontal/</code></td><td>Mark and name side by side</td></tr>
+          <tr><td><code>svg/stacked/</code></td><td>Mark above the name</td></tr>
+          <tr><td><code>png/mark/</code></td><td>512, 1024 and 2048 px wide</td></tr>
+          <tr><td><code>png/horizontal/</code></td><td>1200 and 2400 px wide</td></tr>
+          <tr><td><code>png/stacked/</code></td><td>800 and 1600 px wide</td></tr>
+          <tr><td><code>favicon/</code></td><td>favicon.svg, favicon.ico, 32 px, Apple touch icon, 192 and 512 px app icons</td></tr>
         </tbody>
       </table>
+      <p class="note" style="margin-top:12px">Lockups come in four colourways: <b>primary</b> (Cacao with VANILLA in Canela) for light grounds, <b>reversed</b> (Vainilla with VANILLA in Miel) for dark grounds, and all-<b>black</b> or all-<b>white</b> for one-colour print. Rebuild every file with <code>brand/tools/build_logo.py</code>.</p>
     </div>
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px"><h3 style="margin:0">Inline SVG</h3><button id="copy" type="button">Copy SVG</button></div>

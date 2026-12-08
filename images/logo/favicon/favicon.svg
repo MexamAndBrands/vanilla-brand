@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Origin Vanilla">
+<title>Origin Vanilla</title>
+<rect width="256" height="256" rx="48" fill="#582725"/>
+<g fill="#fce9d0">
+<ellipse cx="177.26" cy="136.54" rx="20.86" ry="9.27" transform="rotate(-10 177.26 136.54)"/>
+<ellipse cx="164.06" cy="113.68" rx="20.86" ry="9.27" transform="rotate(-50 164.06 113.68)"/>
+<ellipse cx="141.2" cy="100.48" rx="20.86" ry="9.27" transform="rotate(-70 141.2 100.48)"/>
+<ellipse cx="114.8" cy="100.48" rx="20.86" ry="9.27" transform="rotate(-110 114.8 100.48)"/>
+<ellipse cx="91.94" cy="113.68" rx="20.86" ry="9.27" transform="rotate(-130 91.94 113.68)"/>
+<ellipse cx="78.74" cy="136.54" rx="20.86" ry="9.27" transform="rotate(-170 78.74 136.54)"/>
+<ellipse cx="78.74" cy="162.94" rx="20.86" ry="9.27" transform="rotate(-190 78.74 162.94)"/>
+<ellipse cx="91.94" cy="185.8" rx="20.86" ry="9.27" transform="rotate(-230 91.94 185.8)"/>
+<ellipse cx="114.8" cy="199" rx="20.86" ry="9.27" transform="rotate(-250 114.8 199)"/>
+<ellipse cx="141.2" cy="199" rx="20.86" ry="9.27" transform="rotate(-290 141.2 199)"/>
+<ellipse cx="164.06" cy="185.8" rx="20.86" ry="9.27" transform="rotate(-310 164.06 185.8)"/>
+<ellipse cx="177.26" cy="162.94" rx="20.86" ry="9.27" transform="rotate(-350 177.26 162.94)"/>
+<ellipse cx="214.83" cy="114.66" rx="20.86" ry="9.27" transform="rotate(-50 214.83 114.66)"/>
+<ellipse cx="201.79" cy="92.08" rx="20.86" ry="9.27" transform="rotate(-10 201.79 92.08)"/>
+<ellipse cx="141.03" cy="57" rx="20.86" ry="9.27" transform="rotate(-110 141.03 57)"/>
+<ellipse cx="114.97" cy="57" rx="20.86" ry="9.27" transform="rotate(-70 114.97 57)"/>
+<ellipse cx="54.21" cy="92.08" rx="20.86" ry="9.27" transform="rotate(-170 54.21 92.08)"/>
+<ellipse cx="41.17" cy="114.66" rx="20.86" ry="9.27" transform="rotate(-130 41.17 114.66)"/>
+<ellipse cx="41.17" cy="184.82" rx="20.86" ry="9.27" transform="rotate(-230 41.17 184.82)"/>
+<ellipse cx="54.21" cy="207.39" rx="20.86" ry="9.27" transform="rotate(-190 54.21 207.39)"/>
+<ellipse cx="201.79" cy="207.39" rx="20.86" ry="9.27" transform="rotate(-350 201.79 207.39)"/>
+<ellipse cx="214.83" cy="184.82" rx="20.86" ry="9.27" transform="rotate(-310 214.83 184.82)"/>
+</g>
+</svg>
