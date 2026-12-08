@@ -15,7 +15,7 @@ body {
      bands (header, cacao panels, cards) still sit on top of it. */
   background-color: var(--page-bg);
   background-image:
-    linear-gradient(color-mix(in srgb, var(--page-bg) 72%, transparent), color-mix(in srgb, var(--page-bg) 72%, transparent)),
+    linear-gradient(color-mix(in srgb, var(--page-bg) 85%, transparent), color-mix(in srgb, var(--page-bg) 85%, transparent)),
     url("../images/patterns/svg/origin-vanilla-pattern-tonal.svg");
   background-size: auto, 210px auto;
   color: var(--page-text);
