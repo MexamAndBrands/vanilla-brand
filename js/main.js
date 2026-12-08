@@ -19,7 +19,7 @@
         <button class="category-toggle__item" data-category="${c.id}">
           <svg class="category-toggle__icon" viewBox="0 0 48 48" aria-hidden="true">
             <path class="category-toggle__hex" d="M24 4 41.3 14v20L24 44 6.7 34V14Z"/>
-            <path class="category-toggle__glyph" d="${c.icon}"/>
+            ${c.markup || `<path class="category-toggle__glyph" d="${c.icon}"/>`}
           </svg>
           <span class="category-toggle__label">${c.label}</span>
         </button>`

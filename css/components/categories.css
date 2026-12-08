@@ -45,6 +45,17 @@
   transition: stroke var(--transition);
 }
 
+/* The brand mark used for "All": filled pills instead of a line glyph */
+.category-toggle__mark {
+  fill: var(--palette-accent);
+  stroke: none;
+  transition: fill var(--transition);
+}
+
+.category-toggle__item.is-active .category-toggle__mark {
+  fill: var(--palette-on-deep);
+}
+
 .category-toggle__item:hover .category-toggle__hex {
   stroke: var(--palette-accent);
 }
