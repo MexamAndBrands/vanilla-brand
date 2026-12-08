@@ -16,16 +16,20 @@
   border-bottom: 1px solid var(--header-border);
 }
 
-.site-header__name {
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
-  letter-spacing: 0.08em;
-  line-height: 1;
-  color: var(--header-text);
+/* Horizontal lockup. The SVG carries one pill length of clear space
+   (15.7% of its height) on every side; the negative margins cancel it so
+   the mark lines up with the page gutter and the header stays compact. */
+.site-header__logo {
+  --logo-h: clamp(52px, 5vw, 64px);
+  display: block;
+  line-height: 0;
+  margin: calc(var(--logo-h) * -0.157);
 }
 
-.site-header__name span {
-  color: var(--header-highlight);
+.site-header__logo img {
+  display: block;
+  height: var(--logo-h);
+  width: auto;
 }
 
 .site-nav {

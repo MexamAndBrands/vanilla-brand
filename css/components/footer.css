@@ -31,16 +31,20 @@
   max-width: 320px;
 }
 
-.site-footer__brand h2 {
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  margin-bottom: var(--space-xs);
+/* Stacked lockup. The SVG carries one pill length of clear space
+   (6.6% of its width) on every side;
+   the negative margins cancel it so the lettering lines up with the text. */
+.site-footer__logo {
+  --logo-w: 210px;
+  --logo-pad: calc(var(--logo-w) * -0.066);
+  margin: var(--logo-pad) 0 calc(var(--space-xs) + var(--logo-pad)) var(--logo-pad);
+  line-height: 0;
 }
 
-.site-footer__brand span {
-  color: var(--footer-brand-highlight);
+.site-footer__logo img {
+  display: block;
+  width: var(--logo-w);
+  height: auto;
 }
 
 .site-footer__brand p {
