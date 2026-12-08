@@ -14,7 +14,7 @@ Colourways: `primary` (Cacao + Canela on Vainilla), `reversed` (Canela + Miel on
 `canela` (Vainilla + Miel on Canela), `tonal` (two tints on Vainilla, the only one to put text on).
 
 On the website, add the class `pattern-bloom` (plus `pattern-bloom--reversed`, `--canela` or `--tonal`)
-to any element; it is defined in `css/main.css`.
+to any element; it is defined in `css/main.css`. The tonal tile also sits, washed out, behind every page (the `body` rule in `css/main.css`).
 
 For print, send the SVG and say "repeat this tile edge to edge, no gaps". Tile width on labels: 40–60 mm.
 

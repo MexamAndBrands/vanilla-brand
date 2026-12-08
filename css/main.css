@@ -10,7 +10,14 @@ html {
 
 body {
   margin: 0;
-  background: var(--page-bg);
+  /* The tonal bloom pattern behind every page, washed out further with a
+     veil of the page colour so text on top keeps full contrast. Solid
+     bands (header, cacao panels, cards) still sit on top of it. */
+  background-color: var(--page-bg);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--page-bg) 72%, transparent), color-mix(in srgb, var(--page-bg) 72%, transparent)),
+    url("../images/patterns/svg/origin-vanilla-pattern-tonal.svg");
+  background-size: auto, 420px auto;
   color: var(--page-text);
   font-family: var(--font-body);
   font-size: var(--fs-body);
