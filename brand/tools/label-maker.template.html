@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Origin Vanilla Label Maker</title>
+<meta name="claude:search" content="A label maker for Origin Vanilla products. Pick or add a product, edit the front text, ingredients, directions, certification marks and barcode, change the label's dimensions in millimetres, and see the patterned front and dark back redraw to scale with checks for logo size, legal type sizes and text that does not fit. Prints or saves a PDF at the exact size with bleed. A packaging label editor or label template generator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Roboto+Condensed:wght@400;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<script type="application/json" id="products" data-keep>__PRODUCTS__</script>
+<style>
+/* VOICE  a quiet workbench: the brand's warmth, a tool's exactness
+   IDEA   the printer's proofing desk: settings on the left, the proof under a lamp on the right
+   PICTURE the label itself at true proportion, with trim, bleed and safe lines on demand
+   COLOUR vanilla desk, cacao ink and header, miel for warnings that pass, a muted red for those that fail
+   TYPE   Tenor Sans titles, Lato for fields, Roboto Condensed for figures and labels
+   LAYOUT header with the product picker; controls column beside a sticky preview and its checks */
+:root{color-scheme:light dark;--bg:light-dark(#fce9d0,#2a1312);--surface:light-dark(#fff6ea,#3f1b19);--ink:light-dark(#582725,#fce9d0);--soft:light-dark(#6f4542,#deb88e);--line:light-dark(#deb88e,#6b322f);--accent:light-dark(#8f5419,#ebb137);--bad:light-dark(#b3321f,#ff8a72);--good:light-dark(#3d6b35,#9fd08f);--field:light-dark(#fffaf3,#2a1312)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lato,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Tenor Sans",Optima,sans-serif;font-weight:400;margin:0;line-height:1.1}
+h1{font-size:clamp(26px,3.4vw,36px)}
+.top{background:#582725;color:#fce9d0;padding:18px max(4vw,16px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.top p{margin:4px 0 0;color:#f1d6b6;font-size:15px}
+.top a{color:#ebb137}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick select{min-width:14em}
+.main{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:clamp(16px,3vw,32px) max(4vw,16px);max-width:1600px;margin:0 auto}
+.controls details{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin-bottom:12px}
+.controls summary{cursor:pointer;padding:12px 14px;font:700 15px "Roboto Condensed",sans-serif;list-style-position:inside}
+.controls .body{padding:0 14px 14px;display:grid;gap:10px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label.f{display:grid;gap:4px;font:400 14px "Roboto Condensed",sans-serif;color:var(--soft)}
+label.f .u{position:relative}
+label.f .u span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--soft);pointer-events:none}
+input,select,textarea{font:16px Lato,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:44px;width:100%}
+input[type=number]{padding-right:38px;font-variant-numeric:tabular-nums}
+textarea{min-height:64px;resize:vertical;line-height:1.4}
+input[type=file]{padding:8px;font-size:14px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:32px}.chk input{width:20px;min-height:20px;height:20px}
+button{font:700 14px "Roboto Condensed",sans-serif;min-height:44px;padding:0 14px;border-radius:4px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button.solid{background:#ebb137;border-color:#ebb137;color:#3f1b19}
+.top button{color:#fce9d0}
+button:disabled{opacity:.45;cursor:default}
+.slotc{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}
+.slotc b{font:700 14px "Roboto Condensed",sans-serif}
+.hint{font-size:13px;color:var(--soft);margin:0}
+.view{position:sticky;top:16px;align-self:start;display:grid;gap:14px}
+.stagebar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.stagebar .dims{font:400 15px "Roboto Condensed",sans-serif;color:var(--soft)}
+.stage{background:repeating-conic-gradient(light-dark(#f3dcbd,#341716) 0 25%,transparent 0 50%) 0 0/24px 24px;border:1px solid var(--line);border-radius:6px;padding:20px;overflow:hidden}
+.scaler{transform-origin:0 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions button{color:var(--accent)}
+.status{font-size:14px;color:var(--soft);min-height:1.4em;margin:0}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:15px;align-items:baseline}
+.checks li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--good);transform:translateY(-1px)}
+.checks li.warn::before{background:#ebb137}.checks li.bad::before{background:var(--bad)}
+.checks li.bad{color:var(--bad)}
+.checks small{display:block;color:var(--soft);font-size:13px}
+.io textarea{font:13px/1.4 ui-monospace,Menlo,monospace;min-height:120px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.view{position:static;order:-1}}
+@media print{body>*:not(.main){display:none!important}.main{display:block;padding:0;margin:0}.controls,.stagebar,.actions,.status,.checks,.io,.view>h2{display:none!important}.view{position:static;display:block}.stage{border:0;padding:0;background:none;overflow:visible}.scaler{transform:none!important;height:auto!important}.lg{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top">
+  <div>
+    <h1>Label maker</h1>
+    <p>Edit a product's text and sizes; the label redraws to the rules of the <a href="label.html">label document</a>.</p>
+  </div>
+  <div class="pick">
+    <select id="prod" aria-label="Product"></select>
+    <button id="new" type="button">New product</button>
+    <button id="del" type="button">Delete</button>
+    <button id="save" type="button" class="solid">Save</button>
+  </div>
+</header>
+
+<div class="main">
+  <div class="controls" id="controls"></div>
+
+  <div class="view">
+    <div class="stagebar"><span class="dims" id="dims"></span><label class="chk"><input type="checkbox" id="guides" checked> Show trim, bleed and safe lines</label></div>
+    <div class="stage" id="stage"><div class="scaler" id="scaler"></div></div>
+    <div class="actions">
+      <button id="print" type="button">Print or save PDF</button>
+      <button id="printfile" type="button">Download print file</button>
+      <button id="dlpage" type="button">Download label maker with products</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <h2 style="font-size:22px">Checks</h2>
+    <ul class="checks" id="checks"></ul>
+    <details class="io"><summary style="cursor:pointer;font:700 15px 'Roboto Condensed',sans-serif">Copy or paste a product's settings</summary>
+      <p class="hint" style="margin:8px 0">Copy the current product as text to keep or send, or paste settings and load them as a new product.</p>
+      <textarea id="iojson" aria-label="Product settings"></textarea>
+      <div class="actions" style="margin-top:8px"><button id="copy" type="button">Copy settings</button><button id="load" type="button">Load pasted settings</button></div>
+    </details>
+  </div>
+</div>
+</div>
+
+<script data-keep>
+{
+/* ---------- capture this page before anything changes it, so Save can rebuild it ---------- */
+const SRC_HEAD=[...document.head.children].filter(e=>['META','TITLE','LINK','STYLE'].includes(e.tagName)||(e.tagName==='SCRIPT'&&e.hasAttribute('data-keep'))).map(e=>e.id==='products'?'@@PRODUCTS@@':e.outerHTML);
+const SRC_APP=document.getElementById('app').outerHTML;
+const SRC_SCRIPTS=[...document.body.querySelectorAll('script[data-keep]')].map(e=>e.outerHTML);
+
+const A=__ASSETS__;
+const PAT=`url('data:image/svg+xml,${encodeURIComponent(A.pattern)}')`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const $=id=>document.getElementById(id);
+const BLEED=2,SAFE=2,MARK=0.3416;   /* mark width as a share of the stacked logo file's width */
+
+/* ---------- the label, in real millimetres ---------- */
+const LABEL_CSS=`
+.sheet{position:relative;overflow:hidden;font-family:Lato,sans-serif;line-height:1.25;color:#582725;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet .fr{position:absolute;background-color:#fce9d0;background-repeat:repeat}
+.sheet .card{position:absolute;background:#fce9d0;border:.25mm solid #deb88e;border-radius:1mm;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.sheet .logo{display:block;flex:none}.sheet .logo svg{display:block;width:100%;height:auto}
+.sheet .name{font-family:"Tenor Sans",Optima,sans-serif;text-transform:uppercase;letter-spacing:.06em;line-height:1.08;margin:auto 0 0;white-space:pre-line}
+.sheet .desc{color:#6f4542;margin-top:1.4mm}
+.sheet .amt{font:700 1em/1 "Roboto Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8f5419;margin-top:auto;white-space:nowrap}
+.sheet .bk{position:absolute;background:#3f1b19;color:#fce9d0;display:grid;align-content:start;overflow:hidden}
+.sheet .bk h4{font:700 1em/1 "Roboto Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ebb137;margin:0 0 .5em}
+.sheet .bk p{margin:0;white-space:pre-line}
+.sheet .ing{grid-area:ing}.sheet .cert{grid-area:cert;display:flex}.sheet .info{grid-area:info;align-self:end}.sheet .code{grid-area:code;align-self:end;display:grid}
+.sheet .slot{flex:none;display:block;border-radius:50%;overflow:hidden}
+.sheet .slot svg,.sheet .slot img{display:block;width:100%;height:100%;object-fit:contain}
+.sheet .lot{background:#fce9d0;color:#582725;display:flex;align-items:center;padding:0 1.5mm;font:700 1em/1 "Roboto Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.sheet .bar{background:#fce9d0;display:grid;place-items:center;color:#582725;font:400 2mm/1.2 "Roboto Condensed",sans-serif;text-align:center}
+.sheet .bar svg{display:block;width:100%;height:100%}
+.sheet .lg{position:absolute;pointer-events:none;box-sizing:border-box}`;
+const st=document.createElement('style');st.textContent=LABEL_CSS;document.head.appendChild(st);
+const pageSize=document.createElement('style');document.head.appendChild(pageSize);
+
+/* placeholder certification mark: a generic ring, not any certifier's artwork */
+const ring=t=>{t=esc(t).slice(0,10);const s=t.length>7?12:t.length>5?15:19;return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="#fce9d0" stroke-width="4"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fce9d0" stroke-width="1.5"/><text x="50" y="${50+s*.36}" text-anchor="middle" font-family="Roboto Condensed,sans-serif" font-weight="700" font-size="${s}" letter-spacing="1" fill="#fce9d0">${t}</text></svg>`};
+
+/* EAN-13 (UPC-A is EAN-13 with a leading 0) */
+const EL=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+const EG=['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'];
+const ER=EL.map(c=>c.replace(/./g,b=>b==='0'?'1':'0'));
+const PAR=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+const check12=d=>{let s=0;for(let i=0;i<12;i++)s+=(+d[i])*(i%2?3:1);return (10-s%10)%10};
+function parseCode(raw){const d=String(raw||'').replace(/\s/g,'');if(!d)return {state:'empty'};
+ if(!/^\d+$/.test(d))return {state:'bad',msg:'Use digits only.'};
+ const e=d.length===12?'0'+d:d;if(e.length!==13)return {state:'bad',msg:'Enter all 12 digits of a UPC-A or 13 of an EAN-13, check digit included.'};
+ if(check12(e)!==+e[12])return {state:'bad',msg:`The check digit does not match: it should end in ${check12(e)}.`};
+ return {state:'ok',ean:e}}
+function eanSVG(e){const p=PAR[+e[0]];let m='101';for(let i=1;i<7;i++)m+=(p[i-1]==='L'?EL:EG)[+e[i]];m+='01010';for(let i=7;i<13;i++)m+=ER[+e[i]];m+='101';
+ const guard=i=>i<3||(i>=45&&i<50)||i>=92;let r='';
+ for(let i=0;i<95;i++)if(m[i]==='1'){let j=i;while(m[j+1]==='1'&&guard(j+1)===guard(i))j++;r+=`<rect x="${11+i}" y="2" width="${j-i+1}" height="${guard(i)?74:69.24}"/>`;i=j}
+ const t=(s,x)=>`<text x="${x}" y="78" text-anchor="middle" font-family="Roboto Condensed,Arial Narrow,sans-serif" font-size="9" letter-spacing="1.6">${s}</text>`;
+ return `<svg viewBox="0 0 113 80" preserveAspectRatio="none" aria-hidden="true"><g fill="#582725">${r}${t(e[0],5)}${t(e.slice(1,7),11+24)}${t(e.slice(7),11+71)}</g></svg>`}
+
+/* panel geometry, in mm from the top-left of the bleed */
+function geo(P){const L=P.layout,b=BLEED,row=L.arrange==='row';
+ const fw=row?L.front:L.w,fh=row?L.h:L.front,bw=row?L.w-L.front:L.w,bh=row?L.h:L.h-L.front;
+ return {row,b,W:L.w,H:L.h,fw,fh,bw,bh,
+  front:row?{x:0,y:0,w:fw+b,h:L.h+2*b}:{x:0,y:0,w:L.w+2*b,h:fh+b},
+  back:row?{x:fw+b,y:0,w:bw+b,h:L.h+2*b}:{x:0,y:fh+b,w:L.w+2*b,h:bh+b}}}
+
+function sheet(P,guides){const g=geo(P),L=P.layout,T=P.type,b=g.b,i=L.inset,pd=L.pad;
+ const card=g.row?`left:${b+i}mm;top:${b+i}mm;right:${i}mm;bottom:${b+i}mm`:`left:${b+i}mm;top:${b+i}mm;right:${b+i}mm;bottom:${i}mm`;
+ const F=P.front;
+ const front=`<div class="fr" style="left:${g.front.x}mm;top:${g.front.y}mm;width:${g.front.w}mm;height:${g.front.h}mm;background-image:${PAT};background-size:${L.tile}mm auto;background-position:${b}mm ${b}mm">
+  <div class="card" id="card" style="${card}"><span class="logo" style="width:${L.logo}mm">${A.stacked}</span><div class="name" style="font-size:${T.name}mm">${esc(F.name)}</div>${F.desc.trim()?`<div class="desc" style="font-size:${T.desc}mm">${esc(F.desc)}</div>`:''}<div class="amt" style="font-size:${T.amt}mm;padding-bottom:${Math.max(2,T.amt*.85)}mm">${esc(F.amt)}</div></div></div>`;
+ const wide=L.back==='wide'||(L.back==='auto'&&g.bh>=50);
+ const cw=+(37.29*P.code.mag).toFixed(2),ch=+(25.93*P.code.mag).toFixed(2);
+ const C=P.certs,slots=C.slots.slice(0,C.count).map((s,k)=>{const mr=k<C.count-1?C.gap:0;
+  const inner=s.kind==='text'&&s.text.trim()?ring(s.text):s.kind==='image'&&/^data:image\//.test(s.img||'')?`<img alt="" src="${esc(s.img)}">`:'';
+  return `<span class="slot" style="width:${C.size}mm;height:${C.size}mm;margin-right:${mr}mm">${inner}</span>`}).join('');
+ const pad=g.row?`${b+pd}mm ${b+pd}mm ${b+pd}mm ${pd}mm`:`${pd}mm ${b+pd}mm ${b+pd}mm ${b+pd}mm`;
+ const B=P.back,code=parseCode(P.code.digits);
+ const bar=code.state==='ok'?eanSVG(code.ean):'Barcode<br>from GS1';
+ const back=`<div class="bk" id="back" style="left:${g.back.x}mm;top:${g.back.y}mm;width:${g.back.w}mm;height:${g.back.h}mm;padding:${pad};gap:${L.gap}mm;grid-template-columns:minmax(0,1fr) ${cw}mm;grid-template-areas:${wide?"'ing ing' 'cert cert' 'info code'":"'ing code' 'cert code' 'info code'"};grid-template-rows:auto auto 1fr;font-size:${T.body}mm">
+  <div class="ing"><h4 style="font-size:${T.head}mm">${esc(B.ingH)}</h4><p>${esc(B.ing)}</p></div>
+  <div class="cert" id="cert">${slots}</div>
+  <div class="info">${B.dir.trim()?`<h4 style="font-size:${T.head}mm">${esc(B.dirH)}</h4><p>${esc(B.dir)}</p>`:''}${B.origin.trim()?`<p style="margin-top:1.6mm">${esc(B.origin)}</p>`:''}${B.packer.trim()?`<p style="margin-top:1mm;opacity:.82">${esc(B.packer)}</p>`:''}${B.extra.trim()?`<p style="margin-top:1mm;opacity:.82">${esc(B.extra)}</p>`:''}</div>
+  <div class="code" style="gap:1.6mm">${P.code.lot?`<span class="lot" style="height:7mm;font-size:${T.head*.9}mm">Lot · Best before</span>`:''}<span class="bar" style="height:${ch}mm">${bar}</span></div>
+ </div>`;
+ let gl='';
+ if(guides){gl=`<div class="lg" style="left:0;top:0;right:0;bottom:0;border:${b}mm solid rgba(255,255,255,.55)"></div>
+  <div class="lg" style="left:${b}mm;top:${b}mm;width:${g.W}mm;height:${g.H}mm;border:.3mm solid #c2412d"></div>
+  <div class="lg" style="left:${b+SAFE}mm;top:${b+SAFE}mm;width:${g.W-2*SAFE}mm;height:${g.H-2*SAFE}mm;border:.25mm dashed #2a7bbf"></div>
+  ${g.row?`<div class="lg" style="left:${b+g.fw}mm;top:0;bottom:0;border-left:.25mm dashed #2a7bbf"></div>`:`<div class="lg" style="top:${b+g.fh}mm;left:0;right:0;border-top:.25mm dashed #2a7bbf"></div>`}`}
+ return `<div class="sheet" style="width:${g.W+2*b}mm;height:${g.H+2*b}mm">${front}${back}${gl}</div>`}
+
+/* ---------- products ---------- */
+const BASE=JSON.parse($('products').textContent);
+const LS='origin-vanilla-label-maker-v1';
+let store={products:clone(BASE),cur:BASE[0].key};
+try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&Array.isArray(s.products)){for(const p of s.products){const k=store.products.findIndex(q=>q.key===p.key);if(k<0)store.products.push(p);else if((p.savedAt||0)>(store.products[k].savedAt||0))store.products[k]=p}if(store.products.some(p=>p.key===s.cur))store.cur=s.cur}}catch(e){}
+const drafts={};
+const cur=()=>drafts[store.cur]||(drafts[store.cur]=clone(store.products.find(p=>p.key===store.cur)));
+const dirty=()=>JSON.stringify(cur())!==JSON.stringify(store.products.find(p=>p.key===store.cur));
+const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}};
+
+/* ---------- controls, generated from one list ---------- */
+const N=(k,l,u='mm',st=0.5,min=0)=>({k,l,t:'num',u,st,min});
+const X=(k,l,rows)=>({k,l,t:rows?'area':'text'});
+const S=(k,l,o)=>({k,l,t:'sel',o});
+const SECS=[
+ ['Product',[X('title','Product name in this list')],true],
+ ['Front',[X('front.name','Name on the label (new line for a break)',1),X('front.desc','Descriptor, optional'),X('front.amt','Amount (net quantity), metric first')],true],
+ ['Back',[X('back.ingH','Ingredients heading'),X('back.ing','Ingredients',1),X('back.dirH','Directions heading'),X('back.dir','Directions and storage',1),X('back.origin','Origin',1),X('back.packer','Packed by: name and full postal address',1),X('back.extra','Extra line, optional (licence numbers, alcohol % vol)',1)],true],
+ ['Certification marks','certs',true],
+ ['Barcode',[X('code.digits','UPC-A (12 digits) or EAN-13 (13 digits) from GS1'),S('code.mag','Barcode size',[[0.8,'80%, the smallest'],[0.9,'90%'],[1,'100%']]),{k:'code.lot',l:'Blank box for lot and best-before',t:'bool'}],false],
+ ['Size and layout',[S('layout.arrange','Panels',[['row','Side by side (bottles, jars)'],['col','Front above back (tubes)']]),'pair',N('layout.w','Label width'),N('layout.h','Label height'),'pair',N('layout.front','Front panel (along the label)'),N('layout.circ','Container circumference, optional'),S('layout.back','Back layout',[['auto','Automatic'],['wide','Text full width, codes bottom right'],['side','Codes in a column on the right']])],true],
+ ['Fine adjustments',['pair',N('layout.inset','Card inset'),N('layout.tile','Pattern tile width'),'pair',N('layout.logo','Logo width'),N('layout.pad','Back padding'),'pair',N('layout.gap','Back spacing',undefined,0.1),N('type.name','Name size',undefined,0.1),'pair',N('type.desc','Descriptor size',undefined,0.1),N('type.amt','Amount size',undefined,0.1),'pair',N('type.head','Back heading size',undefined,0.1),N('type.body','Back text size',undefined,0.1)],false]];
+const get=(o,k)=>k.split('.').reduce((a,p)=>a?.[p],o);
+const set=(o,k,v)=>{const p=k.split('.'),l=p.pop();p.reduce((a,q)=>a[q],o)[l]=v};
+const field=f=>{const id='f-'+f.k.replace(/\./g,'-');
+ if(f.t==='num')return `<label class="f" for="${id}">${esc(f.l)}<span class="u"><input type="number" id="${id}" data-k="${f.k}" step="${f.st}" min="${f.min}" inputmode="decimal"><span>${f.u}</span></span></label>`;
+ if(f.t==='sel')return `<label class="f" for="${id}">${esc(f.l)}<select id="${id}" data-k="${f.k}">${f.o.map(([v,t])=>`<option value="${v}">${esc(t)}</option>`).join('')}</select></label>`;
+ if(f.t==='bool')return `<label class="chk"><input type="checkbox" id="${id}" data-k="${f.k}"> ${esc(f.l)}</label>`;
+ return `<label class="f" for="${id}">${esc(f.l)}${f.t==='area'?`<textarea id="${id}" data-k="${f.k}" rows="2"></textarea>`:`<input type="text" id="${id}" data-k="${f.k}">`}</label>`};
+const fields=list=>{let h='',pair=false,buf=[];for(const f of list){if(f==='pair'){pair=true;continue}if(pair){buf.push(field(f));if(buf.length===2){h+=`<div class="row2">${buf.join('')}</div>`;buf=[];pair=false}}else h+=field(f)}return h+buf.join('')};
+const certUI=()=>`<div class="row2">${field(N('certs.count','Number of slots','',1,0))}${field(N('certs.size','Slot size'))}</div>${field(N('certs.gap','Gap between slots',undefined,0.1))}<div id="slotsui"></div><p class="hint">Empty slots print nothing but keep their space. Use a certifier's mark only for a certification the product holds, and upload their own artwork.</p>`;
+$('controls').innerHTML=SECS.map(([t,list,open])=>`<details${open?' open':''}><summary>${t}</summary><div class="body">${list==='certs'?certUI():fields(list)}</div></details>`).join('');
+
+function slotsUI(){const C=cur().certs;C.count=Math.max(0,Math.min(6,Math.round(+C.count||0)));while(C.slots.length<C.count)C.slots.push({kind:'none',text:'',img:''});
+ $('slotsui').innerHTML=C.slots.slice(0,C.count).map((s,i)=>`<div class="slotc" data-i="${i}"><b>Slot ${i+1}</b>
+  <select data-s="kind" aria-label="Slot ${i+1} contents"><option value="none">Empty</option><option value="text">Placeholder ring with a word</option><option value="image">Certifier artwork (upload)</option></select>
+  ${s.kind==='text'?`<input type="text" data-s="text" aria-label="Slot ${i+1} word" maxlength="10" value="${esc(s.text)}">`:''}
+  ${s.kind==='image'?`<input type="file" data-s="img" accept="image/svg+xml,image/png,image/jpeg,image/webp" aria-label="Slot ${i+1} artwork">${s.img?'<p class="hint">Artwork loaded. Choose another file to replace it.</p>':''}`:''}</div>`).join('');
+ $('slotsui').querySelectorAll('.slotc').forEach(el=>{el.querySelector('select').value=C.slots[+el.dataset.i].kind})}
+
+function fill(){const P=cur();document.querySelectorAll('[data-k]').forEach(el=>{const v=get(P,el.dataset.k);if(el.type==='checkbox')el.checked=!!v;else el.value=v??''});slotsUI()}
+$('controls').addEventListener('input',e=>{const el=e.target,P=cur();
+ if(el.dataset.k){let v=el.type==='checkbox'?el.checked:el.value;if(el.type==='number'){if(el.value==='')return;v=+el.value}if(el.dataset.k==='code.mag')v=+v;set(P,el.dataset.k,v);if(el.dataset.k==='certs.count')slotsUI();if(el.dataset.k==='title')menu();render();return}
+ const sl=el.closest('.slotc');if(!sl)return;const s=P.certs.slots[+sl.dataset.i];
+ if(el.dataset.s==='kind'){s.kind=el.value;slotsUI();render()}
+ else if(el.dataset.s==='text'){s.text=el.value;render()}});
+$('controls').addEventListener('change',e=>{const el=e.target;if(el.dataset.s!=='img'||!el.files[0])return;const f=el.files[0],sl=el.closest('.slotc');
+ if(f.size>1.5e6){status('That file is over 1.5 MB. Export the mark as an SVG or a smaller PNG.');return}
+ const r=new FileReader();r.onload=()=>{cur().certs.slots[+sl.dataset.i].img=String(r.result);slotsUI();render()};r.readAsDataURL(f)});
+
+/* ---------- preview, fitted to the stage ---------- */
+const PX=96/25.4;
+function fit(){const P=cur(),w=(P.layout.w+2*BLEED)*PX,h=(P.layout.h+2*BLEED)*PX,avail=$('stage').clientWidth-40;const s=Math.min(avail/w,(innerHeight*.62)/h,4);$('scaler').style.transform=`scale(${s})`;$('scaler').style.height=h*s+'px';$('scaler').style.width=w+'px'}
+const ro=new ResizeObserver(fit);ro.observe($('stage'));
+
+function render(){const P=cur();$('scaler').innerHTML=sheet(P,$('guides').checked);fit();
+ pageSize.textContent=`@page{size:${P.layout.w+2*BLEED}mm ${P.layout.h+2*BLEED}mm;margin:0}`;
+ const g=geo(P);$('dims').textContent=`${P.layout.w} × ${P.layout.h} mm trimmed · front ${g.fw} × ${g.fh} mm · back ${g.bw} × ${g.bh} mm · ${BLEED} mm bleed`;
+ checks(P,g);$('save').textContent=dirty()?'Save changes':'Saved';$('save').disabled=!dirty();$('del').disabled=store.products.length<2}
+
+function checks(P,g){const L=P.layout,T=P.type,out=[],add=(c,t,s)=>out.push(`<li class="${c}"><span>${t}${s?`<small>${s}</small>`:''}</span></li>`);
+ if(g.fw<=0||g.bw<=0||g.fh<=0||g.bh<=0){add('bad','The front panel is larger than the label.','Make the front panel smaller than the label\'s '+(g.row?'width':'height')+'.');$('checks').innerHTML=out.join('');return}
+ const mark=L.logo*MARK;add(mark>=10-1e-9?'':'bad',`Logo ${L.logo} mm wide, bloom ${mark.toFixed(1)} mm`,mark>=10?'':'The bloom must be at least 10 mm in print: make the logo 30 mm or wider.');
+ if(L.logo>g.fw-2*L.inset)add('bad','The logo is wider than the card.','Widen the front panel or reduce the card inset.');
+ add(g.fw>=40?'':'warn',`Front panel ${g.fw} mm wide`,g.fw>=40?'':'Under 40 mm the card cannot hold the logo with room around it.');
+ add(L.tile>=40&&L.tile<=60?'':'warn',`Pattern tile ${L.tile} mm`,L.tile>=40&&L.tile<=60?'':'The pattern document sets 40–60 mm for labels.');
+ const card=$('card'),back=$('back'),cert=$('cert');
+ const cOver=card.scrollHeight>card.clientHeight+1||card.scrollWidth>card.clientWidth+1;
+ add(cOver?'bad':'',cOver?'The front text does not fit the card.':'Front text fits the card.',cOver?'Shorten the name or amount, lower their sizes, or enlarge the front panel.':'');
+ const bOver=back.scrollHeight>back.clientHeight+1||cert.scrollWidth>cert.clientWidth+1||[...back.children].some(c=>c.scrollWidth>c.clientWidth+1);
+ add(bOver?'bad':'',bOver?'The back does not fit.':'Back text fits.',bOver?'Shorten the text, lower the back text size, use fewer or smaller slots, or enlarge the label.':'');
+ const fig=T.amt*0.711,sq=g.fw*g.fh/645.16,us=sq<=5?1.6:sq<=25?3.2:sq<=100?4.8:sq<=400?6.4:12.7;
+ add(fig>=us?'':'bad',`Amount figures ${fig.toFixed(1)} mm tall · US minimum ${us} mm`,`For a front of ${sq.toFixed(1)} sq in.`);
+ const q=/(\d+(?:[.,]\d+)?)\s*(ml|cl|l|g|kg)\b/i.exec(P.front.amt);
+ if(q){const v=parseFloat(q[1].replace(',','.'))*({ml:1,g:1,cl:10,l:1000,kg:1000}[q[2].toLowerCase()]),eu=v<=50?2:v<=200?3:v<=1000?4:6;add(fig>=eu?'':'bad',`EU and UK minimum for ${v} ${/g/i.test(q[2])?'g':'ml'}: ${eu} mm`,'')}
+ else add('warn','No metric net quantity in the amount.','Add one in g or ml, such as "net wt 12 g".');
+ if(/_/.test(P.front.amt+P.front.name))add('warn','The front still has a blank to fill in.','');
+ const area=L.w*L.h/100,xmin=area<80?0.9:1.2,xh=T.body*0.5065;
+ add(xh>=xmin?'':'bad',`Back text lower case ${xh.toFixed(2)} mm · EU and UK minimum ${xmin} mm`,area<80?'The label is under 80 cm², so the smaller minimum applies.':'');
+ const c=parseCode(P.code.digits);
+ if(c.state==='ok')add(P.code.mag>=0.8?'':'warn',`Barcode ${c.ean} is valid`,'Scan it on the printer\'s proof.');else if(c.state==='empty')add('warn','No barcode yet.','Get a number from GS1 and enter it here; until then the box is a placeholder.');else add('bad','The barcode number is not valid.',c.msg);
+ if(L.circ>0){const run=g.row?L.w:L.h,gap=L.circ-run;add(gap>=3&&gap<=8?'':'warn',gap>=0?`Seam gap ${gap.toFixed(1)} mm`:`The label overlaps itself by ${(-gap).toFixed(1)} mm`,`The label runs ${run} mm round a ${L.circ} mm container; 4–6 mm of gap is usual.`)}
+ if(/_/.test(P.back.packer)||!P.back.packer.trim())add('warn','Check the packer\'s name and address.','');
+ $('checks').innerHTML=out.join('')}
+
+/* ---------- product list ---------- */
+function menu(){const v=store.cur;$('prod').innerHTML=store.products.map(p=>`<option value="${esc(p.key)}">${esc(p.key===store.cur?cur().title:p.title)}</option>`).join('');$('prod').value=v}
+$('prod').addEventListener('change',()=>{store.cur=$('prod').value;persist();menu();fill();render()});
+$('new').addEventListener('click',()=>{const P=clone(cur());P.key='product-'+Date.now().toString(36);P.title='New product';delete P.savedAt;store.products.push(clone(P));drafts[P.key]=P;store.cur=P.key;persist();menu();fill();render();status('New product made from the one you had open. Edit it, then Save.')});
+$('del').addEventListener('click',()=>{if(store.products.length<2)return;const k=store.cur,t=cur().title;if($('del').dataset.arm!==k){$('del').dataset.arm=k;$('del').textContent='Press again to delete';setTimeout(()=>{$('del').dataset.arm='';$('del').textContent='Delete'},3000);return}
+ store.products=store.products.filter(p=>p.key!==k);delete drafts[k];store.cur=store.products[0].key;$('del').dataset.arm='';$('del').textContent='Delete';persist();menu();fill();render();status(`Deleted ${t}.`);publishPage()});
+$('save').addEventListener('click',()=>{const P=cur();P.savedAt=Date.now();const k=store.products.findIndex(p=>p.key===P.key);store.products[k]=clone(P);persist();menu();render();status('Saved in this browser.');publishPage()});
+
+/* ---------- the page rebuilt with the product list, for Save on the shared page and for the repo ---------- */
+function pageWith(products){const json=JSON.stringify(products,null,1).replace(/</g,'\\u003c');
+ const head=SRC_HEAD.map(h=>h==='@@PRODUCTS@@'?`<script type="application/json" id="products" data-keep>${json}<\/script>`:h).join('\n');
+ return `<!DOCTYPE html>\n<html lang="en">\n<head>\n${head}\n</head>\n<body>\n${SRC_APP}\n${SRC_SCRIPTS.join('\n')}\n</body>\n</html>\n`}
+let artifactNS=null,downloadsNS=null;
+if(window.claude?.use){claude.use('artifact').then(n=>{artifactNS=n}).catch(()=>{});claude.use('downloads').then(n=>{downloadsNS=n}).catch(()=>{})}
+async function publishPage(){if(!artifactNS)return;try{await artifactNS.publish(pageWith(store.products));}catch(e){status(e&&e.code==='conflict'?'Someone else saved at the same moment; the page reloaded with their version.':e&&/not_(granted|writer)/.test(e.code||'')?'Saved in this browser only: you cannot change the shared page.':'Saved in this browser only; the shared page could not be updated.')}}
+async function saveFile(name,data){
+ if(downloadsNS){try{await downloadsNS.save({filename:name,data});status(`${name} saved.`)}catch(e){status(e&&e.code==='declined'?'Download cancelled.':'This view cannot save files. Open the label maker from the repository to download.')}return}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/html'}));a.download=name;document.body.appendChild(a);a.click();a.remove();status(`${name} downloaded.`)}catch(e){status('This browser blocked the download.')}}
+const slug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'label';
+function printFile(P){return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>${esc(P.title)} label, ${P.layout.w} x ${P.layout.h} mm plus ${BLEED} mm bleed</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Roboto+Condensed:wght@400;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>${LABEL_CSS}@page{size:${P.layout.w+2*BLEED}mm ${P.layout.h+2*BLEED}mm;margin:0}html,body{margin:0;background:#fff}</style></head>
+<body>${sheet(P,false)}<script>document.fonts.ready.then(function(){setTimeout(function(){window.print()},400)})<\/script></body></html>`}
+$('print').addEventListener('click',()=>{const g=$('guides').checked;$('guides').checked=false;render();try{window.print()}catch(e){}setTimeout(()=>{$('guides').checked=g;render()},400);if(window.self!==window.top)status('If no print window opened, use Download print file and open it in your browser.')});
+$('printfile').addEventListener('click',()=>{const P=cur();saveFile(`${slug(P.title)}-label-${P.layout.w}x${P.layout.h}mm.html`,printFile(P))});
+$('dlpage').addEventListener('click',()=>{const list=store.products.map(p=>p.key===store.cur&&dirty()?Object.assign(clone(cur()),{savedAt:Date.now()}):p);saveFile('label-maker.html',pageWith(list))});
+$('guides').addEventListener('change',render);
+$('copy').addEventListener('click',async()=>{const t=JSON.stringify(cur(),null,1);$('iojson').value=t;try{await navigator.clipboard.writeText(t);status('Settings copied.')}catch(e){$('iojson').select();status('Settings are in the box: select them and copy.')}});
+$('load').addEventListener('click',()=>{let P;try{P=JSON.parse($('iojson').value)}catch(e){status('Those settings are not valid: paste the whole text you copied.');return}
+ const base=clone(BASE[0]);const merge=(a,b)=>{for(const k in b)if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k])merge(a[k],b[k]);else a[k]=b[k];return a};
+ P=merge(base,P);P.key='product-'+Date.now().toString(36);delete P.savedAt;store.products.push(clone(P));drafts[P.key]=P;store.cur=P.key;persist();menu();fill();render();status(`Loaded ${P.title} as a new product. Save to keep it.`)});
+let tid;function status(t){$('status').textContent=t;clearTimeout(tid);tid=setTimeout(()=>{$('status').textContent=''},6000)}
+
+menu();fill();render();
+document.fonts&&document.fonts.ready.then(render);
+}
+</script>
+</body>
+</html>
