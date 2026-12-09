@@ -45,7 +45,7 @@ a{color:var(--accent)}a:focus-visible{outline:2px solid var(--accent);outline-of
 <header class="band hero">
   <div class="wrap">
     <h1>Mock-up labels for the whole line</h1>
-    <p style="margin-top:14px">All six products of the shop, made in the <a href="../label-maker.html">label maker</a> to the rules of the <a href="../label.html">label document</a>. Below, each label is shown flat at the same scale, so their sizes compare as they will in print.</p>
+    <p style="margin-top:14px">All six products of the shop, as they appear on the website's product photos, made in the <a href="../label-maker.html">label maker</a> to the rules of the <a href="../label.html">label document</a>. Below, each label is shown flat at the same scale, so their sizes compare as they will in print.</p>
     <div class="lineup" id="lineup"></div>
   </div>
 </header>
@@ -64,8 +64,8 @@ const L=[
  ['pod-02','Whole vanilla beans','Aluminium sleeve, 3 beans','Tube label',76,80,'The same label as the glass tube.'],
  ['extract-01','Pure vanilla extract','Amber glass bottle, 100 ml','Wrap label',150,64,'Front and back side by side round the bottle.'],
  ['extract-02','Pure vanilla extract','Amber bottle, 100 ml','Wrap label',150,64,'The same label as the amber glass bottle.'],
- ['paste-01','Vanilla bean paste','Amber glass jar, 100 ml','Wrap label',150,64,'Front and back side by side round the jar.'],
- ['paste-02','Vanilla bean paste','Squeeze tube, 100 ml','Printed tube',140,100,'Printed straight onto the tube: the front on one face, the back on the other.']];
+ ['paste-01','Vanilla bean paste','Amber glass jar, 100 ml','Jar label',200,54,'A longer, lower wrap for the wide jar, with the name on one line and the codes in a column.'],
+ ['paste-02','Vanilla bean paste','Squeeze tube, 100 ml','Printed tube',140,88,'Printed straight onto the tube: the front on one face, the back on the other.']];
 const PXMM=2.2;
 document.getElementById('lineup').innerHTML=L.map(l=>`<figure><img src="${l[0]}.png" width="${Math.round(l[4]*PXMM)}" height="${Math.round(l[5]*PXMM)}" style="width:${l[4]*PXMM}px;max-width:100%" alt="${l[1]} label, ${l[2]}"><figcaption>${l[1]} · ${l[2]}</figcaption></figure>`).join('');
 document.getElementById('items').innerHTML=L.map(l=>`<article class="item" id="${l[0]}"><div class="pic"><img src="${l[0]}.png" alt="${l[1]} label for the ${l[2].toLowerCase()}: patterned front with the stacked logo, dark back with ingredients, certification marks and barcode" style="max-width:${l[4]*4.4}px" loading="lazy"></div>

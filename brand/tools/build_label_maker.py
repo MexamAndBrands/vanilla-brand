@@ -61,8 +61,13 @@ def product(key, title, base, layout, typ):
 
 
 TUBE = wrap("col", 76, 80, 36, 4, 30, 3, 2.2)
+# The jar is wide and short: a longer, lower wrap with the name on one line.
+JAR = wrap("row", 200, 54, 100, 6, 36, 4, 2.5)
+JAR["back"] = "side"
+PASTE_JAR = json.loads(json.dumps(PASTE))
+PASTE_JAR["front"]["name"] = "Vanilla bean paste"
 # The squeeze tube is printed, not labelled: one tall panel per face.
-SQUEEZE = wrap("row", 140, 100, 72, 5, 36, 4, 2.5)
+SQUEEZE = wrap("row", 140, 88, 72, 5, 36, 4, 2.5)
 
 # The six products of data/products.json, keyed by their product ids.
 STARTERS = [
@@ -70,7 +75,7 @@ STARTERS = [
     product("pod-02", "Whole vanilla beans, aluminium sleeve (3 beans)", BEANS, TUBE, TUBE_TYPE),
     product("extract-01", "Pure vanilla extract, amber glass bottle (100 ml)", EXTRACT, wrap(), WRAP_TYPE),
     product("extract-02", "Pure vanilla extract, amber bottle (100 ml)", EXTRACT, wrap(), WRAP_TYPE),
-    product("paste-01", "Vanilla bean paste, amber glass jar (100 ml)", PASTE, wrap(), WRAP_TYPE),
+    product("paste-01", "Vanilla bean paste, amber glass jar (100 ml)", PASTE_JAR, JAR, WRAP_TYPE),
     product("paste-02", "Vanilla bean paste, squeeze tube (100 ml)", PASTE, SQUEEZE, WRAP_TYPE),
 ]
 
