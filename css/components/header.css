@@ -64,3 +64,44 @@
   .site-nav { gap: 0; }
   .site-nav__link { font-size: 0.75rem; letter-spacing: 0.1em; padding: 0.4em 0.6em; }
 }
+
+/* Cart link: bag icon + item count pill (filled in by js/main.js). */
+.site-nav__cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.site-nav__cart-icon {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.site-nav__cart-count {
+  min-width: 1.6em;
+  padding: 0.1em 0.45em;
+  border-radius: 999px;
+  background: var(--header-nav-active-bg);
+  color: var(--header-nav-active-text);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.site-nav__cart-count[hidden] { display: none; }
+
+.site-nav__link.is-active .site-nav__cart-count {
+  background: var(--palette-on-deep);
+  color: var(--header-nav-active-bg);
+}
+
+@media (max-width: 720px) {
+  .site-nav__cart { gap: 0.25em; }
+  .site-nav__cart-label { display: none; }
+}

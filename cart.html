@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="origen">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | Origin Vanilla</title>
+  <link rel="icon" href="images/logo/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" href="images/logo/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/logo/favicon/apple-touch-icon.png">
+  <meta name="description" content="Your Origin Vanilla cart.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Roboto+Condensed:wght@300;400;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+  <!-- Tokens: shared sizes + the color slots every component reads -->
+  <link rel="stylesheet" href="css/tokens/base.css">
+  <link rel="stylesheet" href="css/tokens/colors.css">
+  <!-- Theme: fills in the palette -->
+  <link rel="stylesheet" href="css/themes/origen.css">
+  <!-- Layout + components -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components/header.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/shop.css">
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <a class="site-header__logo" href="index.html"><img src="images/logo/svg/horizontal/origin-vanilla-horizontal-primary.svg" width="1395" height="286" alt="Origin Vanilla, home"></a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="site-nav__link" href="index.html#origin">Our Origin</a>
+      <a class="site-nav__link" href="index.html#story">Our Craft</a>
+      <a class="site-nav__link" href="index.html#categories">Shop</a>
+      <a class="site-nav__link" href="#contact">Contact</a>
+      <a class="site-nav__link site-nav__cart" href="cart.html" aria-label="Cart">
+        <svg class="site-nav__cart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
+        <span class="site-nav__cart-label">Cart</span> <span class="site-nav__cart-count" data-cart-count hidden>0</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="shop-page">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Origin Vanilla</span>
+        <h1>Your Cart</h1>
+      </div>
+      <div class="cart" data-cart-page>
+        <p class="shop-page__loading">Loading your cart…</p>
+      </div>
+    </div>
+  </main>
+
+  <div class="pattern-band" aria-hidden="true"></div>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <h2 class="site-footer__logo"><img src="images/logo/svg/stacked/origin-vanilla-stacked-reversed.svg" width="680" height="372" alt="Origin Vanilla"></h2>
+          <p>Mexican vanilla beans, extract and paste, grown and made in the birthplace of vanilla.</p>
+        </div>
+        <div class="site-footer__links">
+          <div class="site-footer__col">
+            <h4>Shop</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#categories">Products</a></li>
+              <li><a href="index.html#story">Our Craft</a></li>
+            </ul>
+          </div>
+          <div class="site-footer__col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="mailto:mexamltd@gmail.com">mexamltd@gmail.com</a></li>
+              <li><a href="tel:+447519626423">+44 7519 626423</a></li>
+            </ul>
+          </div>
+          <div class="site-footer__col">
+            <h4>Find Us</h4>
+            <ul>
+              <li><a href="#">Amazon</a><!-- add the Amazon store link here --></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>&copy; 2026 Origin Vanilla. All rights reserved.</p>
+        <p><a href="#top">Back to top</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/store.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</body>
+</html>

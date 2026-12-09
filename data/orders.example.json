@@ -1,0 +1,34 @@
+{
+  "_comment": "Pretend backend: the shape of a stored order. Checkout downloads one order in this shape (without the wrapping list). status goes pending -> in_delivery -> delivered, set by hand by the seller.",
+  "orders": [
+    {
+      "orderId": "OV-20261209-K4ZQ",
+      "createdAt": "2026-12-09T14:32:05.000Z",
+      "status": "pending",
+      "payment": { "status": "not_taken", "note": "Payments are not set up yet." },
+      "customer": {
+        "fullName": "Example Customer",
+        "email": "customer@example.com",
+        "phone": "+44 7000 000000"
+      },
+      "shippingAddress": {
+        "line1": "1 Example Street",
+        "line2": "",
+        "city": "London",
+        "region": "",
+        "postalCode": "SW1A 1AA",
+        "country": "United Kingdom",
+        "notes": "Leave with the neighbour if nobody is in."
+      },
+      "items": [
+        { "productId": "extract-01", "name": "Mexican Vanilla Extract — Amber Glass (100 ml)", "unitPrice": 11.99, "quantity": 2, "lineTotal": 23.98 },
+        { "productId": "pod-01", "name": "Mexican Vanilla Beans — Glass Tube (3 beans)", "unitPrice": 17.99, "quantity": 1, "lineTotal": 17.99 }
+      ],
+      "currency": "USD",
+      "subtotal": 41.97,
+      "shipping": null,
+      "shippingNote": "Shipping to be calculated",
+      "total": null
+    }
+  ]
+}

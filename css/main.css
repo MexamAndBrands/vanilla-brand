@@ -136,3 +136,21 @@ section {
 .pattern-bloom--reversed { background-color: #582725; background-image: url("../images/patterns/svg/origin-vanilla-pattern-reversed.svg"); }
 .pattern-bloom--canela   { background-color: #b16b21; background-image: url("../images/patterns/svg/origin-vanilla-pattern-canela.svg"); }
 .pattern-bloom--tonal    { background-image: url("../images/patterns/svg/origin-vanilla-pattern-tonal.svg"); }
+
+.btn--small {
+  padding: 0.65em 1.4em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.btn:disabled:hover {
+  background: var(--btn-bg, var(--palette-ink));
+  border-color: var(--btn-bg, var(--palette-ink));
+  color: var(--btn-text, var(--palette-base));
+}
