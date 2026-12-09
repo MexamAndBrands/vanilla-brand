@@ -69,7 +69,6 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lab .ing{grid-area:ing}.lab .cert{grid-area:cert;display:flex}.lab .info{grid-area:info;align-self:end}.lab .code{grid-area:code;align-self:end;display:grid}
 .lab .slot{flex:none;border-radius:50%;display:block}
 .lab .slot svg{display:block;width:100%;height:100%}
-.lab .slot.empty{outline:calc(var(--mm)*.25) dashed rgba(252,233,208,.32);outline-offset:calc(var(--mm)*-.25)}
 .lab .lot{background:var(--vanilla);color:var(--cacao);display:flex;align-items:center;padding:0 calc(var(--mm)*1.5);font:700 .8em/1 "Roboto Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .lab .bar{background:var(--vanilla);display:block}.lab .bar svg{display:block;width:100%;height:100%}
 .lab .fold{position:absolute;pointer-events:none}
@@ -88,7 +87,6 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .slots figure{margin:0;text-align:center}
 .slots figure>div{aspect-ratio:1;border-radius:50%}
 .slots figure>div svg{width:100%;height:100%;display:block}
-.slots figure>div.empty{outline:2px dashed rgba(252,233,208,.35);outline-offset:-2px}
 .slots figcaption{font:400 13px/1.3 "Roboto Condensed",sans-serif;color:#deb88e;margin-top:8px}
 .slots .ingr{max-width:560px;margin-bottom:18px}
 .slots .ingr h4{font:700 13px/1 "Roboto Condensed",sans-serif;letter-spacing:.2em;color:var(--miel);margin:0 0 8px}
@@ -211,7 +209,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <h2>Room for Halal, Vegan and other marks</h2>
       <p>Certification marks get a fixed row of four round slots directly under the ingredients, where a shopper checking what is in the product looks next. The row is in every label's artwork from the start, so adding a certification later changes one slot, not the layout.</p>
       <ul>
-        <li>Fill slots from the left. An empty slot prints nothing: the dashed circle is only in the artwork file.</li>
+        <li>Fill slots from the left. An empty slot is left completely blank, with no circle or outline, but its space stays reserved so the row never shifts.</li>
         <li>Use each certifier's own artwork, unaltered. Print it in one colour, Vainilla, if the certifier allows; if its colours are required, set it on a Vainilla disc that fills the slot.</li>
         <li>If a certifier's minimum size is larger than the slot, use their size and drop to three slots.</li>
         <li>Put a licence or certificate number, where one is required, in the information area under the directions.</li>
@@ -311,7 +309,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
         <li>Match colours to the hex values on a printed proof, and approve the proof before the run.</li>
         <li>Lot and best-before box left unprinted, Vainilla only, for the filling line's printer.</li>
         <li>Barcode at 80% or larger, with its quiet zones, scanned on the proof.</li>
-        <li>Empty certification slots: no ink.</li>
+        <li>Empty certification slots: no ink at all, not even an outline.</li>
       </ul>
     </div>
     <div>
@@ -397,7 +395,7 @@ crop('frontbig','front');crop('backbig','back');
 put('tubebig',label('tube',P.beans));
 
 /* certification slots, large */
-const S=[['HALAL','Filled: certifier artwork in Vainilla'],['VEGAN','Filled'],[null,'Empty: no ink'],[null,'Empty: no ink']];
+const S=[['HALAL','Filled: certifier artwork in Vainilla'],['VEGAN','Filled'],[null,'Empty: left blank'],[null,'Empty: left blank']];
 put('slotrow',S.map(([t,c])=>`<figure><div class="${t?'':'empty'}">${t?mark(t):''}</div><figcaption>${c}</figcaption></figure>`).join(''));
 
 /* colour table */
