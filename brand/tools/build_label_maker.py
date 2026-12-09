@@ -43,14 +43,14 @@ STARTERS = [
               "dirH": "Directions", "dir": "Use 1 teaspoon in place of 1 teaspoon of any vanilla. Store closed, away from heat and light.",
               "origin": ORIGIN, "packer": SAMPLE_PACKER, "extra": ""},
      "certs": {"count": 4, "size": 9, "gap": 2.5, "slots": slots("HALAL", "VEGAN")},
-     "code": {"digits": "", "mag": 0.8, "lot": True}},
+     "code": {"source": "number", "digits": "", "img": "", "w": 29.83, "h": 20.74, "lot": True, "lotH": 7}},
     {"key": "paste", "title": "Vanilla bean paste, 100 ml", "layout": wrap(), "type": dict(WRAP_TYPE),
      "front": {"name": "Vanilla\nbean paste", "desc": "Seeds and extract of Mexican vanilla", "amt": "100 ml · 3.4 fl oz"},
      "back": {"ingH": "Ingredients", "ing": "Sugar, water, vanilla extract, ground vanilla beans, gum tragacanth.",
               "dirH": "Directions", "dir": "Use 1 teaspoon for each vanilla bean. Keep closed, cool and dark.",
               "origin": ORIGIN, "packer": SAMPLE_PACKER, "extra": ""},
      "certs": {"count": 4, "size": 9, "gap": 2.5, "slots": slots("VEGAN")},
-     "code": {"digits": "", "mag": 0.8, "lot": True}},
+     "code": {"source": "number", "digits": "", "img": "", "w": 29.83, "h": 20.74, "lot": True, "lotH": 7}},
     {"key": "beans", "title": "Whole vanilla beans, glass tube", "layout": wrap("col", 76, 80, 36, 4, 30, 3, 2.2),
      "type": dict(TUBE_TYPE),
      "front": {"name": "Whole vanilla beans", "desc": "", "amt": "3 beans · net wt __ g"},
@@ -58,7 +58,7 @@ STARTERS = [
               "dirH": "Directions", "dir": "Split, scrape the seeds, steep the pod. Keep sealed, cool and dark.",
               "origin": ORIGIN, "packer": "Packed by Origin Vanilla, postal address.", "extra": ""},
      "certs": {"count": 4, "size": 7, "gap": 1.5, "slots": slots("HALAL", "VEGAN", "KOSHER")},
-     "code": {"digits": "", "mag": 0.8, "lot": True}},
+     "code": {"source": "number", "digits": "", "img": "", "w": 29.83, "h": 20.74, "lot": True, "lotH": 7}},
 ]
 
 

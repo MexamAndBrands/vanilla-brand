@@ -74,9 +74,13 @@
    ]
   },
   "code": {
+   "source": "number",
    "digits": "",
-   "mag": 0.8,
-   "lot": true
+   "img": "",
+   "w": 29.83,
+   "h": 20.74,
+   "lot": true,
+   "lotH": 7
   }
  },
  {
@@ -144,9 +148,13 @@
    ]
   },
   "code": {
+   "source": "number",
    "digits": "",
-   "mag": 0.8,
-   "lot": true
+   "img": "",
+   "w": 29.83,
+   "h": 20.74,
+   "lot": true,
+   "lotH": 7
   }
  },
  {
@@ -214,9 +222,13 @@
    ]
   },
   "code": {
+   "source": "number",
    "digits": "",
-   "mag": 0.8,
-   "lot": true
+   "img": "",
+   "w": 29.83,
+   "h": 20.74,
+   "lot": true,
+   "lotH": 7
   }
  }
 ]</script>
@@ -347,7 +359,7 @@ const LABEL_CSS=`
 .sheet .slot svg,.sheet .slot img{display:block;width:100%;height:100%;object-fit:contain}
 .sheet .lot{background:#fce9d0;color:#582725;display:flex;align-items:center;padding:0 1.5mm;font:700 1em/1 "Roboto Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .sheet .bar{background:#fce9d0;display:grid;place-items:center;color:#582725;font:400 2mm/1.2 "Roboto Condensed",sans-serif;text-align:center}
-.sheet .bar svg{display:block;width:100%;height:100%}
+.sheet .bar svg,.sheet .bar img{display:block;width:100%;height:100%;object-fit:contain}
 .sheet .lg{position:absolute;pointer-events:none;box-sizing:border-box}`;
 const st=document.createElement('style');st.textContent=LABEL_CSS;document.head.appendChild(st);
 const pageSize=document.createElement('style');document.head.appendChild(pageSize);
@@ -385,18 +397,19 @@ function sheet(P,guides){const g=geo(P),L=P.layout,T=P.type,b=g.b,i=L.inset,pd=L
  const front=`<div class="fr" style="left:${g.front.x}mm;top:${g.front.y}mm;width:${g.front.w}mm;height:${g.front.h}mm;background-image:${PAT};background-size:${L.tile}mm auto;background-position:${b}mm ${b}mm">
   <div class="card" id="card" style="${card}"><span class="logo" style="width:${L.logo}mm">${A.stacked}</span><div class="name" style="font-size:${T.name}mm">${esc(F.name)}</div>${F.desc.trim()?`<div class="desc" style="font-size:${T.desc}mm">${esc(F.desc)}</div>`:''}<div class="amt" style="font-size:${T.amt}mm;padding-bottom:${Math.max(2,T.amt*.85)}mm">${esc(F.amt)}</div></div></div>`;
  const wide=L.back==='wide'||(L.back==='auto'&&g.bh>=50);
- const cw=+(37.29*P.code.mag).toFixed(2),ch=+(25.93*P.code.mag).toFixed(2);
+ const cw=P.code.w,ch=P.code.h;
  const C=P.certs,slots=C.slots.slice(0,C.count).map((s,k)=>{const mr=k<C.count-1?C.gap:0;
   const inner=s.kind==='text'&&s.text.trim()?ring(s.text):s.kind==='image'&&/^data:image\//.test(s.img||'')?`<img alt="" src="${esc(s.img)}">`:'';
   return `<span class="slot" style="width:${C.size}mm;height:${C.size}mm;margin-right:${mr}mm">${inner}</span>`}).join('');
  const pad=g.row?`${b+pd}mm ${b+pd}mm ${b+pd}mm ${pd}mm`:`${pd}mm ${b+pd}mm ${b+pd}mm ${b+pd}mm`;
  const B=P.back,code=parseCode(P.code.digits);
- const bar=code.state==='ok'?eanSVG(code.ean):'Barcode<br>from GS1';
+ const img=P.code.source==='image'&&/^data:image\//.test(P.code.img||'');
+ const bar=img?`<img alt="" src="${esc(P.code.img)}">`:P.code.source!=='image'&&code.state==='ok'?eanSVG(code.ean):P.code.source==='image'?'Upload the<br>barcode image':'Barcode<br>from GS1';
  const back=`<div class="bk" id="back" style="left:${g.back.x}mm;top:${g.back.y}mm;width:${g.back.w}mm;height:${g.back.h}mm;padding:${pad};gap:${L.gap}mm;grid-template-columns:minmax(0,1fr) ${cw}mm;grid-template-areas:${wide?"'ing ing' 'cert cert' 'info code'":"'ing code' 'cert code' 'info code'"};grid-template-rows:auto auto 1fr;font-size:${T.body}mm">
   <div class="ing"><h4 style="font-size:${T.head}mm">${esc(B.ingH)}</h4><p>${esc(B.ing)}</p></div>
   <div class="cert" id="cert">${slots}</div>
   <div class="info">${B.dir.trim()?`<h4 style="font-size:${T.head}mm">${esc(B.dirH)}</h4><p>${esc(B.dir)}</p>`:''}${B.origin.trim()?`<p style="margin-top:1.6mm">${esc(B.origin)}</p>`:''}${B.packer.trim()?`<p style="margin-top:1mm;opacity:.82">${esc(B.packer)}</p>`:''}${B.extra.trim()?`<p style="margin-top:1mm;opacity:.82">${esc(B.extra)}</p>`:''}</div>
-  <div class="code" style="gap:1.6mm">${P.code.lot?`<span class="lot" style="height:7mm;font-size:${T.head*.9}mm">Lot · Best before</span>`:''}<span class="bar" style="height:${ch}mm">${bar}</span></div>
+  <div class="code" style="gap:1.6mm">${P.code.lot?`<span class="lot" style="height:${P.code.lotH}mm;font-size:${T.head*.9}mm">Lot · Best before</span>`:''}<span class="bar" style="height:${ch}mm">${bar}</span></div>
  </div>`;
  let gl='';
  if(guides){gl=`<div class="lg" style="left:0;top:0;right:0;bottom:0;border:${b}mm solid rgba(255,255,255,.55)"></div>
@@ -406,10 +419,11 @@ function sheet(P,guides){const g=geo(P),L=P.layout,T=P.type,b=g.b,i=L.inset,pd=L
  return `<div class="sheet" style="width:${g.W+2*b}mm;height:${g.H+2*b}mm">${front}${back}${gl}</div>`}
 
 /* ---------- products ---------- */
-const BASE=JSON.parse($('products').textContent);
+const norm=P=>{const c=P.code||(P.code={});const m=+c.mag||0.8;if(c.w==null)c.w=+(37.29*m).toFixed(2);if(c.h==null)c.h=+(25.93*m).toFixed(2);delete c.mag;c.source=c.source||'number';c.img=c.img||'';c.digits=c.digits||'';if(c.lot==null)c.lot=true;if(c.lotH==null)c.lotH=7;return P};
+const BASE=JSON.parse($('products').textContent).map(norm);
 const LS='origin-vanilla-label-maker-v1';
 let store={products:clone(BASE),cur:BASE[0].key};
-try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&Array.isArray(s.products)){for(const p of s.products){const k=store.products.findIndex(q=>q.key===p.key);if(k<0)store.products.push(p);else if((p.savedAt||0)>(store.products[k].savedAt||0))store.products[k]=p}if(store.products.some(p=>p.key===s.cur))store.cur=s.cur}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&Array.isArray(s.products)){for(const p of s.products.map(norm)){const k=store.products.findIndex(q=>q.key===p.key);if(k<0)store.products.push(p);else if((p.savedAt||0)>(store.products[k].savedAt||0))store.products[k]=p}if(store.products.some(p=>p.key===s.cur))store.cur=s.cur}}catch(e){}
 const drafts={};
 const cur=()=>drafts[store.cur]||(drafts[store.cur]=clone(store.products.find(p=>p.key===store.cur)));
 const dirty=()=>JSON.stringify(cur())!==JSON.stringify(store.products.find(p=>p.key===store.cur));
@@ -424,7 +438,7 @@ const SECS=[
  ['Front',[X('front.name','Name on the label (new line for a break)',1),X('front.desc','Descriptor, optional'),X('front.amt','Amount (net quantity), metric first')],true],
  ['Back',[X('back.ingH','Ingredients heading'),X('back.ing','Ingredients',1),X('back.dirH','Directions heading'),X('back.dir','Directions and storage',1),X('back.origin','Origin',1),X('back.packer','Packed by: name and full postal address',1),X('back.extra','Extra line, optional (licence numbers, alcohol % vol)',1)],true],
  ['Certification marks','certs',true],
- ['Barcode',[X('code.digits','UPC-A (12 digits) or EAN-13 (13 digits) from GS1'),S('code.mag','Barcode size',[[0.8,'80%, the smallest'],[0.9,'90%'],[1,'100%']]),{k:'code.lot',l:'Blank box for lot and best-before',t:'bool'}],false],
+ ['Barcode','code',true],
  ['Size and layout',[S('layout.arrange','Panels',[['row','Side by side (bottles, jars)'],['col','Front above back (tubes)']]),'pair',N('layout.w','Label width'),N('layout.h','Label height'),'pair',N('layout.front','Front panel (along the label)'),N('layout.circ','Container circumference, optional'),S('layout.back','Back layout',[['auto','Automatic'],['wide','Text full width, codes bottom right'],['side','Codes in a column on the right']])],true],
  ['Fine adjustments',['pair',N('layout.inset','Card inset'),N('layout.tile','Pattern tile width'),'pair',N('layout.logo','Logo width'),N('layout.pad','Back padding'),'pair',N('layout.gap','Back spacing',undefined,0.1),N('type.name','Name size',undefined,0.1),'pair',N('type.desc','Descriptor size',undefined,0.1),N('type.amt','Amount size',undefined,0.1),'pair',N('type.head','Back heading size',undefined,0.1),N('type.body','Back text size',undefined,0.1)],false]];
 const get=(o,k)=>k.split('.').reduce((a,p)=>a?.[p],o);
@@ -436,7 +450,22 @@ const field=f=>{const id='f-'+f.k.replace(/\./g,'-');
  return `<label class="f" for="${id}">${esc(f.l)}${f.t==='area'?`<textarea id="${id}" data-k="${f.k}" rows="2"></textarea>`:`<input type="text" id="${id}" data-k="${f.k}">`}</label>`};
 const fields=list=>{let h='',pair=false,buf=[];for(const f of list){if(f==='pair'){pair=true;continue}if(pair){buf.push(field(f));if(buf.length===2){h+=`<div class="row2">${buf.join('')}</div>`;buf=[];pair=false}}else h+=field(f)}return h+buf.join('')};
 const certUI=()=>`<div class="row2">${field(N('certs.count','Number of slots','',1,0))}${field(N('certs.size','Slot size'))}</div>${field(N('certs.gap','Gap between slots',undefined,0.1))}<div id="slotsui"></div><p class="hint">Empty slots print nothing but keep their space. Use a certifier's mark only for a certification the product holds, and upload their own artwork.</p>`;
-$('controls').innerHTML=SECS.map(([t,list,open])=>`<details${open?' open':''}><summary>${t}</summary><div class="body">${list==='certs'?certUI():fields(list)}</div></details>`).join('');
+const codeUI=()=>`${field(S('code.source','Barcode',[['number','Draw it from the GS1 number'],['image','Upload a barcode image']]))}
+<div id="code-num">${field(X('code.digits','UPC-A (12 digits) or EAN-13 (13 digits)'))}</div>
+<div id="code-img"><label class="f" for="code-file">Barcode image (SVG, PNG or JPG from GS1 or your barcode software)<input type="file" id="code-file" accept="image/svg+xml,image/png,image/jpeg,image/webp"></label><p class="hint" id="code-img-note"></p></div>
+<div class="row2">${field(N('code.w','Barcode width',undefined,0.1))}${field(N('code.h','Barcode height',undefined,0.1))}</div>
+<div class="actions"><button type="button" id="code-80" style="color:var(--accent)">EAN/UPC at 80%</button><button type="button" id="code-100" style="color:var(--accent)">At 100%</button><button type="button" id="code-ratio" style="color:var(--accent)">Match the image's shape</button></div>
+${field({k:'code.lot',l:'Blank box for lot and best-before',t:'bool'})}${field(N('code.lotH','Lot box height',undefined,0.5))}
+<p class="hint">The width and height include the white margins either side of the bars. EAN-13 and UPC-A are 37.3 × 25.9 mm at full size and should not go below 80%.</p>`;
+$('controls').innerHTML=SECS.map(([t,list,open])=>`<details${open?' open':''}><summary>${t}</summary><div class="body">${list==='certs'?certUI():list==='code'?codeUI():fields(list)}</div></details>`).join('');
+function codeVis(){const P=cur(),im=P.code.source==='image';$('code-num').hidden=im;$('code-img').hidden=!im;$('code-ratio').hidden=!im||!P.code.img;$('code-img-note').textContent=P.code.img?'Image loaded. Choose another file to replace it.':''}
+const setCode=(w,h)=>{const P=cur();P.code.w=+w.toFixed(2);P.code.h=+h.toFixed(2);fill();render()};
+$('code-80').addEventListener('click',()=>setCode(37.29*.8,25.93*.8));
+$('code-100').addEventListener('click',()=>setCode(37.29,25.93));
+const ratioOf=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth&&i.naturalHeight?i.naturalHeight/i.naturalWidth:0);i.onerror=()=>r(0);i.src=src});
+$('code-ratio').addEventListener('click',async()=>{const P=cur(),k=await ratioOf(P.code.img);if(k)setCode(P.code.w,P.code.w*k);else status('This image has no fixed shape; set the height by hand.')});
+$('code-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(f.size>1.5e6){status('That file is over 1.5 MB. Export the barcode as an SVG or a smaller PNG.');return}
+ const r=new FileReader();r.onload=async()=>{const P=cur();P.code.img=String(r.result);const k=await ratioOf(P.code.img);if(k)P.code.h=+(P.code.w*k).toFixed(2);e.target.value='';fill();render();status(k?'Barcode image loaded; its height now matches its shape.':'Barcode image loaded.')};r.readAsDataURL(f)});
 
 function slotsUI(){const C=cur().certs;C.count=Math.max(0,Math.min(6,Math.round(+C.count||0)));while(C.slots.length<C.count)C.slots.push({kind:'none',text:'',img:''});
  $('slotsui').innerHTML=C.slots.slice(0,C.count).map((s,i)=>`<div class="slotc" data-i="${i}"><b>Slot ${i+1}</b>
@@ -445,9 +474,9 @@ function slotsUI(){const C=cur().certs;C.count=Math.max(0,Math.min(6,Math.round(
   ${s.kind==='image'?`<input type="file" data-s="img" accept="image/svg+xml,image/png,image/jpeg,image/webp" aria-label="Slot ${i+1} artwork">${s.img?'<p class="hint">Artwork loaded. Choose another file to replace it.</p>':''}`:''}</div>`).join('');
  $('slotsui').querySelectorAll('.slotc').forEach(el=>{el.querySelector('select').value=C.slots[+el.dataset.i].kind})}
 
-function fill(){const P=cur();document.querySelectorAll('[data-k]').forEach(el=>{const v=get(P,el.dataset.k);if(el.type==='checkbox')el.checked=!!v;else el.value=v??''});slotsUI()}
+function fill(){const P=cur();document.querySelectorAll('[data-k]').forEach(el=>{const v=get(P,el.dataset.k);if(el.type==='checkbox')el.checked=!!v;else el.value=v??''});slotsUI();codeVis()}
 $('controls').addEventListener('input',e=>{const el=e.target,P=cur();
- if(el.dataset.k){let v=el.type==='checkbox'?el.checked:el.value;if(el.type==='number'){if(el.value==='')return;v=+el.value}if(el.dataset.k==='code.mag')v=+v;set(P,el.dataset.k,v);if(el.dataset.k==='certs.count')slotsUI();if(el.dataset.k==='title')menu();render();return}
+ if(el.dataset.k){let v=el.type==='checkbox'?el.checked:el.value;if(el.type==='number'){if(el.value==='')return;v=+el.value}set(P,el.dataset.k,v);if(el.dataset.k==='code.source')codeVis();if(el.dataset.k==='certs.count')slotsUI();if(el.dataset.k==='title')menu();render();return}
  const sl=el.closest('.slotc');if(!sl)return;const s=P.certs.slots[+sl.dataset.i];
  if(el.dataset.s==='kind'){s.kind=el.value;slotsUI();render()}
  else if(el.dataset.s==='text'){s.text=el.value;render()}});
@@ -485,7 +514,9 @@ function checks(P,g){const L=P.layout,T=P.type,out=[],add=(c,t,s)=>out.push(`<li
  const area=L.w*L.h/100,xmin=area<80?0.9:1.2,xh=T.body*0.5065;
  add(xh>=xmin?'':'bad',`Back text lower case ${xh.toFixed(2)} mm · EU and UK minimum ${xmin} mm`,area<80?'The label is under 80 cm², so the smaller minimum applies.':'');
  const c=parseCode(P.code.digits);
- if(c.state==='ok')add(P.code.mag>=0.8?'':'warn',`Barcode ${c.ean} is valid`,'Scan it on the printer\'s proof.');else if(c.state==='empty')add('warn','No barcode yet.','Get a number from GS1 and enter it here; until then the box is a placeholder.');else add('bad','The barcode number is not valid.',c.msg);
+ const small=P.code.w<29.8,short=P.code.h/P.code.w<0.62;
+ if(P.code.source==='image'){if(!P.code.img)add('warn','No barcode image yet.','Upload the file from GS1 or your barcode software.');else add(small||short?'warn':'',`Barcode image ${P.code.w} × ${P.code.h} mm`,small?'If it is an EAN-13 or UPC-A, keep it at least 29.8 mm wide (80%). Scan it on the proof.':short?'It is shorter than an EAN-13 or UPC-A of that width should be; scanners may fail. Scan it on the proof.':'Scan it on the printer\'s proof.')}
+ else if(c.state==='ok')add(small||short?'warn':'',`Barcode ${c.ean} is valid, ${P.code.w} × ${P.code.h} mm`,small?'Below 80% (29.8 mm wide) it may not scan.':short?'Cut shorter than its width calls for, it may not scan.':'Scan it on the printer\'s proof.');else if(c.state==='empty')add('warn','No barcode yet.','Get a number from GS1 and enter it here; until then the box is a placeholder.');else add('bad','The barcode number is not valid.',c.msg);
  if(L.circ>0){const run=g.row?L.w:L.h,gap=L.circ-run;add(gap>=3&&gap<=8?'':'warn',gap>=0?`Seam gap ${gap.toFixed(1)} mm`:`The label overlaps itself by ${(-gap).toFixed(1)} mm`,`The label runs ${run} mm round a ${L.circ} mm container; 4–6 mm of gap is usual.`)}
  if(/_/.test(P.back.packer)||!P.back.packer.trim())add('warn','Check the packer\'s name and address.','');
  $('checks').innerHTML=out.join('')}
@@ -520,7 +551,7 @@ $('guides').addEventListener('change',render);
 $('copy').addEventListener('click',async()=>{const t=JSON.stringify(cur(),null,1);$('iojson').value=t;try{await navigator.clipboard.writeText(t);status('Settings copied.')}catch(e){$('iojson').select();status('Settings are in the box: select them and copy.')}});
 $('load').addEventListener('click',()=>{let P;try{P=JSON.parse($('iojson').value)}catch(e){status('Those settings are not valid: paste the whole text you copied.');return}
  const base=clone(BASE[0]);const merge=(a,b)=>{for(const k in b)if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k])merge(a[k],b[k]);else a[k]=b[k];return a};
- P=merge(base,P);P.key='product-'+Date.now().toString(36);delete P.savedAt;store.products.push(clone(P));drafts[P.key]=P;store.cur=P.key;persist();menu();fill();render();status(`Loaded ${P.title} as a new product. Save to keep it.`)});
+ P=norm(merge(base,P));P.key='product-'+Date.now().toString(36);delete P.savedAt;store.products.push(clone(P));drafts[P.key]=P;store.cur=P.key;persist();menu();fill();render();status(`Loaded ${P.title} as a new product. Save to keep it.`)});
 let tid;function status(t){$('status').textContent=t;clearTimeout(tid);tid=setTimeout(()=>{$('status').textContent=''},6000)}
 
 menu();fill();render();
