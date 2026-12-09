@@ -36,11 +36,18 @@
 
 .product-card__add { width: 100%; }
 
-.product-card__add.is-added {
-  background: var(--btn-hover-bg, var(--palette-accent));
-  border-color: var(--btn-hover-bg, var(--palette-accent));
-  color: var(--palette-on-deep);
-  opacity: 1;
+.product-card__action { min-height: 2.6rem; }
+
+.product-card__qty {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.qty__value {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  white-space: nowrap;
 }
 
 .products__message { text-align: center; color: var(--card-text-muted); }

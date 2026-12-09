@@ -44,7 +44,7 @@
     const LOW_STOCK = 5;
 
     function stockNote(p) {
-      if (p.stock === 0) return '<span class="product-card__stock product-card__stock--out">Sold out</span>';
+      if (p.stock === 0) return ""; // the button already says "Sold out"
       if (p.stock <= LOW_STOCK) return `<span class="product-card__stock product-card__stock--low">Only ${p.stock} left</span>`;
       return "";
     }
@@ -68,29 +68,54 @@
               <span class="product-card__price">${window.OVStore.formatPrice(p.price)}</span>
               ${stockNote(p)}
             </div>
-            <button class="btn btn--small product-card__add" type="button" data-add-to-cart="${escapeHTML(p.id)}"${p.stock === 0 ? " disabled" : ""}>
-              ${p.stock === 0 ? "Sold out" : "Add to cart"}
-            </button>
+            <div class="product-card__action" data-action-for="${escapeHTML(p.id)}">${actionHTML(p)}</div>
           </div>
         </article>`
         )
         .join("");
     }
 
+    // Amount of each product already in the cart (ids and amounts only).
+    function cartQty(id) {
+      const line = window.OVStore.getCartLines().find((l) => l.id === id);
+      return line ? line.qty : 0;
+    }
+
+    // Sold out: a plain label. Not in the cart: "Add to cart".
+    // In the cart: a − amount + stepper, like on the cart page.
+    function actionHTML(p) {
+      if (p.stock === 0) return '<span class="btn btn--small product-card__add" aria-disabled="true">Sold out</span>';
+      const qty = cartQty(p.id);
+      if (!qty) return '<button class="btn btn--small product-card__add" type="button" data-step="1">Add to cart</button>';
+      const name = escapeHTML(p.name);
+      return `
+        <div class="qty product-card__qty" role="group" aria-label="Amount of ${name} in your cart">
+          <button class="qty__btn" type="button" data-step="-1" aria-label="${qty === 1 ? "Remove from cart" : "One fewer"}">−</button>
+          <span class="qty__value" aria-live="polite">${qty} in cart</span>
+          <button class="qty__btn" type="button" data-step="1" aria-label="One more"${qty >= p.stock ? " disabled" : ""}>+</button>
+        </div>`;
+    }
+
+    function refreshActions() {
+      grid.querySelectorAll("[data-action-for]").forEach((el) => {
+        const p = products.find((x) => x.id === el.dataset.actionFor);
+        if (p) el.innerHTML = actionHTML(p);
+      });
+    }
+
     grid.addEventListener("click", async (e) => {
-      const btn = e.target.closest("[data-add-to-cart]");
-      if (!btn || btn.disabled) return;
-      const label = btn.textContent.trim();
-      btn.disabled = true;
-      const { added } = await window.OVStore.addToCart(btn.dataset.addToCart, 1);
-      btn.textContent = added ? "Added ✓" : "No more in stock";
-      btn.classList.toggle("is-added", !!added);
-      setTimeout(() => {
-        btn.textContent = label;
-        btn.classList.remove("is-added");
-        btn.disabled = false;
-      }, 1400);
+      const btn = e.target.closest("[data-step]");
+      const wrap = btn && btn.closest("[data-action-for]");
+      if (!wrap || btn.disabled) return;
+      const id = wrap.dataset.actionFor;
+      const wasButton = btn.classList.contains("product-card__add");
+      await window.OVStore.setQuantity(id, cartQty(id) + Number(btn.dataset.step));
+      // Keep keyboard focus on the control that replaced the one pressed.
+      const next = wrap.querySelector(wasButton ? '[data-step="1"]' : `[data-step="${btn.dataset.step}"]:not(:disabled)`) || wrap.querySelector("button");
+      if (next) next.focus();
     });
+
+    document.addEventListener("ov:cart-change", refreshActions);
 
     if (toggles.length === 0) {
       render("all");

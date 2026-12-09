@@ -215,6 +215,7 @@
     formatPrice,
     getCart,
     getCartCount,
+    getCartLines: readCart,
     addToCart,
     setQuantity,
     removeFromCart,
