@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Origin Vanilla Labels</title>
+<meta name="claude:search" content="Design document for Origin Vanilla product labels. It fixes the two panels of every label: a front with the bloom pattern, a flat vanilla card holding the horizontal logo, product name and net amount at the bottom, and a dark cacao back for ingredients, a reserved row of certification slots for marks such as Halal or Vegan, directions and the barcode. It gives sizes in millimetres, colours, type, the product line, misuse examples and a printer checklist. A label spec sheet or packaging guideline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Roboto+Condensed:wght@400;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+/* VOICE  brand guideline: calm, exact, the brand's own warmth
+   IDEA   the printer's flat proof of a wrap label, the third sheet after the logo and pattern documents
+   PICTURE the label itself, drawn to scale in millimetres: patterned front with its card, dark back with its slots
+   COLOUR vanilla ground, cacao ink, the website footer's darker cacao for the back, canela and miel as accents
+   TYPE   Tenor Sans display (the wordmark face) + Lato text, Roboto Condensed for figures
+   LAYOUT cacao band with the full label; then each panel beside its spec table; then slots, sizes, line, misuse, print */
+:root{color-scheme:light dark;--bg:light-dark(#fce9d0,#2a1312);--surface:light-dark(#fff6ea,#3f1b19);--ink:light-dark(#582725,#fce9d0);--soft:light-dark(#6f4542,#deb88e);--line:light-dark(#deb88e,#6b322f);--accent:light-dark(#8f5419,#ebb137);--cacao:#582725;--vanilla:#fce9d0;--canela:#b16b21;--miel:#ebb137;--deep:#3f1b19}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lato,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Tenor Sans",Optima,Candara,sans-serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+ul{margin:0 0 12px;padding-left:1.2em;max-width:66ch}li{margin-bottom:6px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--cacao);color:var(--vanilla)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.hero p{color:#f1d6b6;font-size:17px}
+.hero .lead{font-size:19px;color:var(--vanilla);margin:16px 0 0}
+.hero a{color:var(--miel)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:16px;margin-top:clamp(24px,3vw,40px);border-top:1px solid #8a5a3a;padding-top:20px}
+.figs b{display:block;font:700 clamp(30px,4vw,40px)/1 "Roboto Condensed",sans-serif;color:var(--miel)}
+.figs span{font-size:14px;color:#f1d6b6}
+nav.scroll{display:flex;gap:4px 20px;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);font:400 15px "Roboto Condensed",sans-serif}
+nav a{color:var(--ink);text-decoration:none;padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--accent);text-decoration:underline}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg)}}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:clamp(16px,3vw,32px)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 14px "Roboto Condensed",sans-serif;color:var(--soft)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--soft)}
+.ok{color:var(--accent)}
+section+section{border-top:1px solid var(--line)}
+code{font-size:14px;overflow-wrap:anywhere}
+.chip{display:inline-block;width:.9em;height:.9em;border-radius:50%;vertical-align:-.1em;margin-right:6px;border:1px solid rgba(0,0,0,.18)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---- the label, drawn in millimetres: 1mm = var(--mm) ---- */
+.lw{container-type:inline-size;width:100%}
+.lab{--mm:calc(100cqw / var(--w));width:100%;aspect-ratio:var(--w)/var(--h);display:flex;position:relative;font-family:Lato,sans-serif;line-height:1.25;color:var(--cacao);box-shadow:0 18px 40px -28px rgba(30,10,8,.7)}
+.lab.col{flex-direction:column}
+.lab .fr{position:relative;flex:none;background-color:var(--vanilla);background-repeat:repeat;background-position:0 0}
+.lab .card{position:absolute;background:var(--vanilla);border:calc(var(--mm)*.25) solid #deb88e;border-radius:calc(var(--mm)*1);display:flex;flex-direction:column;align-items:center;text-align:center}
+.lab .logo{display:block;flex:none}.lab .logo svg{display:block;width:100%;height:auto}
+.lab .name{font-family:"Tenor Sans",Optima,sans-serif;text-transform:uppercase;letter-spacing:.06em;line-height:1.08;color:var(--cacao);margin:auto 0 0}
+.lab .desc{color:#6f4542;margin-top:calc(var(--mm)*1.4)}
+.lab .amt{font:700 1em/1 "Roboto Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8f5419;margin-top:auto;white-space:nowrap}
+.lab .bk{flex:1;background:var(--deep);color:var(--vanilla);display:grid;grid-template-columns:minmax(0,1fr) calc(var(--mm)*30);align-content:start}
+.lab .bk h4{font:700 1em/1 "Roboto Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--miel);margin:0 0 .5em}
+.lab .bk p{margin:0;max-width:none;font-size:inherit;color:inherit}
+.lab .ing{grid-area:ing}.lab .cert{grid-area:cert;display:flex}.lab .info{grid-area:info;align-self:end}.lab .code{grid-area:code;align-self:end;display:grid}
+.lab .slot{flex:none;border-radius:50%;display:block}
+.lab .slot svg{display:block;width:100%;height:100%}
+.lab .slot.empty{outline:calc(var(--mm)*.25) dashed rgba(252,233,208,.32);outline-offset:calc(var(--mm)*-.25)}
+.lab .lot{background:var(--vanilla);color:var(--cacao);display:flex;align-items:center;padding:0 calc(var(--mm)*1.5);font:700 .8em/1 "Roboto Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.lab .bar{background:var(--vanilla);display:block}.lab .bar svg{display:block;width:100%;height:100%}
+.lab .fold{position:absolute;pointer-events:none}
+.lab .pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--miel);color:var(--deep);font:700 14px/26px "Roboto Condensed",sans-serif;text-align:center;box-shadow:0 0 0 2px var(--deep)}
+.lab .guide{position:absolute;border:1px dashed;pointer-events:none}
+
+.hero .lw{max-width:1100px;margin:0 auto}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px 24px;margin:20px 0 0;padding:0;list-style:none;max-width:none}
+.keys li{display:flex;gap:10px;align-items:baseline;font-size:15px;margin:0}
+.keys b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--miel);color:var(--deep);font:700 13px/24px "Roboto Condensed",sans-serif;text-align:center}
+.crop{border-radius:6px;overflow:hidden}
+.dims{display:flex;justify-content:space-between;font:400 14px "Roboto Condensed",sans-serif;color:var(--soft);margin-top:8px;gap:8px;flex-wrap:wrap}
+
+.slots{background:var(--deep);color:var(--vanilla);border-radius:6px;padding:clamp(18px,3vw,32px)}
+.slots .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.4vw,28px);max-width:560px}
+.slots figure{margin:0;text-align:center}
+.slots figure>div{aspect-ratio:1;border-radius:50%}
+.slots figure>div svg{width:100%;height:100%;display:block}
+.slots figure>div.empty{outline:2px dashed rgba(252,233,208,.35);outline-offset:-2px}
+.slots figcaption{font:400 13px/1.3 "Roboto Condensed",sans-serif;color:#deb88e;margin-top:8px}
+.slots .ingr{max-width:560px;margin-bottom:18px}
+.slots .ingr h4{font:700 13px/1 "Roboto Condensed",sans-serif;letter-spacing:.2em;color:var(--miel);margin:0 0 8px}
+.slots .ingr p{font-size:15px;color:var(--vanilla);margin:0}
+.slots .measure{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid #6b322f;font:400 14px "Roboto Condensed",sans-serif;color:#deb88e}
+
+.line{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.line figure{margin:0}
+.line figcaption,.sw .cap{font-size:14px;color:var(--soft);margin-top:10px}
+.line figcaption b,.sw .cap b{display:block;font-size:15px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}}
+.sw .art{position:relative}
+.dont .art::after{content:"";position:absolute;inset:-6px;border:2px solid #c2412d;border-radius:6px;opacity:.5;pointer-events:none}
+.dont .cap b{color:#b8321f}
+:root[data-theme=dark] .dont .cap b{color:#ff8a72}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dont .cap b{color:#ff8a72}}
+.check{list-style:none;padding:0}
+.check li{padding-left:28px;position:relative}
+.check li::before{content:"";position:absolute;left:2px;top:.35em;width:14px;height:14px;border:2px solid var(--accent);border-radius:3px}
+
+@media(max-width:820px){.hero .top,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 4px}.lab .pin{width:16px;height:16px;margin:-8px 0 0 -8px;font-size:10px;line-height:16px;box-shadow:0 0 0 1px var(--deep)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font:700 13px "Roboto Condensed",sans-serif;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>The Origin Vanilla label</h1>
+        <p class="lead">Every label has two panels. The front is the bloom pattern with a flat vanilla card on it: the horizontal logo at the top, the product's name, the amount at the bottom. The back is the dark cacao of the website's footer, kept clear for the ingredients and the facts.</p>
+      </div>
+      <div>
+        <p>This document fixes the layout, sizes, colours and type of every label in the line, and the space kept for certification marks. The pattern and logo themselves are set in the <a href="pattern.html">pattern</a> and <a href="logo.html">logo</a> documents; this one only places them.</p>
+      </div>
+    </div>
+    <div class="lw" id="hero"></div>
+    <div class="dims" style="color:#deb88e"><span>Front 80 mm</span><span>Wrap label, extract and paste · 150 × 64 mm, drawn to scale</span><span>Back 70 mm</span></div>
+    <div class="figs">
+      <div><b>2</b><span>panels: patterned front, dark back</span></div>
+      <div><b>60 mm</b><span>smallest width of the logo on a label</span></div>
+      <div><b>4</b><span>slots kept for certification marks</span></div>
+      <div><b>3.2 mm</b><span>height of the amount's figures on the bottle</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#anatomy">Anatomy</a><a href="#front">Front</a><a href="#back">Back</a><a href="#marks">Certification marks</a><a href="#colour">Colour and type</a><a href="#sizes">Sizes</a><a href="#line">Product line</a><a href="#misuse">Misuse</a><a href="#print">For the printer</a><a href="logo.html">Logo document</a><a href="pattern.html">Pattern document</a>
+</nav>
+
+<main>
+<section class="band" id="anatomy">
+  <div class="wrap">
+    <h2>Nine parts, always in the same place</h2>
+    <p>The order never changes between products, so the whole line reads as one family on a shelf and a customer finds the ingredients in the same spot on every jar.</p>
+    <div class="lw" id="anat" style="margin-top:20px"></div>
+    <ul class="keys" id="keys"></ul>
+  </div>
+</section>
+
+<section class="band" id="front">
+  <div class="wrap two">
+    <div><div class="crop" id="frontbig"></div><div class="dims"><span>Card inset 6 mm on every side</span><span>Pattern tile 40 mm wide</span></div></div>
+    <div>
+      <h2>The front: logo on a card, amount at the bottom</h2>
+      <p>The front works like the quote cards on the website: the primary bloom pattern runs edge to edge, and a flat vanilla card sits on it, so the logo never touches the pattern. The card holds three things, top to bottom.</p>
+      <table class="stack">
+        <thead><tr><th>Part</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Pattern</td><td>Primary colourway (Cacao and Canela on Vainilla). Tile 40 mm wide on every label, the small end of the pattern document's 40–60 mm, so whole blooms show around the card. The tile starts at the panel's top left corner, so the blooms fall in the same place on every product.</td></tr>
+          <tr><td>Card</td><td>Vainilla, 0.25 mm Arena keyline, 1 mm corner radius, no shadow. Inset 6 mm from the panel edges (4 mm on tube labels).</td></tr>
+          <tr><td>Logo</td><td>The horizontal lockup, primary colourway, centred at the top of the card. Never narrower than 60 mm, which keeps the mark at its 10 mm print minimum. The file's own clear space is the margin: place it edge to edge with the card's top.</td></tr>
+          <tr><td>Name</td><td>What the product is, in Tenor Sans capitals, with an optional one-line descriptor in Lato under it.</td></tr>
+          <tr><td>Amount</td><td>Net quantity, metric first, at the bottom of the card, in Roboto Condensed bold capitals, Canela oscura. It sits in the bottom 30% of the front, where US rules ask for it.</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:12px">Because the logo cannot be smaller than 60 mm, no front panel is narrower than 72 mm. A container too small for that takes a hang tag or a box instead of a shrunken label.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="back">
+  <div class="wrap two">
+    <div>
+      <h2>The back: dark, plain and clear</h2>
+      <p>The back is Cacao oscuro, <code>#3f1b19</code>, the same ground as the website's footer, with no pattern and no logo. Everything on it is information, set in Vainilla with Miel headings, in a fixed grid: a wide text column and a 30 mm column on the right for the codes.</p>
+      <table class="stack">
+        <thead><tr><th>Area</th><th>Holds</th></tr></thead>
+        <tbody>
+          <tr><td>Ingredients</td><td>Heading and the full ingredient list, top left, across both columns. On the extract, the alcohol content (% vol) goes here too.</td></tr>
+          <tr><td>Certification row</td><td>Directly under the ingredients: four round slots, filled from the left. See the next section.</td></tr>
+          <tr><td>Information</td><td>Directions and storage, origin (Product of Mexico, Papantla, Veracruz), and the packer's name and full postal address. Bottom left.</td></tr>
+          <tr><td>Lot and date</td><td>A blank Vainilla box, 30 × 7 mm, for the lot number and best-before date, printed at filling.</td></tr>
+          <tr><td>Barcode</td><td>EAN-13 or UPC-A from GS1, dark bars on a Vainilla box with its quiet zones, bottom right, 30 × 21 mm (80% size). Scanners cannot read light bars on a dark ground.</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:12px">Keep 4 mm of clear space inside every edge of the back, more than the 2 mm print safe area, so no text runs into the seam when the label wraps.</p>
+    </div>
+    <div><div class="crop" id="backbig"></div><div class="dims"><span>Text column</span><span>Code column 30 mm</span></div></div>
+  </div>
+</section>
+
+<section class="band" id="marks">
+  <div class="wrap two">
+    <div>
+      <div class="slots">
+        <div class="ingr"><h4>INGREDIENTS</h4><p>Vanilla bean extractives in water and alcohol (35%).</p></div>
+        <div class="row" id="slotrow"></div>
+        <div class="measure"><span>Slot 9 mm (tube labels 7 mm)</span><span>Gap 2.5 mm (1.5 mm)</span><span>3 mm under the ingredients</span></div>
+      </div>
+      <p class="note" style="margin-top:10px">The marks drawn here are placeholders that show size and position only. Replace each with the certifier's own artwork.</p>
+    </div>
+    <div>
+      <h2>Room for Halal, Vegan and other marks</h2>
+      <p>Certification marks get a fixed row of four round slots directly under the ingredients, where a shopper checking what is in the product looks next. The row is in every label's artwork from the start, so adding a certification later changes one slot, not the layout.</p>
+      <ul>
+        <li>Fill slots from the left. An empty slot prints nothing: the dashed circle is only in the artwork file.</li>
+        <li>Use each certifier's own artwork, unaltered. Print it in one colour, Vainilla, if the certifier allows; if its colours are required, set it on a Vainilla disc that fills the slot.</li>
+        <li>If a certifier's minimum size is larger than the slot, use their size and drop to three slots.</li>
+        <li>Put a licence or certificate number, where one is required, in the information area under the directions.</li>
+        <li>Never on the front, never outside the row, and only for a certification the product actually holds.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="colour">
+  <div class="wrap two">
+    <div>
+      <h2>The website's palette, nothing added</h2>
+      <p>Every colour on the label is a colour of the website, used in the same role: Vainilla grounds, Cacao ink, the footer's Cacao oscuro for the dark panel.</p>
+      <table class="stack">
+        <thead><tr><th>Colour</th><th>On the label</th><th class="n">Contrast</th></tr></thead>
+        <tbody id="cols"></tbody>
+      </table>
+      <p class="note" style="margin-top:12px">Contrast is against the ground the colour is printed on. Canela (3.5:1) is only ever a pattern ink and the logo's VANILLA, never text you need to read.</p>
+    </div>
+    <div>
+      <h2>Type</h2>
+      <p>The website's three faces. Sizes are font sizes in millimetres, for the wrap label, then the tube label.</p>
+      <table class="stack">
+        <thead><tr><th>Text</th><th>Face and colour</th><th class="n">Wrap</th><th class="n">Tube</th></tr></thead>
+        <tbody>
+          <tr><td>Product name</td><td>Tenor Sans, capitals, +60, Cacao</td><td class="n">5.5 mm</td><td class="n">3.6 mm</td></tr>
+          <tr><td>Descriptor</td><td>Lato, Cacao softened</td><td class="n">2.6 mm</td><td class="n">none</td></tr>
+          <tr><td>Amount</td><td>Roboto Condensed bold, capitals, +200, Canela oscura</td><td class="n">4.6 mm</td><td class="n">3.0 mm</td></tr>
+          <tr><td>Back headings</td><td>Roboto Condensed bold, capitals, +200, Miel</td><td class="n">2.2 mm</td><td class="n">1.9 mm</td></tr>
+          <tr><td>Back text</td><td>Lato, Vainilla</td><td class="n">2.5 mm</td><td class="n">2.0 mm</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:12px">1 mm is about 2.8 pt, so 2.5 mm is 7 pt. At these sizes the amount's figures are 3.3 mm tall on the wrap label and 2.1 mm on the tube, and Lato's lower case is 1.27 mm and 1.0 mm tall, above the minimums in the table under Sizes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sizes">
+  <div class="wrap two">
+    <div>
+      <h2>Two formats cover the line</h2>
+      <p>A wrap label, front and back side by side, for the bottles and jars; and a tube label, front above back, that wraps round the bean tube with its text running along the tube. Both keep the same parts in the same order.</p>
+      <table class="stack">
+        <thead><tr><th>Format</th><th>For</th><th class="n">Label</th><th class="n">Front</th><th class="n">Back</th></tr></thead>
+        <tbody>
+          <tr><td>Wrap</td><td>Extract bottles, paste jar; the squeeze tube is printed with the same two panels on its faces</td><td class="n">150 × 64 mm</td><td class="n">80 mm</td><td class="n">70 mm</td></tr>
+          <tr><td>Tube</td><td>Glass tube and aluminium sleeve of beans</td><td class="n">76 × 80 mm</td><td class="n">38 mm</td><td class="n">42 mm</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:12px">These are starting sizes: measure each container and set the label's length to its circumference less a 4 to 6 mm gap at the seam. Keep the front at least 72 mm wide and keep the card, logo and amount sizes; let the back absorb the change.</p>
+      <h3 style="margin-top:28px">Legal minimums to check</h3>
+      <table class="stack">
+        <thead><tr><th>Rule</th><th>Where</th><th class="n">Minimum</th></tr></thead>
+        <tbody>
+          <tr><td>Amount's figures, front 5 to 25 sq in (wrap)</td><td>United States</td><td class="n">3.2 mm</td></tr>
+          <tr><td>Amount's figures, front up to 5 sq in (tube)</td><td>United States</td><td class="n">1.6 mm</td></tr>
+          <tr><td>Amount's figures, over 50 up to 200 g or ml</td><td>EU and UK</td><td class="n">3 mm</td></tr>
+          <tr><td>Lower case of required text</td><td>EU and UK</td><td class="n">1.2 mm</td></tr>
+          <tr><td>The same, largest face under 80 cm² (tube)</td><td>EU and UK</td><td class="n">0.9 mm</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:12px">These are the common rules this layout is built to meet. Have the final text checked for each market you sell in before printing.</p>
+    </div>
+    <div>
+      <div class="lw" id="tubebig" style="max-width:420px;margin:0 auto"></div>
+      <div class="dims" style="max-width:420px;margin-inline:auto"><span>Tube label · 76 × 80 mm</span><span>Front above, back below</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="line">
+  <div class="wrap">
+    <h2>One colourway for the whole line</h2>
+    <p>Every product uses the same primary pattern and card. The name and amount tell them apart, not the colour, so the shelf reads as one brand.</p>
+    <div class="line" id="linegrid"></div>
+    <p class="note" style="margin-top:16px">Ingredient and direction text on these labels is sample copy. Replace it with the approved recipe and wording, and weigh the beans to fill in their net weight.</p>
+  </div>
+</section>
+
+<section class="band" id="misuse">
+  <div class="wrap">
+    <h2>What not to do</h2>
+    <div class="grid" id="donts"></div>
+  </div>
+</section>
+
+<section class="band" id="print">
+  <div class="wrap two">
+    <div>
+      <h2>For the printer</h2>
+      <ul class="check">
+        <li>Artwork at 100%, 2 mm bleed on every side, nothing to read within 2 mm of the trim.</li>
+        <li>Print-ready PDF (PDF/X-4), fonts outlined, the pattern placed from <code>images/patterns/svg/origin-vanilla-pattern-primary.svg</code> and the logo from <code>images/logo/svg/horizontal/origin-vanilla-horizontal-primary.svg</code>.</li>
+        <li>Vainilla printed as a solid colour on white stock, never left as the paper's colour, so every label matches the website and each other.</li>
+        <li>Opaque white stock on clear glass, so the pattern keeps its ground; matte finish.</li>
+        <li>Match colours to the hex values on a printed proof, and approve the proof before the run.</li>
+        <li>Lot and best-before box left unprinted, Vainilla only, for the filling line's printer.</li>
+        <li>Barcode at 80% or larger, with its quiet zones, scanned on the proof.</li>
+        <li>Empty certification slots: no ink.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Files</h2>
+      <table>
+        <thead><tr><th>File</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td><code>brand/label.html</code></td><td>This document</td></tr>
+          <tr><td><code>images/logo/svg/horizontal/</code></td><td>The label's logo, primary colourway</td></tr>
+          <tr><td><code>images/patterns/svg/</code></td><td>The front's pattern tile, primary colourway</td></tr>
+          <tr><td><code>css/themes/origen.css</code></td><td>The palette's hex values</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:12px">The labels on this page are drawn from those files at true proportion, so measurements taken from them in millimetres match the spec.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const A={"horizontal": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1394.85 285.98\" width=\"1394.85\" height=\"285.98\" role=\"img\" aria-label=\"Origin Vanilla\">\n\n<g fill=\"#582725\">\n<ellipse cx=\"208.14\" cy=\"152.2\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-10 208.14 152.2)\"/>\n<ellipse cx=\"193.9\" cy=\"127.54\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-50 193.9 127.54)\"/>\n<ellipse cx=\"169.25\" cy=\"113.31\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-70 169.25 113.31)\"/>\n<ellipse cx=\"140.78\" cy=\"113.31\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-110 140.78 113.31)\"/>\n<ellipse cx=\"116.12\" cy=\"127.54\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-130 116.12 127.54)\"/>\n<ellipse cx=\"101.89\" cy=\"152.2\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-170 101.89 152.2)\"/>\n<ellipse cx=\"101.89\" cy=\"180.67\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-190 101.89 180.67)\"/>\n<ellipse cx=\"116.12\" cy=\"205.33\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-230 116.12 205.33)\"/>\n<ellipse cx=\"140.78\" cy=\"219.56\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-250 140.78 219.56)\"/>\n<ellipse cx=\"169.25\" cy=\"219.56\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-290 169.25 219.56)\"/>\n<ellipse cx=\"193.9\" cy=\"205.33\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-310 193.9 205.33)\"/>\n<ellipse cx=\"208.14\" cy=\"180.67\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-350 208.14 180.67)\"/>\n<ellipse cx=\"248.66\" cy=\"128.6\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-50 248.66 128.6)\"/>\n<ellipse cx=\"234.6\" cy=\"104.25\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-10 234.6 104.25)\"/>\n<ellipse cx=\"169.07\" cy=\"66.42\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-110 169.07 66.42)\"/>\n<ellipse cx=\"140.96\" cy=\"66.42\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-70 140.96 66.42)\"/>\n<ellipse cx=\"75.42\" cy=\"104.25\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-170 75.42 104.25)\"/>\n<ellipse cx=\"61.37\" cy=\"128.6\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-130 61.37 128.6)\"/>\n<ellipse cx=\"61.37\" cy=\"204.27\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-230 61.37 204.27)\"/>\n<ellipse cx=\"75.42\" cy=\"228.62\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-190 75.42 228.62)\"/>\n<ellipse cx=\"234.6\" cy=\"228.62\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-350 234.6 228.62)\"/>\n<ellipse cx=\"248.66\" cy=\"204.27\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-310 248.66 204.27)\"/>\n<\/g>\n<path fill=\"#582725\" d=\"M310.02351003113364 142.98931259504445Q310.02351003113364 148.7902799006711 312.2506671216867 155.36816247044413Q314.4778242122398 161.9460450402172 319.24290449900457 167.53983494207145Q324.0079847857693 173.1336248439257 331.36278261968874 176.81102376088546Q338.7175804536082 180.4884226778452 348.97286194034103 180.4884226778452Q355.9133049667157 180.4884226778452 361.55888921951305 178.77920909672304Q367.20447347231044 177.0699955156009 371.7105820043597 174.1695118627876Q376.216690536409 171.2690282099743 379.53152899676707 167.48804059112837Q382.8463674571251 163.7070529722824 384.969935845792 159.51171054589173Q387.0935042344589 155.31636811950105 388.1811856042639 151.06923134216726Q389.2688669740689 146.8220945648335 389.2688669740689 142.98931259504445Q389.2688669740689 137.1883452894178 386.88632683068647 130.61046271964477Q384.5037866873041 124.0325801498717 379.531528996767 118.43879024801745Q374.5592713062299 112.8450003461632 366.945501717595 109.16760142920347Q359.33173212896 105.49020251224373 348.97286194034103 105.49020251224373Q338.7175804536082 105.49020251224373 331.36278261968874 109.11580707826036Q324.0079847857693 112.74141164427701 319.24290449900457 118.28340719518818Q314.4778242122398 123.82540274609933 312.2506671216867 130.45507966681546Q310.02351003113364 137.08475658753161 310.02351003113364 142.98931259504445ZM320.17520281598024 142.98931259504445Q320.17520281598024 135.73810346301116 322.4023599065333 129.67816440266904Q324.6295169970864 123.61822534232695 328.5140933178185 119.26749986310698Q332.39866963855064 114.916774383887 337.6816934347463 112.48243988956153Q342.96471723094203 110.04810539523608 349.1800393441134 110.04810539523608Q355.2917727553986 110.04810539523608 360.7301796044236 112.48243988956153Q366.16858645344854 114.916774383887 370.260340177953 119.26749986310698Q374.35209390245757 123.61822534232695 376.7346340458399 129.67816440266904Q379.1171741892223 135.73810346301116 379.1171741892223 142.98931259504445Q379.1171741892223 150.24052172707775 376.7346340458399 156.30046078741987Q374.35209390245757 162.36039984776195 370.260340177953 166.71112532698191Q366.16858645344854 171.0618508062019 360.7301796044236 173.49618530052737Q355.2917727553986 175.9305197948528 349.1800393441134 175.9305197948528Q342.96471723094203 175.9305197948528 337.6816934347463 173.49618530052737Q332.39866963855064 171.0618508062019 328.5140933178185 166.71112532698191Q324.6295169970864 162.36039984776195 322.4023599065333 156.30046078741987Q320.17520281598024 150.24052172707775 320.17520281598024 142.98931259504445ZM415.16604244561637 106.733266934878V179.2453582552109H424.59261431725963V147.23644937237822H429.150517200252Q432.0510008530653 147.23644937237822 433.96739183795984 147.75439288180917Q435.88378282285436 148.27233639124015 437.4376133511472 149.5154008138744Q438.99144387944 150.7584652365087 440.33809700396046 152.7266505723463Q441.68475012848097 154.6948359081839 443.5493467624324 157.5953195609972L451.7328542114414 169.71519768168145Q453.28668473973426 172.0977378250638 454.788720917084 174.0659231609014Q456.29075709443373 176.034108496739 458.05176502649897 177.43255597220258Q459.8127729585642 178.83100344766615 462.0399300491173 179.65971306275566Q464.26708713967037 180.4884226778452 467.37474819625606 180.4884226778452Q469.6536996377522 180.4884226778452 471.1039414641589 180.2812452740728Q472.55418329056556 180.0740678703004 474.0044251169722 179.2453582552109V175.4125762854219Q473.48648160754124 175.51616498730806 472.9685380981103 175.56795933825117Q472.45059458867934 175.61975368919425 471.9326510792484 175.61975368919425Q469.7572883396384 175.61975368919425 468.0998691094594 174.9982214778771Q466.44244987928033 174.37668926656 464.9922080528737 173.1854191948688Q463.541966226467 171.9941491231776 462.19531310194657 170.28493554205548Q460.8486599774261 168.57572196093335 459.3984181510194 166.40035922132336Q455.04769267179944 160.0814484062658 452.6651525284171 156.30046078741987Q450.2826123850347 152.5194731685739 448.88416490957115 150.4476991308501Q447.4857174341076 148.3759250931263 446.605213468075 147.4436267761506Q445.7247095020424 146.5113284591749 444.4816450794081 145.88979624785776L443.4457580605462 145.3718527384268V144.95749793088206Q448.4180157510833 144.6467318252235 451.99182596615685 142.78213519127206Q455.5656361812304 140.91753855732065 457.8445876227266 138.12064360639351Q460.12353906422277 135.3237486554664 461.15942608308467 132.06070454605143Q462.19531310194657 128.79766043663645 462.19531310194657 125.68999938005075Q462.19531310194657 122.89310442912361 461.10763173214156 119.57826596876554Q460.01995036233654 116.26342750840746 457.3784384642387 113.41473820653724Q454.7369265661409 110.56604890466703 450.17902368314856 108.64965791977252Q445.6211208001562 106.733266934878 438.68067777378144 106.733266934878ZM424.59261431725963 111.29116981787035H435.0550732077648Q438.99144387944 111.29116981787035 442.1508992869688 112.43064553861845Q445.3103546944976 113.57012125936653 447.58930613599375 115.59010094614723Q449.86825757748994 117.61008063292793 451.0595276491812 120.40697558385506Q452.25079772087236 123.2038705347822 452.25079772087236 126.51870899514026Q452.25079772087236 129.3156039460674 451.16311635106734 132.16429324793762Q450.07543498126233 135.01298254980782 447.90007224165237 137.3437283422471Q445.7247095020424 139.67447413468636 442.5652540945136 141.12471596109305Q439.4057986869848 142.5749577874997 435.2622506115372 142.5749577874997H424.59261431725963ZM501.97337462624347 106.733266934878V179.2453582552109H511.39994649788673V106.733266934878ZM614.677882278418 146.92568326671966H594.1673193049525V151.17282004405345H605.7692539162057V169.9223750854538Q601.1077623313272 172.9264474401533 596.2390933426763 174.37668926656Q591.3704243540253 175.82693109296665 585.1551022408539 175.82693109296665Q576.971594791845 175.82693109296665 570.8598613805598 173.3408022476981Q564.7481279692745 170.8546734024295 560.7081685957131 166.45215357226647Q556.6682092221517 162.0496337421034 554.648229535371 155.98969468176128Q552.6282498485903 149.92975562141916 552.6282498485903 142.6785464893859Q552.6282498485903 135.53092605923877 554.5446408334848 129.52278134983976Q556.4610318183793 123.51463664044076 560.2938137881683 119.16391116122078Q564.1265957579574 114.8131856820008 569.6685913088686 112.43064553861845Q575.2105868597797 110.04810539523608 582.5653846936992 110.04810539523608Q587.4340536823502 110.04810539523608 591.6811904596839 111.08399241409798Q595.9283272370177 112.11987943295988 599.2431656973758 113.77729866313891Q602.5580041577339 115.43471789331795 604.6815725464007 117.55828628198483Q606.8051409350676 119.68185467065173 607.4266731463847 121.85721741026171H614.8850596821904Q613.9527613652147 119.57826596876555 611.7256042746616 116.72957666689533Q609.4984471841085 113.8808873650251 605.6656652143195 111.39475851975655Q601.8328832445305 108.90862967448798 596.1872989917331 107.19941609336585Q590.5417147389358 105.49020251224373 582.8761507993578 105.49020251224373Q574.0711111390316 105.49020251224373 566.664518954169 107.97633135751228Q559.2579267693064 110.46246020278083 553.8713142712246 115.12395178765937Q548.4847017731428 119.78544337253791 545.4806294184432 126.57050334608336Q542.4765570637437 133.3555633196288 542.4765570637437 141.95342557618255Q542.4765570637437 149.30822341010202 544.807302856183 156.19687208553364Q547.1380486486222 163.0855207609653 551.9549232863301 168.52392760999027Q556.7717979240379 173.9623344590152 564.2301844598435 177.2253785684302Q571.6885709956492 180.4884226778452 582.0474411842682 180.4884226778452Q589.8165938257325 180.4884226778452 595.8247385351315 178.77920909672304Q601.8328832445305 177.0699955156009 605.7692539162057 174.9982214778771V179.2453582552109H614.677882278418ZM645.754492844275 106.733266934878V179.2453582552109H655.1810647159183V106.733266934878ZM750.8970252587576 106.733266934878V162.15322244398956H750.4826704512129L692.9909409043775 105.49020251224373H692.4729973949466V179.2453582552109H697.2380776817113V123.82540274609933H697.6524324892561L755.1441620360914 180.4884226778452H755.6621055455223V106.733266934878Z\"/>\n<path fill=\"#b16b21\" d=\"M824.0306487904077 106.733266934878 854.3821384430613 179.2453582552109H860.5974605562327L890.0166518919107 106.733266934878H884.6300393938287L860.4938718543465 166.40035922132336H860.0795170468017L835.2182285941162 106.733266934878ZM954.1380583594621 157.9060856666558 964.0825737405363 179.2453582552109H974.1306778234967L940.3607610085988 106.733266934878H935.1813259142893L904.5190701559771 179.2453582552109H909.2841504427419L918.3999562087266 157.9060856666558ZM951.9626956198521 153.24459408177725H920.3681415445642L935.2849146161756 118.33520154613126H935.6992694237204ZM1056.3801071211315 106.733266934878V162.15322244398956H1055.9657523135868L998.4740227667513 105.49020251224373H997.9560792573204V179.2453582552109H1002.7211595440851V123.82540274609933H1003.1355143516299L1060.6272438984652 180.4884226778452H1061.1451874078962V106.733266934878ZM1098.4371200869246 106.733266934878V179.2453582552109H1107.8636919585679V106.733266934878ZM1145.1556246375962 179.2453582552109V106.733266934878H1154.5821965092396V173.54797965147046H1191.977717890154V179.2453582552109ZM1215.8031193239776 179.2453582552109V106.733266934878H1225.229691195621V173.54797965147046H1262.6252125765354V179.2453582552109ZM1326.7466190440869 157.9060856666558 1336.6911344251612 179.2453582552109H1346.7392385081214L1312.9693216932235 106.733266934878H1307.789886598914L1277.1276308406018 179.2453582552109H1281.8927111273667L1291.0085168933513 157.9060856666558ZM1324.571256304477 153.24459408177725H1292.976702229189L1307.8934753008002 118.33520154613126H1308.3078301083451Z\"/>\n<\/svg>\n", "stacked": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680.17 372.13\" width=\"680.17\" height=\"372.13\" role=\"img\" aria-label=\"Origin Vanilla\">\n\n<g fill=\"#582725\">\n<ellipse cx=\"393.21\" cy=\"152.2\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-10 393.21 152.2)\"/>\n<ellipse cx=\"378.98\" cy=\"127.54\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-50 378.98 127.54)\"/>\n<ellipse cx=\"354.32\" cy=\"113.31\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-70 354.32 113.31)\"/>\n<ellipse cx=\"325.85\" cy=\"113.31\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-110 325.85 113.31)\"/>\n<ellipse cx=\"301.19\" cy=\"127.54\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-130 301.19 127.54)\"/>\n<ellipse cx=\"286.96\" cy=\"152.2\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-170 286.96 152.2)\"/>\n<ellipse cx=\"286.96\" cy=\"180.67\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-190 286.96 180.67)\"/>\n<ellipse cx=\"301.19\" cy=\"205.33\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-230 301.19 205.33)\"/>\n<ellipse cx=\"325.85\" cy=\"219.56\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-250 325.85 219.56)\"/>\n<ellipse cx=\"354.32\" cy=\"219.56\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-290 354.32 219.56)\"/>\n<ellipse cx=\"378.98\" cy=\"205.33\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-310 378.98 205.33)\"/>\n<ellipse cx=\"393.21\" cy=\"180.67\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-350 393.21 180.67)\"/>\n<ellipse cx=\"433.73\" cy=\"128.6\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-50 433.73 128.6)\"/>\n<ellipse cx=\"419.67\" cy=\"104.25\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-10 419.67 104.25)\"/>\n<ellipse cx=\"354.14\" cy=\"66.42\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-110 354.14 66.42)\"/>\n<ellipse cx=\"326.03\" cy=\"66.42\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-70 326.03 66.42)\"/>\n<ellipse cx=\"260.5\" cy=\"104.25\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-170 260.5 104.25)\"/>\n<ellipse cx=\"246.44\" cy=\"128.6\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-130 246.44 128.6)\"/>\n<ellipse cx=\"246.44\" cy=\"204.27\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-230 246.44 204.27)\"/>\n<ellipse cx=\"260.5\" cy=\"228.62\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-190 260.5 228.62)\"/>\n<ellipse cx=\"419.67\" cy=\"228.62\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-350 419.67 228.62)\"/>\n<ellipse cx=\"433.73\" cy=\"204.27\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-310 433.73 204.27)\"/>\n<\/g>\n<path fill=\"#582725\" d=\"M45.0 306.55638083504823Q45.0 309.8488217382417 46.26406213247607 313.5822145481129Q47.52812426495215 317.3156073579841 50.232629292575375 320.49046108606353Q52.9371343201986 323.66531481414296 57.1114790367475 325.75248717241743Q61.285823753296384 327.83965953069185 67.10638892144203 327.83965953069185Q71.04555928776281 327.83965953069185 74.24980980962077 326.86956533600096Q77.45406033147873 325.89947114131 80.01158139020939 324.25325068971324Q82.56910244894004 322.6070302381165 84.4504972507649 320.4610642922851Q86.33189205258975 318.31509834645357 87.5371605975088 315.933958050394Q88.74242914242785 313.5528177543344 89.35976181177662 311.1422806644963Q89.9770944811254 308.7317435746582 89.9770944811254 306.55638083504823Q89.9770944811254 303.26393993185474 88.62484196731378 299.53054712198355Q87.27258945350218 295.79715431211235 84.4504972507649 292.6223005840329Q81.62840504802762 289.44744685595344 77.30707636258616 287.36027449767903Q72.9857476771447 285.27310213940456 67.10638892144203 285.27310213940456Q61.285823753296384 285.27310213940456 57.1114790367475 287.33087770390046Q52.9371343201986 289.3886532683964 50.232629292575375 292.5341102026973Q47.52812426495215 295.6795671369983 46.26406213247607 299.442356740648Q45.0 303.2051463442977 45.0 306.55638083504823ZM50.761771580588615 306.55638083504823Q50.761771580588615 302.4408297060564 52.025833713064685 299.0014048339703Q53.28989584554076 295.5619799618842 55.49465537892927 293.0926492844891Q57.69941491231776 290.623318607094 60.697887877726124 289.2416692995039Q63.696360843134485 287.86001999191376 67.22397609655609 287.86001999191376Q70.69279776242065 287.86001999191376 73.77946110916454 289.2416692995039Q76.86612445590845 290.623318607094 79.188471164411 293.0926492844891Q81.51081787291356 295.5619799618842 82.86307038672518 299.0014048339703Q84.21532290053679 302.4408297060564 84.21532290053679 306.55638083504823Q84.21532290053679 310.6719319640401 82.86307038672518 314.1113568361261Q81.51081787291356 317.5507817082122 79.188471164411 320.0201123856073Q76.86612445590845 322.48944306300245 73.77946110916454 323.8710923705926Q70.69279776242065 325.2527416781827 67.22397609655609 325.2527416781827Q63.696360843134485 325.2527416781827 60.697887877726124 323.8710923705926Q57.69941491231776 322.48944306300245 55.49465537892927 320.0201123856073Q53.28989584554076 317.5507817082122 52.025833713064685 314.1113568361261Q50.761771580588615 310.6719319640401 50.761771580588615 306.55638083504823ZM104.67549137038208 285.9786251900889V327.13413648000756H110.0257078380715V308.96691792488633H112.61262569058067Q114.25884614217742 308.96691792488633 115.34652751198242 309.26088586267144Q116.43420888178741 309.55485380045656 117.3161126951428 310.2603768511409Q118.19801650849821 310.9658999018252 118.96233314673955 312.0829780654087Q119.7266497849809 313.20005622899225 120.78493436100739 314.84627668058897L125.42962777801249 321.72512642476113Q126.3115315913679 323.07737893857274 127.16403861094479 324.1944571021562Q128.01654563052168 325.31153526573974 129.0160366189911 326.10524869775963Q130.01552760746057 326.8989621297795 131.27958973993663 327.3693108302357Q132.5436518724127 327.83965953069185 134.30745949912352 327.83965953069185Q135.6009184253781 327.83965953069185 136.42402865117646 327.7220723555778Q137.24713887697484 327.60448518046377 138.07024910277323 327.13413648000756V324.9587737403976Q137.7762811649881 325.0175673279546 137.48231322720295 325.04696412173314Q137.18834528941784 325.0763609155116 136.8943773516327 325.0763609155116Q135.65971201293513 325.0763609155116 134.7190146120227 324.72359939016945Q133.77831721111028 324.3708378648273 132.95520698531192 323.6947116079215Q132.13209675951353 323.0185853510157 131.36778012127218 322.04849115632476Q130.60346348303085 321.0783969616338 129.78035325723246 319.8437316229363Q127.31102257983734 316.2573227819576 125.95877006602572 314.1113568361261Q124.60651755221411 311.96539089029466 123.81280412019426 310.7895191391541Q123.0190906881744 309.6136473880136 122.51934519393967 309.08450510000034Q122.01959969970494 308.55536281198715 121.31407664902062 308.20260128664495L120.72614077345035 307.90863334885984V307.6734589986317Q123.54823297618763 307.49707823596066 125.57661174690506 306.43879365993416Q127.60499051762248 305.38050908390767 128.89844944387707 303.793082219868Q130.19190837013164 302.20565535582824 130.7798442457019 300.3536573477819Q131.36778012127218 298.50165933973557 131.36778012127218 296.7378517130248Q131.36778012127218 295.15042484898504 130.7504474519234 293.2690300471602Q130.13311478257464 291.38763524533533 128.63387829987045 289.7708115875171Q127.13464181716627 288.15398792969887 124.5477239646571 287.06630655989386Q121.96080611214792 285.9786251900889 118.02163574582713 285.9786251900889ZM110.0257078380715 288.56554304259805H115.9638601813312Q118.19801650849821 288.56554304259805 119.99122092898753 289.2122725057253Q121.78442534947683 289.8590019688526 123.07788427573142 291.00547692621467Q124.37134320198601 292.15195188357666 125.04746945889181 293.7393787476164Q125.72359571579763 295.32680561165614 125.72359571579763 297.208200413481Q125.72359571579763 298.7956272775207 125.10626304644884 300.41245093533894Q124.48893037710006 302.02927459315714 123.25426503840251 303.3521303131903Q122.01959969970494 304.6749860332234 120.22639527921564 305.49809625902174Q118.43319085872632 306.3212064848201 116.08144735644525 306.3212064848201H110.0257078380715ZM153.94451774317042 285.9786251900889V327.13413648000756H159.29473421085984V285.9786251900889ZM217.91194100521545 308.79053716221523H206.27081066892416V311.20107425205333H212.85569247531114V321.84271359987514Q210.20998103524494 323.54772763902895 207.4466824200647 324.3708378648273Q204.68338380488444 325.19394809062567 201.15576855146284 325.19394809062567Q196.51107513445774 325.19394809062567 193.04225346859317 323.782901989257Q189.57343180272858 322.3718558878884 187.28048188800454 319.87312841671474Q184.9875319732805 317.37440094554114 183.84105701591847 313.93497607345506Q182.69458205855645 310.495551201369 182.69458205855645 306.38000007237713Q182.69458205855645 302.3232425309423 183.78226342836143 298.91321445263475Q184.86994479816644 295.5031863743272 187.04530753777644 293.03385569693205Q189.22067027738643 290.564525019537 192.36612721168734 289.21227250572537Q195.51158414598828 287.86001999191376 199.68592886253717 287.86001999191376Q202.44922747771741 287.86001999191376 204.85976456755552 288.447955867484Q207.27030165739362 289.03589174305426 209.15169645921847 289.9765891439667Q211.03309126104332 290.9172865448791 212.23835980596238 292.1225550897982Q213.4436283508814 293.3278236347172 213.79638987622357 294.56248897341476H218.0295281803295Q217.50038589231625 293.2690300471602 216.23632375984016 291.6522063893419Q214.9722616273641 290.0353827315237 212.7968988877541 288.6243366301551Q210.62153614814412 287.21329052878644 207.41728562628617 286.2431963340955Q204.21303510442823 285.27310213940456 199.86230962520824 285.27310213940456Q194.864854682861 285.27310213940456 190.6611131725336 286.6841482407732Q186.45737166220616 288.09519434214184 183.40010510924077 290.7409057822081Q180.34283855627538 293.38661722227425 178.6378245171216 297.23759720725945Q176.93281047796785 301.0885771922447 176.93281047796785 305.96844495947795Q176.93281047796785 310.14278967602684 178.25566619800094 314.05256324856913Q179.57852191803406 317.9623368211114 182.3124237394358 321.0490001678553Q185.04632556083752 324.1356635145992 189.27946386494344 325.9876615226455Q193.51260216904936 327.83965953069185 199.39196092475203 327.83965953069185Q203.80147999152905 327.83965953069185 207.21150806983658 326.86956533600096Q210.62153614814412 325.89947114131 212.85569247531114 324.72359939016945V327.13413648000756H217.91194100521545ZM235.55001727232343 285.9786251900889V327.13413648000756H240.90023374001285V285.9786251900889ZM295.2255086427055 285.9786251900889V317.4331945330982H294.99033429247737L262.3598931983276 285.27310213940456H262.06592526054243V327.13413648000756H264.7704302881657V295.6795671369983H265.0056046383938L297.6360457325436 327.83965953069185H297.9300136703287V285.9786251900889Z\"/>\n<path fill=\"#b16b21\" d=\"M336.7337814579663 285.9786251900889 353.96030261217516 327.13413648000756H357.4879178655967L374.1852967317923 285.9786251900889H371.1280301788269L357.4291242780397 319.8437316229363H357.1939499278116L343.0834889141252 285.9786251900889ZM410.5785274295918 315.0226574432601 416.2227118350664 327.13413648000756H421.925689828098L402.7589802845073 285.9786251900889H399.81930090665594L382.41639898977604 327.13413648000756H385.12090401739925L390.2947397224176 315.0226574432601ZM409.3438620908943 312.37694600319384H391.41181788600113L399.878094494213 292.5635069964759H400.1132688444411ZM468.6077983483771 285.9786251900889V317.4331945330982H468.37262399814904L435.7421829039992 285.27310213940456H435.4482149662141V327.13413648000756H438.1527199938373V295.6795671369983H438.38789434406544L471.0183354382152 327.83965953069185H471.3123033760004V285.9786251900889ZM492.47799489653 285.9786251900889V327.13413648000756H497.82821136421944V285.9786251900889ZM518.993902884749 327.13413648000756V285.9786251900889H524.3441193524385V323.9004891643711H545.5686044605251V327.13413648000756ZM559.0911295986411 327.13413648000756V285.9786251900889H564.4413460663307V323.9004891643711H585.6658311744172V327.13413648000756ZM622.0590618722167 315.0226574432601 627.7032462776913 327.13413648000756H633.4062242707229L614.2395147271321 285.9786251900889H611.2998353492809L593.8969334324009 327.13413648000756H596.6014384600242L601.7752741650426 315.0226574432601ZM620.8243965335191 312.37694600319384H602.8923523286261L611.3586289368379 292.5635069964759H611.593803287066Z\"/>\n<\/svg>\n", "pattern": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 210\" width=\"480\" height=\"210\">\n<rect width=\"480\" height=\"210\" fill=\"#fce9d0\"/>\n<g fill=\"#582725\">\n<ellipse cx=\"160.41\" cy=\"-42.82\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-190 160.41 -42.82)\"/>\n<ellipse cx=\"53.13\" cy=\"-14.24\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-10 53.13 -14.24)\"/>\n<ellipse cx=\"-38.89\" cy=\"-38.89\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-130 -38.89 -38.89)\"/>\n<ellipse cx=\"-14.24\" cy=\"53.13\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-250 -14.24 53.13)\"/>\n<ellipse cx=\"38.89\" cy=\"38.89\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-310 38.89 38.89)\"/>\n<ellipse cx=\"93.65\" cy=\"37.84\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-310 93.65 37.84)\"/>\n<ellipse cx=\"293.13\" cy=\"90.76\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-10 293.13 90.76)\"/>\n<ellipse cx=\"254.24\" cy=\"51.87\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-70 254.24 51.87)\"/>\n<ellipse cx=\"201.11\" cy=\"66.11\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-130 201.11 66.11)\"/>\n<ellipse cx=\"186.87\" cy=\"119.24\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-190 186.87 119.24)\"/>\n<ellipse cx=\"225.76\" cy=\"158.13\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-250 225.76 158.13)\"/>\n<ellipse cx=\"278.89\" cy=\"143.89\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-310 278.89 143.89)\"/>\n<ellipse cx=\"319.59\" cy=\"42.82\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-10 319.59 42.82)\"/>\n<ellipse cx=\"225.94\" cy=\"4.98\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-70 225.94 4.98)\"/>\n<ellipse cx=\"146.35\" cy=\"67.16\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-130 146.35 67.16)\"/>\n<ellipse cx=\"160.41\" cy=\"167.18\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-190 160.41 167.18)\"/>\n<ellipse cx=\"333.65\" cy=\"142.84\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-310 333.65 142.84)\"/>\n<ellipse cx=\"53.13\" cy=\"195.76\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-10 53.13 195.76)\"/>\n<ellipse cx=\"14.24\" cy=\"156.87\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-70 14.24 156.87)\"/>\n<ellipse cx=\"-38.89\" cy=\"171.11\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-130 -38.89 171.11)\"/>\n<ellipse cx=\"38.89\" cy=\"248.89\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-310 38.89 248.89)\"/>\n<ellipse cx=\"79.59\" cy=\"147.82\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-10 79.59 147.82)\"/>\n<ellipse cx=\"-14.06\" cy=\"109.98\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-70 -14.06 109.98)\"/>\n<ellipse cx=\"93.65\" cy=\"247.84\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-310 93.65 247.84)\"/>\n<ellipse cx=\"319.59\" cy=\"252.82\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-10 319.59 252.82)\"/>\n<ellipse cx=\"225.94\" cy=\"214.98\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-70 225.94 214.98)\"/>\n<ellipse cx=\"441.11\" cy=\"-38.89\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-130 441.11 -38.89)\"/>\n<ellipse cx=\"426.87\" cy=\"14.24\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-190 426.87 14.24)\"/>\n<ellipse cx=\"465.76\" cy=\"53.13\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-250 465.76 53.13)\"/>\n<ellipse cx=\"518.89\" cy=\"38.89\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-310 518.89 38.89)\"/>\n<ellipse cx=\"386.35\" cy=\"-37.84\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-130 386.35 -37.84)\"/>\n<ellipse cx=\"400.41\" cy=\"62.18\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-190 400.41 62.18)\"/>\n<ellipse cx=\"494.24\" cy=\"156.87\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-70 494.24 156.87)\"/>\n<ellipse cx=\"441.11\" cy=\"171.11\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-130 441.11 171.11)\"/>\n<ellipse cx=\"426.87\" cy=\"224.24\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-190 426.87 224.24)\"/>\n<ellipse cx=\"518.89\" cy=\"248.89\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-310 518.89 248.89)\"/>\n<ellipse cx=\"465.94\" cy=\"109.98\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-70 465.94 109.98)\"/>\n<ellipse cx=\"386.35\" cy=\"172.16\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-130 386.35 172.16)\"/>\n<\/g>\n<g fill=\"#b16b21\">\n<ellipse cx=\"319.59\" cy=\"-42.82\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-350 319.59 -42.82)\"/>\n<ellipse cx=\"38.89\" cy=\"-38.89\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-50 38.89 -38.89)\"/>\n<ellipse cx=\"-38.89\" cy=\"38.89\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-230 -38.89 38.89)\"/>\n<ellipse cx=\"14.24\" cy=\"53.13\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-290 14.24 53.13)\"/>\n<ellipse cx=\"53.13\" cy=\"14.24\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-350 53.13 14.24)\"/>\n<ellipse cx=\"93.65\" cy=\"-37.84\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-50 93.65 -37.84)\"/>\n<ellipse cx=\"79.59\" cy=\"62.18\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-350 79.59 62.18)\"/>\n<ellipse cx=\"278.89\" cy=\"66.11\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-50 278.89 66.11)\"/>\n<ellipse cx=\"225.76\" cy=\"51.87\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-110 225.76 51.87)\"/>\n<ellipse cx=\"186.87\" cy=\"90.76\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-170 186.87 90.76)\"/>\n<ellipse cx=\"201.11\" cy=\"143.89\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-230 201.11 143.89)\"/>\n<ellipse cx=\"254.24\" cy=\"158.13\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-290 254.24 158.13)\"/>\n<ellipse cx=\"293.13\" cy=\"119.24\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-350 293.13 119.24)\"/>\n<ellipse cx=\"333.65\" cy=\"67.16\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-50 333.65 67.16)\"/>\n<ellipse cx=\"254.06\" cy=\"4.98\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-110 254.06 4.98)\"/>\n<ellipse cx=\"160.41\" cy=\"42.82\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-170 160.41 42.82)\"/>\n<ellipse cx=\"146.35\" cy=\"142.84\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-230 146.35 142.84)\"/>\n<ellipse cx=\"319.59\" cy=\"167.18\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-350 319.59 167.18)\"/>\n<ellipse cx=\"38.89\" cy=\"171.11\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-50 38.89 171.11)\"/>\n<ellipse cx=\"-14.24\" cy=\"156.87\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-110 -14.24 156.87)\"/>\n<ellipse cx=\"-38.89\" cy=\"248.89\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-230 -38.89 248.89)\"/>\n<ellipse cx=\"53.13\" cy=\"224.24\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-350 53.13 224.24)\"/>\n<ellipse cx=\"93.65\" cy=\"172.16\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-50 93.65 172.16)\"/>\n<ellipse cx=\"14.06\" cy=\"109.98\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-110 14.06 109.98)\"/>\n<ellipse cx=\"254.06\" cy=\"214.98\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-110 254.06 214.98)\"/>\n<ellipse cx=\"160.41\" cy=\"252.82\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-170 160.41 252.82)\"/>\n<ellipse cx=\"518.89\" cy=\"-38.89\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-50 518.89 -38.89)\"/>\n<ellipse cx=\"426.87\" cy=\"-14.24\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-170 426.87 -14.24)\"/>\n<ellipse cx=\"441.11\" cy=\"38.89\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-230 441.11 38.89)\"/>\n<ellipse cx=\"494.24\" cy=\"53.13\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-290 494.24 53.13)\"/>\n<ellipse cx=\"386.35\" cy=\"37.84\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-230 386.35 37.84)\"/>\n<ellipse cx=\"518.89\" cy=\"171.11\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-50 518.89 171.11)\"/>\n<ellipse cx=\"465.76\" cy=\"156.87\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-110 465.76 156.87)\"/>\n<ellipse cx=\"426.87\" cy=\"195.76\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-170 426.87 195.76)\"/>\n<ellipse cx=\"441.11\" cy=\"248.89\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-230 441.11 248.89)\"/>\n<ellipse cx=\"494.06\" cy=\"109.98\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-110 494.06 109.98)\"/>\n<ellipse cx=\"400.41\" cy=\"147.82\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-170 400.41 147.82)\"/>\n<ellipse cx=\"386.35\" cy=\"247.84\" rx=\"22.5\" ry=\"10\" transform=\"rotate(-230 386.35 247.84)\"/>\n<\/g>\n<\/svg>\n"};
+const PAT=`url('data:image/svg+xml,${encodeURIComponent(A.pattern)}')`;
+const m=v=>`calc(var(--mm)*${v})`;
+
+/* placeholder certification marks: generic rings, not any certifier's artwork */
+const mark=t=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="#fce9d0" stroke-width="4"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fce9d0" stroke-width="1.5"/><text x="50" y="${t.length>5?56:57}" text-anchor="middle" font-family="Roboto Condensed,sans-serif" font-weight="700" font-size="${t.length>5?15:19}" letter-spacing="1" fill="#fce9d0">${t}</text></svg>`;
+
+/* barcode placeholder: guard bars and a fixed bar rhythm, digits all zero */
+const barcode=(()=>{let x=11,s='';const w=[1,2,1,3,2,1,1,2,3,1,1,1,2,2,1,3,1,2,1,1,2,1,3,1,1,2,2,1,1,3,2,1,1,1,2,3,1,2,1,1];
+ const guard=()=>{s+=`<rect x="${x}" y="4" width="1" height="62"/>`;x+=2;s+=`<rect x="${x}" y="4" width="1" height="62"/>`;x+=2};
+ guard();w.forEach((v,i)=>{if(i===20){x+=1;guard();x+=1}if(i%2===0)s+=`<rect x="${x}" y="4" width="${v}" height="56"/>`;x+=v});guard();
+ return `<svg viewBox="0 0 ${x+11} 72" preserveAspectRatio="none" aria-hidden="true"><g fill="#582725">${s}</g><text x="${(x+11)/2}" y="70" text-anchor="middle" font-family="Roboto Condensed,sans-serif" font-size="8" letter-spacing="1.4" fill="#582725">0 000000 000000</text></svg>`})();
+
+const FMT={
+ wrap:{w:150,h:64,dir:'row',fw:80,bw:70,tile:40,inset:6,logo:62,name:5.5,desc:2.6,amt:4.6,h4:2.2,body:2.5,pad:4,gap:3,slot:9,sg:2.5,
+  areas:"'ing ing' 'cert cert' 'info code'",rows:'auto auto 1fr'},
+ tube:{w:76,h:80,dir:'col',fh:38,bh:42,tile:40,inset:4,logo:60,name:3.6,desc:0,amt:3.0,h4:1.9,body:2.0,pad:3,gap:2.2,slot:7,sg:1.5,
+  areas:"'ing code' 'cert code' 'info code'",rows:'auto auto 1fr'}
+};
+const P={
+ extract:{name:'Pure vanilla<br>extract',desc:'Mexican vanilla from Papantla, Veracruz',amt:'100 ml · 3.4 fl oz',ing:'Vanilla bean extractives in water and alcohol (35% vol).',dir:'Use 1 teaspoon in place of 1 teaspoon of any vanilla. Store closed, away from heat and light.',marks:['HALAL','VEGAN']},
+ paste:{name:'Vanilla<br>bean paste',desc:'Seeds and extract of Mexican vanilla',amt:'100 ml · 3.4 fl oz',ing:'Sugar, water, vanilla extract, ground vanilla beans, gum tragacanth.',dir:'Use 1 teaspoon in place of 1 vanilla bean. Store closed, away from heat and light.',marks:['VEGAN']},
+ beans:{name:'Whole vanilla beans',desc:'',amt:'3 beans · net wt __ g',ing:'Whole cured vanilla beans (Vanilla planifolia).',dir:'Split, scrape the seeds, steep the pod. Keep sealed, cool and dark.',marks:['HALAL','VEGAN','KOSHER']}
+};
+
+/* one label: f = format key, p = product, o = misuse options */
+function label(f,p,o={}){
+ const F=FMT[f],col=F.dir==='col';
+ const fsz=col?`width:100%;height:${m(F.fh)}`:`width:${m(F.fw)};height:100%`;
+ const logo=o.stacked?`<span class="logo" style="width:${m(F.logo*.42)}">${A.stacked}</span>`:`<span class="logo" style="width:${m(F.logo)}">${A.horizontal}</span>`;
+ const amt=`<div class="amt" style="font-size:${m(F.amt)};${o.amtTop?'margin:0 0 auto;order:-1;padding-top:'+m(2):'padding-bottom:'+m(col?2.6:4)}">${p.amt}</div>`;
+ const inner=`${logo}<div class="name" style="font-size:${m(F.name)}">${p.name}</div>${F.desc&&p.desc?`<div class="desc" style="font-size:${m(F.desc)}">${p.desc}</div>`:''}${amt}`;
+ const card=o.noCard?`<div class="card" style="inset:${m(F.inset)};background:none;border:0">${inner}</div>`:`<div class="card" style="inset:${m(F.inset)}">${inner}</div>`;
+ const certs=o.certsFront?p.marks.map((t,i)=>`<span class="slot" style="position:absolute;width:${m(F.slot*1.3)};height:${m(F.slot*1.3)};left:${m(3+i*14)};top:${m(i%2?40:3)};background:#582725;border-radius:50%">${mark(t)}</span>`).join(''):'';
+ const front=`<div class="fr" style="${fsz};background-image:${PAT};background-size:${m(F.tile)} auto">${card}${certs}</div>`;
+ const slots=[0,1,2,3].map(i=>{const t=o.certsFront?null:p.marks[i];return `<span class="slot${t?'':' empty'}" style="width:${m(F.slot)};height:${m(F.slot)};margin-right:${m(i<3?F.sg:0)}">${t?mark(t):''}</span>`}).join('');
+ const bg=o.backLight?'background:#fce9d0 '+PAT+' 0 0/'+m(F.tile)+' auto;color:#582725':'';
+ const back=`<div class="bk" style="${bg};padding:${m(F.pad)};gap:${m(F.gap)};grid-template-areas:${F.areas};grid-template-rows:${F.rows};font-size:${m(F.body)}">
+  <div class="ing"><h4 style="font-size:${m(F.h4)}">Ingredients</h4><p>${p.ing}</p></div>
+  <div class="cert">${slots}</div>
+  <div class="info"><h4 style="font-size:${m(F.h4)}">Directions</h4><p>${p.dir}</p><p style="margin-top:${m(1.6)}">Grown and cured in Papantla, Veracruz, Mexico.</p><p style="margin-top:${m(1)};opacity:.82">Packed by Origin Vanilla, postal address.</p></div>
+  <div class="code" style="gap:${m(1.6)}"><span class="lot" style="height:${m(7)};font-size:${m(F.h4*.9)}">Lot · Best before</span><span class="bar" style="height:${m(21)};${o.barDark?'background:none':''}">${o.barDark?barcode.replaceAll('#582725','#fce9d0'):barcode}</span></div>
+ </div>`;
+ return `<div class="lab${col?' col':''}" style="--w:${F.w};--h:${F.h}" role="img" aria-label="${f==='tube'?'Tube':'Wrap'} label for ${p.name.replace('<br>',' ')}">${front}${back}${o.extra||''}</div>`;
+}
+const put=(id,h)=>{const el=document.getElementById(id);if(el)el.innerHTML=h};
+
+put('hero',label('wrap',P.extract));
+
+/* anatomy: pins in millimetres on the wrap label */
+const PINS=[[3,3,'Pattern, primary colourway, edge to edge on the front'],[6,6,'Card: flat Vainilla, Arena keyline, 6 mm inset'],[9,13,'Horizontal logo, at least 60 mm wide'],[9,33,'Product name, Tenor Sans capitals'],[9,53,'Amount, at the bottom of the card'],[146.5,3.5,'Back: Cacao oscuro, the website footer\'s colour'],[82,8.5,'Ingredients, top of the back'],[82,19,'Certification row, four slots'],[147.5,40,'Lot box and barcode, bottom right']];
+const pins=PINS.map(([x,y],i)=>`<span class="pin" style="left:${x/150*100}%;top:${y/64*100}%">${i+1}</span>`).join('');
+put('anat',label('wrap',P.extract,{extra:pins}));
+put('keys',PINS.map((p,i)=>`<li><b>${i+1}</b><span>${p[2]}</span></li>`).join(''));
+
+/* front and back on their own, at the same scale */
+const crop=(id,side)=>{const el=document.getElementById(id);if(!el)return;
+ const w=side==='front'?80:70;
+ el.innerHTML=`<div class="lw" style="width:${150/w*100}%;margin-left:${side==='front'?0:-80/w*100}%">${label('wrap',P.extract)}</div>`;};
+crop('frontbig','front');crop('backbig','back');
+
+put('tubebig',label('tube',P.beans));
+
+/* certification slots, large */
+const S=[['HALAL','Filled: certifier artwork in Vainilla'],['VEGAN','Filled'],[null,'Empty: no ink'],[null,'Empty: no ink']];
+put('slotrow',S.map(([t,c])=>`<figure><div class="${t?'':'empty'}">${t?mark(t):''}</div><figcaption>${c}</figcaption></figure>`).join(''));
+
+/* colour table */
+const C=[['Vainilla','#fce9d0','Front ground, card, back text','10.2:1 Cacao'],['Cacao','#582725','Logo, product name, barcode bars',''],['Cacao oscuro','#3f1b19','Back ground, as the website footer','12.8:1 Vainilla'],['Canela','#b16b21','Pattern ink, VANILLA in the logo','3.5:1'],['Canela oscura','#8f5419','Amount','5.1:1'],['Miel','#ebb137','Back headings','7.9:1'],['Arena','#deb88e','Card keyline','']];
+put('cols',C.map(c=>`<tr><td><span class="chip" style="background:${c[1]}"></span>${c[0]} <code>${c[1]}</code></td><td>${c[2]}</td><td class="n">${c[3]}</td></tr>`).join(''));
+
+/* product line */
+const L=[['wrap','extract','Pure vanilla extract','Amber glass bottle and amber bottle, 100 ml'],['wrap','paste','Vanilla bean paste','Amber glass jar, 100 ml; squeeze tube printed to match'],['tube','beans','Whole vanilla beans','Glass tube and aluminium sleeve, 3 beans']];
+put('linegrid',L.map(([f,k,n,c])=>`<figure><div class="lw" style="${f==='tube'?'width:50.7%;margin:0 auto':''}">${label(f,P[k])}</div><figcaption><b>${n}</b>${c}</figcaption></figure>`).join(''));
+
+/* misuse */
+const D=[['Do not set the logo straight on the pattern',label('wrap',P.extract,{noCard:true})],
+ ['Do not use the stacked logo on labels',label('wrap',P.extract,{stacked:true})],
+ ['Do not move the amount to the top',label('wrap',P.extract,{amtTop:true})],
+ ['Do not put the pattern behind the ingredients',label('wrap',P.extract,{backLight:true})],
+ ['Do not scatter certification marks on the front',label('wrap',P.extract,{certsFront:true})],
+ ['Do not print the barcode light on dark',label('wrap',P.extract,{barDark:true})]];
+put('donts',D.map(([n,h])=>`<div class="sw dont"><div class="art"><div class="lw">${h}</div></div><div class="cap"><b>${n}</b></div></div>`).join(''));
+}
+</script>
+</body>
+</html>
