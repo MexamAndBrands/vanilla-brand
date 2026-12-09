@@ -36,29 +36,42 @@ def slots(*words, n=4):
     return s + [{"kind": "none", "text": "", "img": ""} for _ in range(n - len(s))]
 
 
+CODE = {"source": "number", "digits": "", "img": "", "w": 29.83, "h": 20.74, "lot": True, "lotH": 7}
+EXTRACT = {"front": {"name": "Pure vanilla\nextract", "desc": "Mexican vanilla from Papantla, Veracruz", "amt": "100 ml · 3.4 fl oz"},
+           "back": {"ingH": "Ingredients", "ing": "Vanilla bean extractives in water and alcohol (35% vol).",
+                    "dirH": "Directions", "dir": "Use 1 teaspoon in place of 1 teaspoon of any vanilla. Store closed, away from heat and light.",
+                    "origin": ORIGIN, "packer": SAMPLE_PACKER, "extra": ""},
+           "certs": {"count": 4, "size": 9, "gap": 2.5, "slots": slots("HALAL", "VEGAN")}}
+PASTE = {"front": {"name": "Vanilla\nbean paste", "desc": "Seeds and extract of Mexican vanilla", "amt": "100 ml · 3.4 fl oz"},
+         "back": {"ingH": "Ingredients", "ing": "Sugar, water, vanilla extract, ground vanilla beans, gum tragacanth.",
+                  "dirH": "Directions", "dir": "Use 1 teaspoon for each vanilla bean. Keep closed, cool and dark.",
+                  "origin": ORIGIN, "packer": SAMPLE_PACKER, "extra": ""},
+         "certs": {"count": 4, "size": 9, "gap": 2.5, "slots": slots("VEGAN")}}
+BEANS = {"front": {"name": "Whole vanilla beans", "desc": "", "amt": "3 beans · net wt __ g"},
+         "back": {"ingH": "Ingredients", "ing": "Whole cured vanilla beans (Vanilla planifolia).",
+                  "dirH": "Directions", "dir": "Split, scrape the seeds, steep the pod. Keep sealed, cool and dark.",
+                  "origin": ORIGIN, "packer": SAMPLE_PACKER, "extra": ""},
+         "certs": {"count": 4, "size": 7, "gap": 1.5, "slots": slots("HALAL", "VEGAN", "KOSHER")}}
+
+
+def product(key, title, base, layout, typ):
+    p = json.loads(json.dumps(base))
+    p.update({"key": key, "title": title, "layout": layout, "type": dict(typ), "code": dict(CODE)})
+    return p
+
+
+TUBE = wrap("col", 76, 80, 36, 4, 30, 3, 2.2)
+# The squeeze tube is printed, not labelled: one tall panel per face.
+SQUEEZE = wrap("row", 140, 100, 72, 5, 36, 4, 2.5)
+
+# The six products of data/products.json, keyed by their product ids.
 STARTERS = [
-    {"key": "extract", "title": "Pure vanilla extract, 100 ml", "layout": wrap(), "type": dict(WRAP_TYPE),
-     "front": {"name": "Pure vanilla\nextract", "desc": "Mexican vanilla from Papantla, Veracruz", "amt": "100 ml · 3.4 fl oz"},
-     "back": {"ingH": "Ingredients", "ing": "Vanilla bean extractives in water and alcohol (35% vol).",
-              "dirH": "Directions", "dir": "Use 1 teaspoon in place of 1 teaspoon of any vanilla. Store closed, away from heat and light.",
-              "origin": ORIGIN, "packer": SAMPLE_PACKER, "extra": ""},
-     "certs": {"count": 4, "size": 9, "gap": 2.5, "slots": slots("HALAL", "VEGAN")},
-     "code": {"source": "number", "digits": "", "img": "", "w": 29.83, "h": 20.74, "lot": True, "lotH": 7}},
-    {"key": "paste", "title": "Vanilla bean paste, 100 ml", "layout": wrap(), "type": dict(WRAP_TYPE),
-     "front": {"name": "Vanilla\nbean paste", "desc": "Seeds and extract of Mexican vanilla", "amt": "100 ml · 3.4 fl oz"},
-     "back": {"ingH": "Ingredients", "ing": "Sugar, water, vanilla extract, ground vanilla beans, gum tragacanth.",
-              "dirH": "Directions", "dir": "Use 1 teaspoon for each vanilla bean. Keep closed, cool and dark.",
-              "origin": ORIGIN, "packer": SAMPLE_PACKER, "extra": ""},
-     "certs": {"count": 4, "size": 9, "gap": 2.5, "slots": slots("VEGAN")},
-     "code": {"source": "number", "digits": "", "img": "", "w": 29.83, "h": 20.74, "lot": True, "lotH": 7}},
-    {"key": "beans", "title": "Whole vanilla beans, glass tube", "layout": wrap("col", 76, 80, 36, 4, 30, 3, 2.2),
-     "type": dict(TUBE_TYPE),
-     "front": {"name": "Whole vanilla beans", "desc": "", "amt": "3 beans · net wt __ g"},
-     "back": {"ingH": "Ingredients", "ing": "Whole cured vanilla beans (Vanilla planifolia).",
-              "dirH": "Directions", "dir": "Split, scrape the seeds, steep the pod. Keep sealed, cool and dark.",
-              "origin": ORIGIN, "packer": "Packed by Origin Vanilla, postal address.", "extra": ""},
-     "certs": {"count": 4, "size": 7, "gap": 1.5, "slots": slots("HALAL", "VEGAN", "KOSHER")},
-     "code": {"source": "number", "digits": "", "img": "", "w": 29.83, "h": 20.74, "lot": True, "lotH": 7}},
+    product("pod-01", "Whole vanilla beans, glass tube (3 beans)", BEANS, TUBE, TUBE_TYPE),
+    product("pod-02", "Whole vanilla beans, aluminium sleeve (3 beans)", BEANS, TUBE, TUBE_TYPE),
+    product("extract-01", "Pure vanilla extract, amber glass bottle (100 ml)", EXTRACT, wrap(), WRAP_TYPE),
+    product("extract-02", "Pure vanilla extract, amber bottle (100 ml)", EXTRACT, wrap(), WRAP_TYPE),
+    product("paste-01", "Vanilla bean paste, amber glass jar (100 ml)", PASTE, wrap(), WRAP_TYPE),
+    product("paste-02", "Vanilla bean paste, squeeze tube (100 ml)", PASTE, SQUEEZE, WRAP_TYPE),
 ]
 
 

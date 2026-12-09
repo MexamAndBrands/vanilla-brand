@@ -1,0 +1,44 @@
+[
+ {
+  "key": "pod-01",
+  "title": "Whole vanilla beans, glass tube (3 beans)",
+  "w": 76,
+  "h": 80,
+  "failed": []
+ },
+ {
+  "key": "pod-02",
+  "title": "Whole vanilla beans, aluminium sleeve (3 beans)",
+  "w": 76,
+  "h": 80,
+  "failed": []
+ },
+ {
+  "key": "extract-01",
+  "title": "Pure vanilla extract, amber glass bottle (100 ml)",
+  "w": 150,
+  "h": 64,
+  "failed": []
+ },
+ {
+  "key": "extract-02",
+  "title": "Pure vanilla extract, amber bottle (100 ml)",
+  "w": 150,
+  "h": 64,
+  "failed": []
+ },
+ {
+  "key": "paste-01",
+  "title": "Vanilla bean paste, amber glass jar (100 ml)",
+  "w": 150,
+  "h": 64,
+  "failed": []
+ },
+ {
+  "key": "paste-02",
+  "title": "Vanilla bean paste, squeeze tube (100 ml)",
+  "w": 140,
+  "h": 100,
+  "failed": []
+ }
+]

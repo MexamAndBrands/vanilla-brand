@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Origin Vanilla Mock-up Labels</title>
+<meta name="claude:search" content="Mock-up labels for the six Origin Vanilla products: whole beans in a glass tube and an aluminium sleeve, pure extract in two amber bottles, and bean paste in a glass jar and a squeeze tube. Each shows the patterned front with the stacked logo and the dark back with ingredients, certification marks and barcode, with its size and links to the print file, PDF and PNG. A packaging mock-up sheet or label line-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Roboto+Condensed:wght@400;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+/* VOICE  brand guideline: calm, exact, the brand's own warmth
+   IDEA   a printer's proof sheet: every label of the line laid out flat, each with its file list
+   PICTURE the six labels themselves, at one scale, so their sizes compare honestly
+   COLOUR vanilla ground, cacao ink and header band, canela for links
+   TYPE   Tenor Sans titles, Lato text, Roboto Condensed for sizes and file names
+   LAYOUT cacao band with the line-up; then one row per product: label, then its facts and files */
+:root{color-scheme:light dark;--bg:light-dark(#fce9d0,#2a1312);--surface:light-dark(#fff6ea,#3f1b19);--ink:light-dark(#582725,#fce9d0);--soft:light-dark(#6f4542,#deb88e);--line:light-dark(#deb88e,#6b322f);--accent:light-dark(#8f5419,#ebb137)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lato,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Tenor Sans",Optima,Candara,sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:var(--accent)}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:#582725;color:#fce9d0}
+.hero p{color:#f1d6b6;font-size:17px}.hero a{color:#ebb137}
+.lineup{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin-top:28px}
+.lineup img{display:block;height:auto;box-shadow:0 16px 34px -22px rgba(0,0,0,.8)}
+.lineup figure{margin:0}.lineup figcaption{font:400 13px "Roboto Condensed",sans-serif;color:#deb88e;margin-top:8px}
+.item{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(24px,3vw,40px);border-top:1px solid var(--line)}
+.item img{display:block;width:100%;height:auto;box-shadow:0 16px 34px -24px rgba(40,12,10,.7)}
+.item .pic{display:flex;justify-content:center}
+.size{font:700 15px "Roboto Condensed",sans-serif;color:var(--soft);margin-bottom:10px}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.files a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--accent);border-radius:4px;text-decoration:none;font:700 14px "Roboto Condensed",sans-serif}
+.files a:hover{background:var(--accent);color:var(--bg)}
+.note{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.item{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <h1>Mock-up labels for the whole line</h1>
+    <p style="margin-top:14px">All six products of the shop, made in the <a href="../label-maker.html">label maker</a> to the rules of the <a href="../label.html">label document</a>. Below, each label is shown flat at the same scale, so their sizes compare as they will in print.</p>
+    <div class="lineup" id="lineup"></div>
+  </div>
+</header>
+<main class="band" style="padding-top:8px">
+  <div class="wrap" id="items"></div>
+  <div class="wrap" style="border-top:1px solid var(--line);padding-top:24px">
+    <h2>About these files</h2>
+    <p><b>.png</b> is the label trimmed to size at 300 dpi, for mock-ups, presentations and the website. <b>.pdf</b> and <b>.html</b> are the print files: exact size plus 2 mm bleed on every side. The HTML file opens the print dialog, so it can be saved again as a PDF after changes.</p>
+    <p class="note">These are mock-ups. The ingredient and direction text is sample copy, the beans' net weight is blank, the barcode boxes are placeholders until a GS1 number or image is added, and the certification marks are placeholder rings. To change a label, open it in the label maker, edit, then run <code>node brand/tools/export_mockup_labels.js</code> to remake these files.</p>
+  </div>
+</main>
+<script>
+{
+const L=[
+ ['pod-01','Whole vanilla beans','Glass tube, 3 beans','Tube label',76,80,'Wraps the tube with the text running along it: front above, back below.'],
+ ['pod-02','Whole vanilla beans','Aluminium sleeve, 3 beans','Tube label',76,80,'The same label as the glass tube.'],
+ ['extract-01','Pure vanilla extract','Amber glass bottle, 100 ml','Wrap label',150,64,'Front and back side by side round the bottle.'],
+ ['extract-02','Pure vanilla extract','Amber bottle, 100 ml','Wrap label',150,64,'The same label as the amber glass bottle.'],
+ ['paste-01','Vanilla bean paste','Amber glass jar, 100 ml','Wrap label',150,64,'Front and back side by side round the jar.'],
+ ['paste-02','Vanilla bean paste','Squeeze tube, 100 ml','Printed tube',140,100,'Printed straight onto the tube: the front on one face, the back on the other.']];
+const PXMM=2.2;
+document.getElementById('lineup').innerHTML=L.map(l=>`<figure><img src="${l[0]}.png" width="${Math.round(l[4]*PXMM)}" height="${Math.round(l[5]*PXMM)}" style="width:${l[4]*PXMM}px;max-width:100%" alt="${l[1]} label, ${l[2]}"><figcaption>${l[1]} · ${l[2]}</figcaption></figure>`).join('');
+document.getElementById('items').innerHTML=L.map(l=>`<article class="item" id="${l[0]}"><div class="pic"><img src="${l[0]}.png" alt="${l[1]} label for the ${l[2].toLowerCase()}: patterned front with the stacked logo, dark back with ingredients, certification marks and barcode" style="max-width:${l[4]*4.4}px" loading="lazy"></div>
+ <div><h2>${l[1]}</h2><p>${l[2]}</p><div class="size">${l[3]} · ${l[4]} × ${l[5]} mm trimmed</div><p class="note">${l[6]}</p>
+ <ul class="files"><li><a href="${l[0]}.png">PNG, 300 dpi</a></li><li><a href="${l[0]}.pdf">Print PDF</a></li><li><a href="${l[0]}.html">Print file</a></li></ul></div></article>`).join('');
+}
+</script>
+</body>
+</html>
