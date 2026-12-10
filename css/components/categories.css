@@ -23,41 +23,45 @@
   transition: border-color var(--transition), background var(--transition);
 }
 
-/* Hexagon frame + line icon, matching the values row */
+/* Brand bloom behind, line icon on top */
 .category-toggle__icon {
   width: 84px;
   height: 84px;
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
+  overflow: visible;
 }
 
-.category-toggle__hex {
-  fill: var(--palette-surface);
-  stroke: var(--palette-line);
-  stroke-width: 1.4;
-  transition: fill var(--transition), stroke var(--transition);
+.category-toggle__bloom {
+  fill: var(--palette-line);
+  transition: fill var(--transition);
+}
+
+/* A thin band of page colour around the icon so it reads over the pills */
+.category-toggle__halo {
+  stroke: var(--page-bg);
+  stroke-width: 4;
+  transition: stroke var(--transition);
 }
 
 .category-toggle__glyph {
   stroke: var(--palette-accent);
-  stroke-width: 1.6;
+  stroke-width: 1.8;
   transition: stroke var(--transition);
 }
 
-/* The brand mark used for "All": filled pills instead of a line glyph */
-.category-toggle__mark {
+/* "All" is the bloom alone, so it takes the icon colour */
+.category-toggle__item[data-category="all"] .category-toggle__bloom {
   fill: var(--palette-accent);
-  stroke: none;
-  transition: fill var(--transition);
 }
 
-.category-toggle__item.is-active .category-toggle__mark {
-  fill: var(--palette-on-deep);
+.category-toggle__item:hover .category-toggle__bloom {
+  fill: var(--palette-accent-soft);
 }
 
-.category-toggle__item:hover .category-toggle__hex {
-  stroke: var(--palette-accent);
+.category-toggle__item[data-category="all"]:hover .category-toggle__bloom {
+  fill: var(--palette-ink-soft);
 }
 
 .category-toggle__label {
@@ -75,8 +79,12 @@
   background: var(--category-active-bg);
 }
 
-.category-toggle__item.is-active .category-toggle__hex {
+.category-toggle__item.is-active .category-toggle__bloom,
+.category-toggle__item.is-active:hover .category-toggle__bloom {
   fill: var(--palette-ink);
+}
+
+.category-toggle__item.is-active .category-toggle__halo {
   stroke: var(--palette-ink);
 }
 
