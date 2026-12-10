@@ -1,0 +1,10 @@
+// Cloudflare Workers config: serves this folder as a static site.
+// "name" must match the Worker's name in the Cloudflare dashboard.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "vanilla-brand",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}

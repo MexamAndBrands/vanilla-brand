@@ -1,0 +1,10 @@
+# Files in the repo that should not be served on the website
+.git
+.gitattributes
+.gitignore
+.assetsignore
+.DS_Store
+**/.DS_Store
+wrangler.jsonc
+node_modules
+.wrangler
