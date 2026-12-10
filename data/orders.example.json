@@ -24,7 +24,7 @@
         { "productId": "extract-01", "name": "Mexican Vanilla Extract — Amber Glass (100 ml)", "unitPrice": 11.99, "quantity": 2, "lineTotal": 23.98 },
         { "productId": "pod-01", "name": "Mexican Vanilla Beans — Glass Tube (3 beans)", "unitPrice": 17.99, "quantity": 1, "lineTotal": 17.99 }
       ],
-      "currency": "USD",
+      "currency": "GBP",
       "subtotal": 41.97,
       "shipping": null,
       "shippingNote": "Shipping to be calculated",

@@ -26,7 +26,7 @@
           return res.json();
         })
         .then((data) => ({
-          currency: data.currency || "USD",
+          currency: data.currency || "GBP",
           products: (data.products || []).map((p) => ({
             ...p,
             price: Number(p.price) || 0,
@@ -54,11 +54,11 @@
   --------------------------------------------------------------------- */
   const toCents = (n) => Math.round(Number(n) * 100);
 
-  let currency = "USD";
+  let currency = "GBP";
   getCatalog().then((c) => { currency = c.currency; }).catch(() => {});
 
   function formatPrice(amount) {
-    return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(amount);
+    return new Intl.NumberFormat("en-GB", { style: "currency", currency }).format(amount);
   }
 
   /* ---------------------------------------------------------------------

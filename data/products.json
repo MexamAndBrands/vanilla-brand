@@ -1,6 +1,6 @@
 {
   "_comment": "Pretend backend: the product catalogue. Edit this file to add, remove or change products, prices and stock. price is per unit in the currency below. stock is how many we have; 0 shows Sold out. rating and sold are placeholders until real reviews and orders exist.",
-  "currency": "USD",
+  "currency": "GBP",
   "products": [
     {
       "id": "pod-01",
