@@ -31,11 +31,11 @@ deploys it.
 
 - [x] Create a free Cloudflare account
 - [x] Create the MexamAndBrands GitHub organization and transfer the repo to it
-- [ ] Add `wrangler.jsonc` and `.assetsignore` to `main`
-- [ ] Workers & Pages → Create application → From Git repo → `MexamAndBrands/vanilla-brand`, Worker name `vanilla-brand`
-- [ ] Check every page and image loads on the `*.workers.dev` address
+- [x] Add `wrangler.jsonc` and `.assetsignore` to `main`
+- [x] Workers & Pages → Create application → From Git repo → `MexamAndBrands/vanilla-brand`, Worker name `vanilla-brand`
+- [x] Check every page and image loads on the `*.workers.dev` address
 - [ ] Check a branch push gets its own preview link
-- [ ] Install the Claude GitHub App on MexamAndBrands and start new sessions on the moved repo
+- [x] Install the Claude GitHub App on MexamAndBrands and start new sessions on the moved repo
 - [ ] Optional: buy a domain and point it at the Worker
 - [ ] Switch prices and currency from USD to GBP in `data/products.json`
 - [ ] Turn off GitHub Pages once the new site is confirmed
