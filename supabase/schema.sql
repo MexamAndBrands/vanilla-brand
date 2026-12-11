@@ -88,6 +88,10 @@ create policy "Anyone can read active products"
   to anon, authenticated
   using (active);
 
+-- Let the website's public key reach the products table at all (needed if
+-- "Grant API access to new tables automatically" was left off).
+grant select on public.products to anon, authenticated;
+
 -- orders and order_items get no policies on purpose: the browser can't read
 -- or write them at all. The Cloudflare Worker uses the service_role key,
 -- which skips these rules, to save paid orders.
