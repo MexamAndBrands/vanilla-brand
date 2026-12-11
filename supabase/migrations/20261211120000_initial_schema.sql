@@ -1,7 +1,9 @@
--- Origin Vanilla shop: database setup for Supabase.
+-- Origin Vanilla shop: first database migration (initial setup).
 --
--- How to use: Supabase dashboard -> your project -> SQL Editor -> New query,
--- paste this whole file, press Run. Safe to run once on a new project.
+-- Runs once on a new project: either automatically through the Supabase
+-- GitHub connection, or by pasting it into SQL Editor -> New query -> Run.
+-- Never both, and never edit this file after it has run: put later changes
+-- in a new file in supabase/migrations/ with a newer timestamp.
 --
 -- Creates:
 --   products     the catalogue (copied from data/products.json below)
